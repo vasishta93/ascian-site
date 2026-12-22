@@ -1,4 +1,4 @@
-import { html, attrs } from '../../lib/html.js';
+import { html, attrs, cx } from '../../lib/html.js';
 
 /**
  * Button: mono uppercase action. Variants: primary (lime fill) | ghost (outline).
@@ -12,8 +12,7 @@ export function button({ label, href, variant = 'primary', arrow = false, rel, t
     : html`<button${attrs({ class: cls, type: type || 'button', style })}>${inner}</button>`;
 }
 
-/** Row of buttons. align: 'start' (hero/page hero) | 'center' (CTA band). */
+/** Row of buttons (`.actions`). align: 'start' (hero/page hero) | 'center' (CTA band, `.actions--center`). */
 export function actions(items, { align = 'start' } = {}) {
-  const cls = align === 'center' ? 'cta-actions' : 'hero-actions';
-  return html`<div class="${cls}">${items.map(button)}</div>`;
+  return html`<div class="${cx('actions', align === 'center' && 'actions--center')}">${items.map(button)}</div>`;
 }

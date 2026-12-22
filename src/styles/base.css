@@ -27,3 +27,6 @@ body {
 .skip-link:focus { left: 0; }
 p { margin: 0; }
 a { color: inherit; }
+/* One visible focus ring for every interactive element (keyboard focus only). */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link:focus-visible { outline-offset: 0; }

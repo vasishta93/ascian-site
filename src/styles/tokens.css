@@ -1,22 +1,52 @@
 :root {
+  /* Colour */
   --bg: #0b0d10;
   --bg-2: #10131a;
   --panel: #131722;
   --panel-2: #171b26;
   --fg: #f2f1ec;
   --muted: #97a0ad;
-  --muted-2: #6b7380;
+  /* Faint text and labels. Lightened from #6b7380 (3.6–4.1:1) to pass AA 4.5:1 on --bg, --bg-2, --panel and --panel-2. */
+  --muted-2: #7e8694;
   --line: #232833;
   --line-soft: #1b1f29;
+  --line-strong: #333c4c;                        /* hover border on panels and service rows */
   --accent: #c8f03c;
+  --accent-rgb: 200, 240, 60;                    /* the same lime as channels: rgba(var(--accent-rgb), a) */
+  --accent-hover: #daf65a;                       /* primary button hover */
+  --accent-border: rgba(var(--accent-rgb), .35); /* lime hairline (tag chip) */
   --accent-dim: #9fc21e;
   --accent-ink: #0b0d10;
+
+  /* Type */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Labels: every mono uppercase label takes one size and one tracking from this set.
+     Sizes: xs = dense data (metric labels, states, flags, chips); sm = tags, kickers, column heads,
+     pills, captions; md = eyebrows, action links, form and impact labels.
+     Tracking: tight = action links, names, form labels; mid = data labels and pills; wide = tags and heads. */
+  --label-xs: 10.5px;
+  --label-sm: 11px;
+  --label-md: 12px;
+  --track-tight: .08em;
+  --track-mid: .14em;
+  --track-wide: .2em;
+
+  /* Shape */
   --radius: 4px;
+  --radius-sm: 3px;                              /* inset tiles inside a panel (metrics, pipeline rows) */
+  --radius-pill: 20px;
+
+  /* Layout and motion */
   --gutter: clamp(20px, 4vw, 56px);
   --max: 1240px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
 }
+
+/* Motif: joined cells. A grid whose cells are split by 1px hairlines is drawn as `gap: 1px`
+   over a --line background with --bg-2 cells: the .joined utility in layout.css.
+   Used by .method, .steps, .case-metrics and .hv-proof. .impact draws the same look with
+   cell borders, because its cells sit directly on a --bg-2 bar. */

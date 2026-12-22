@@ -1,19 +1,10 @@
-.method {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.method-step { background: var(--bg-2); padding: 32px 28px; }
+.method { grid-template-columns: repeat(4, 1fr); }
+.method-step { padding: 32px 28px; }
 .method-step .n { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
 .method-step h3 { font-size: 20px; margin: 26px 0 12px; }
 .method-step p { color: var(--muted); font-size: 14px; }
 @media (max-width: 960px) {
   .method { grid-template-columns: repeat(2, 1fr); }
-  .method-step:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
   .method { grid-template-columns: 1fr; }

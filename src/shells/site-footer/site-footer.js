@@ -11,7 +11,7 @@ export const siteFooter = () => html`<footer class="site-footer">
         <p>${site.tagline}</p>
       </div>
       ${footerColumns.map((c) => html`<div class="footer-col">
-        <h4>${c.title}</h4>
+        <h2>${c.title}</h2>
         ${c.links.map((l) => html`<a${attrs({ href: l.href, rel: l.rel })}>${l.label}</a>`)}
       </div>`)}
     </div>

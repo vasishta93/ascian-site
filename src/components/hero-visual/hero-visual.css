@@ -35,13 +35,13 @@
   height: 8px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(200, 240, 60, .6);
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .6);
   animation: hvPulse 2s infinite;
 }
 @keyframes hvPulse {
-  0% { box-shadow: 0 0 0 0 rgba(200, 240, 60, .55); }
-  70% { box-shadow: 0 0 0 9px rgba(200, 240, 60, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(200, 240, 60, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .55); }
+  70% { box-shadow: 0 0 0 9px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
 }
 .hv-track {
   list-style: none;
@@ -57,7 +57,7 @@
   align-items: center;
   padding: 14px 16px;
   border: 1px solid var(--line-soft);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   background: var(--bg-2);
 }
 .hv-track li.now { border-color: var(--accent); }
@@ -76,25 +76,16 @@
 }
 .hv-state {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
   text-transform: uppercase;
   color: var(--muted-2);
   white-space: nowrap;
 }
 .hv-track li.done .hv-n, .hv-track li.done .hv-state { color: var(--accent); }
 .hv-track li.now .hv-n, .hv-track li.now .hv-state { color: var(--accent); }
-.hv-proof {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  margin-top: 20px;
-  overflow: hidden;
-}
-.hv-proof div { background: var(--bg-2); padding: 14px 16px; }
+.hv-proof { grid-template-columns: repeat(2, 1fr); border-radius: var(--radius-sm); margin-top: 20px; }
+.hv-proof > div { padding: 14px 16px; }
 .hv-proof b {
   display: block;
   font-family: var(--font-display);
@@ -107,8 +98,8 @@
 .hv-proof span {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .12em;
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
   text-transform: uppercase;
   color: var(--muted-2);
   margin-top: 8px;

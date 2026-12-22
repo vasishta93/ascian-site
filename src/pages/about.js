@@ -23,7 +23,7 @@ export const sections = {
     left: featureCopy({ eyebrow: 'The story', title: 'Solving problems since 2013.', body: html`
       <p>Ascian began as a product-oriented company — building software across ecommerce, fashion and more, with a strong machine-learning team focused on NLP and computer vision.</p>
       <p>Today it's the practice through which its founder brings that same builder's mindset to client work: understand the audience, find the friction, build the system that moves things forward.</p>
-      <p style="color:var(--muted); font-family:var(--font-mono); font-size:13px; letter-spacing:.06em;">“Think AI. Think Ascian.”</p>` }),
+      <p class="feature-split-quote">“Think AI. Think Ascian.”</p>` }),
     right: featureFigure({ src: 'assets/portrait.jpg', alt: 'Portrait of Vasishta Chary', caption: 'Founded 2013 · Delhi NCR' }),
   }) }),
   leadership: () => section({ body: html`${sectionHead({

@@ -1,33 +1,35 @@
-.founder {
+.feature-split {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
 }
-.founder-copy .eyebrow { margin-bottom: 20px; }
-.founder-copy h2 { margin-bottom: 22px; }
-.founder-copy p { color: var(--muted); margin-bottom: 16px; max-width: 52ch; }
-.founder-fig { position: relative; }
-.founder-fig img {
+.feature-split-copy .eyebrow { margin-bottom: 20px; }
+.feature-split-copy h2 { margin-bottom: 22px; }
+.feature-split-copy p { color: var(--muted); margin-bottom: 16px; max-width: 52ch; }
+/* Motto line under the story copy (about). */
+.feature-split-copy .feature-split-quote { font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; }
+.feature-split-fig { position: relative; }
+.feature-split-fig img {
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;
   border-radius: var(--radius);
   filter: saturate(.85) contrast(1.02);
 }
-.founder-fig .cap {
+.feature-split-cap {
   position: absolute;
   left: -12px;
   bottom: 18px;
   background: var(--accent);
   color: var(--accent-ink);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .1em;
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-mid);
   text-transform: uppercase;
   padding: 8px 14px;
   border-radius: var(--radius);
 }
 @media (max-width: 960px) {
-  .founder { grid-template-columns: 1fr; }
+  .feature-split { grid-template-columns: 1fr; }
 }

@@ -67,11 +67,11 @@ export const sections = {
     ])}` }),
   results: () => section({ id: 'work', body: html`${sectionHead({
       eyebrow: 'Selected results', title: 'Proof, not promises.',
-      side: 'A sample of outcomes across growth, community and events. <a href="work.html" style="color:var(--accent)">See the full set →</a>' })}
+      side: 'A sample of outcomes across growth, community and events. <a class="link" href="work.html">See the full set →</a>' })}
     ${caseGrid([cases.letsHang, cases.nurrish, cases.radian].map(forHome))}` }),
   services: () => section({ id: 'services', body: html`${sectionHead({
       eyebrow: 'How to engage', title: 'Three ways to move forward.',
-      side: 'Start small with a diagnostic, or commission a build. Pricing is enquiry-only. <a href="services.html" style="color:var(--accent)">Full details →</a>' })}
+      side: 'Start small with a diagnostic, or commission a build. Pricing is enquiry-only. <a class="link" href="services.html">Full details →</a>' })}
     ${serviceList(offers.map((o) => ({ ...o, note: null, href: `services.html#${o.key}`, ctaText: `${o.duration} →` })))}` }),
   start: () => section({ id: 'start', body: html`${sectionHead({
       eyebrow: 'How we start', title: 'One conversation. Three steps.',

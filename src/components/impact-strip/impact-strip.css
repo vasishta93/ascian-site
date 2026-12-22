@@ -18,8 +18,8 @@
 }
 .impact-cell .label {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .14em;
+  font-size: var(--label-md);
+  letter-spacing: var(--track-mid);
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 14px;
@@ -28,7 +28,4 @@
   .impact { grid-template-columns: repeat(2, 1fr); }
   .impact-cell:nth-child(3) { border-left: 0; }
   .impact-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
-}
-@media (max-width: 640px) {
-  .impact { grid-template-columns: 1fr 1fr; }
 }

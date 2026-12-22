@@ -10,8 +10,8 @@ h1, h2, h3, h4 {
 .display-m { font-size: clamp(24px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.025em; }
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .22em;
+  font-size: var(--label-md);
+  letter-spacing: var(--track-wide);
   text-transform: uppercase;
   color: var(--accent);
   display: inline-flex;
@@ -26,11 +26,12 @@ h1, h2, h3, h4 {
 }
 .lede { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; }
 .hl { color: var(--accent); }
-.hl-ink { color: var(--accent-ink); }
 .tag {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .18em;
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-wide);
   text-transform: uppercase;
   color: var(--muted-2);
 }
+/* Inline link in muted copy (section-head side notes, contact details). */
+.link { color: var(--accent); }

@@ -1,7 +1,7 @@
 import { html } from '../../lib/html.js';
 
-/** Service card: pill label (`.dur`), title, text, key/value footer (`.for`). Grid of 3. */
-export const serviceCard = ({ label, title, text, meta }) => html`<article class="panel reveal">
+/** Service card: pill label (`.dur`), title, text, key/value footer (`.for`). Grid of 3 (`.service-grid`, layout only). */
+export const serviceCard = ({ label, title, text, meta }) => html`<article class="panel service-card reveal">
   <span class="dur">${label}</span>
   <h3>${title}</h3>
   <p>${text}</p>

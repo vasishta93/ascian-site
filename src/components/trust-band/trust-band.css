@@ -14,8 +14,8 @@
 }
 .trust-marks .t-label {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .2em;
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-wide);
   text-transform: uppercase;
   color: var(--muted-2);
 }

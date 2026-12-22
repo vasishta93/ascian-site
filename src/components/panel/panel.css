@@ -19,4 +19,4 @@
   border-top: 2px solid var(--accent);
   border-left: 2px solid var(--accent);
 }
-.panel:hover { border-color: #333c4c; background: var(--panel-2); transform: translateY(-4px); }
+.panel:hover { border-color: var(--line-strong); background: var(--panel-2); transform: translateY(-4px); }

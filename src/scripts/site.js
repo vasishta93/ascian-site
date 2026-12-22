@@ -17,9 +17,12 @@ export function initSite(root, { revealAll = false } = {}) {
     btn.addEventListener('click', function () {
       var item = btn.closest('.faq-item');
       var isOpen = item.classList.contains('open');
-      root.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); });
-      if (!isOpen) item.classList.add('open');
-      btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+      root.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+      root.querySelectorAll('.faq-q').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
 

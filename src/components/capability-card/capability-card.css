@@ -1,8 +1,8 @@
 .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.caps .panel { min-height: 180px; }
-.caps .icon { font-family: var(--font-mono); color: var(--accent); font-size: 20px; }
-.caps h3 { font-size: 19px; margin: 30px 0 10px; }
-.caps p { color: var(--muted); font-size: 13.5px; }
+.capability-card { min-height: 180px; }
+.capability-card .icon { font-family: var(--font-mono); color: var(--accent); font-size: 20px; }
+.capability-card h3 { font-size: 19px; margin: 30px 0 10px; }
+.capability-card p { color: var(--muted); font-size: 13.5px; }
 @media (max-width: 960px) {
   .caps { grid-template-columns: repeat(2, 1fr); }
 }

@@ -6,20 +6,20 @@ import { tagChip } from '../tag-chip/tag-chip.js';
  * With `href` the whole row is a link (home). With `cta` only the CTA is a link (services page).
  */
 export const serviceRow = ({ n, chip, title, text, note, href, ctaText, cta, id }) => {
-  const body = html`<span class="n">${n}</span>
+  const body = html`<span class="n" aria-hidden="true">${n}</span>
   <div>
     ${tagChip(chip)}
     <h3>${title}</h3>
-    <p>${text}${note ? html` <b style="color:var(--fg);font-weight:500;">${note}</b>` : ''}</p>
+    <p>${text}${note ? html` <b class="svc-note">${note}</b>` : ''}</p>
   </div>`;
   return href
-    ? html`<a${attrs({ class: 'svc-row reveal', href, style: 'text-decoration:none;', id })}>
+    ? html`<a${attrs({ class: 'svc-row reveal', href, id })}>
   ${body}
-  <span class="cta">${ctaText}</span>
+  <span class="svc-cta">${ctaText}</span>
 </a>`
     : html`<div${attrs({ class: 'svc-row reveal', id })}>
   ${body}
-  <a class="cta" href="${cta.href}">${cta.label}</a>
+  <a class="svc-cta" href="${cta.href}">${cta.label}</a>
 </div>`;
 };
 

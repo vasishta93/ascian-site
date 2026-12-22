@@ -1,0 +1,32 @@
+/* Enquiry form inside a panel. Labels stay inline (each input breaks onto its own line at 100% width). */
+.contact-form { padding: 28px; }
+.contact-form label {
+  font-family: var(--font-mono);
+  font-size: var(--label-md);
+  letter-spacing: var(--track-tight);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin: 8px 0 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
+.contact-form .btn { width: 100%; justify-content: center; }
+.contact-form .form-note {
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  margin-top: 14px;
+  text-align: center;
+}

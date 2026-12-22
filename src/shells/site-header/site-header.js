@@ -7,12 +7,12 @@ import { nav } from '../../content/site.js';
 export const siteHeader = ({ active } = {}) => html`<header class="site-header">
   <div class="shell nav-inner">
     ${brand()}
-    <nav class="nav-links" aria-label="Primary">
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
       ${nav.map((n) => html`<a${attrs({ href: n.href, class: n.key === active ? 'active' : null })}>${n.label}</a>`)}
     </nav>
     <div class="nav-cta">
       ${button({ label: 'Book a call', href: 'contact.html', arrow: true })}
-      <button class="nav-toggle" aria-expanded="false">Menu</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     </div>
   </div>
 </header>`;

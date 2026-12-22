@@ -13,7 +13,7 @@ export const heroVisual = ({ label, ariaLabel, steps, proof }) => html`<aside cl
   <ol class="hv-track">
     ${steps.map((s) => html`<li${attrs({ class: s.status })}><span class="hv-n">${s.n}</span><div><b>${s.title}</b><small>${s.text}</small></div><span class="hv-state">${s.state}</span></li>`)}
   </ol>
-  <div class="hv-proof">
+  <div class="hv-proof joined">
     ${proof.map((p) => html`<div><b>${p.num}</b><span>${p.label}</span></div>`)}
   </div>
 </aside>`;

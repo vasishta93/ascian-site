@@ -15,8 +15,11 @@
   white-space: nowrap;
 }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: #daf65a; transform: translateY(-2px); }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
 .btn-ghost { border-color: var(--line); color: var(--fg); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+/* Row of buttons (hero, page hero, CTA band). */
+.actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+.actions--center { justify-content: center; margin-top: 32px; }
 .btn .arr { transition: transform .25s var(--ease); }
 .btn:hover .arr { transform: translateX(3px); }

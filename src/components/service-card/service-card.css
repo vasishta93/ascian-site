@@ -1,20 +1,20 @@
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.service-grid .panel { display: flex; flex-direction: column; }
-.service-grid .dur {
+.service-card { display: flex; flex-direction: column; }
+.service-card .dur {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: .16em;
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-mid);
   text-transform: uppercase;
   color: var(--accent);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   padding: 5px 12px;
   display: inline-block;
   align-self: flex-start;
 }
-.service-grid h3 { font-size: clamp(21px, 2.2vw, 28px); margin: 24px 0 12px; }
-.service-grid p { color: var(--muted); font-size: 15px; }
-.service-grid .for {
+.service-card h3 { font-size: clamp(21px, 2.2vw, 28px); margin: 24px 0 12px; }
+.service-card p { color: var(--muted); font-size: 15px; }
+.service-card .for {
   margin-top: 22px;
   padding-top: 18px;
   border-top: 1px solid var(--line);
@@ -22,16 +22,7 @@
   font-size: 12px;
   color: var(--muted);
 }
-.service-grid .for b { color: var(--fg); font-weight: 500; }
-.service-grid .go {
-  margin-top: 20px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  text-decoration: none;
-}
+.service-card .for b { color: var(--fg); font-weight: 500; }
 @media (max-width: 960px) {
   .service-grid { grid-template-columns: repeat(2, 1fr); }
 }

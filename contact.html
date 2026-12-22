@@ -19,12 +19,12 @@
   <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
   <span class="brand-text">Ascian<small>SOLUTIONS</small></span>
 </a>
-    <nav class="nav-links" aria-label="Primary">
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
       <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="insights.html">Insights</a><a href="contact.html" class="active">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-primary" href="contact.html">Book a call <span class="arr">→</span></a>
-      <button class="nav-toggle" aria-expanded="false">Menu</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
     </div>
   </div>
 </header>
@@ -35,29 +35,29 @@
     <span class="eyebrow">Contact</span>
     <h1 class="display-xl">Let's talk.</h1>
     <p class="lede">Have a marketing challenge or an idea for AI and automation? Book a 20-minute call — if we're not the right fit, we'll point you to what is.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="https://calendly.com/vasishta-farmtocups/discovery-call-with-vc" rel="noopener">Book a 20-minute fit call <span class="arr">→</span></a><a class="btn btn-ghost" href="mailto:vasishtachary@ascian.in">Email us</a></div>
+    <div class="actions"><a class="btn btn-primary" href="https://calendly.com/vasishta-farmtocups/discovery-call-with-vc" rel="noopener">Book a 20-minute fit call <span class="arr">→</span></a><a class="btn btn-ghost" href="mailto:vasishtachary@ascian.in">Email us</a></div>
   </div>
 </section>
 <section class="section">
   <div class="shell">
-    <div class="founder">
-  <div class="founder-copy reveal">
+    <div class="feature-split">
+  <div class="feature-split-copy reveal">
   <span class="eyebrow">Reach us</span>
   <h2 class="display-m">A human reads<br>every message.</h2>
   
-      <p style="color:var(--muted);"><a href="mailto:vasishtachary@ascian.in" style="color:var(--accent)">vasishtachary@ascian.in</a></p>
-      <p style="color:var(--muted); margin-top:8px;">LinkedIn — <a href="https://www.linkedin.com/company/ascian-solutions" rel="noopener" style="color:var(--accent)">Ascian Solutions</a> · <a href="https://www.linkedin.com/in/vasishtachary/" rel="noopener" style="color:var(--accent)">Vasishta Chary</a></p>
+      <p><a class="link" href="mailto:vasishtachary@ascian.in">vasishtachary@ascian.in</a></p>
+      <p>LinkedIn — <a class="link" href="https://www.linkedin.com/company/ascian-solutions" rel="noopener">Ascian Solutions</a> · <a class="link" href="https://www.linkedin.com/in/vasishtachary/" rel="noopener">Vasishta Chary</a></p>
 </div>
-  <div class="panel reveal" style="padding:28px;">
+  <div class="panel contact-form reveal">
   <form action="#" method="post" onsubmit="return false;">
-    <label style="font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Name</label>
-    <input type="text" name="name" required style="width:100%;margin:8px 0 20px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;color:var(--fg);font-family:var(--font-body);font-size:15px;">
-    <label style="font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Email</label>
-    <input type="email" name="email" required style="width:100%;margin:8px 0 20px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;color:var(--fg);font-family:var(--font-body);font-size:15px;">
-    <label style="font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Message</label>
-    <textarea name="message" rows="4" required style="width:100%;margin:8px 0 20px;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;color:var(--fg);font-family:var(--font-body);font-size:15px;resize:vertical;"></textarea>
-    <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Send message <span class="arr">→</span></button>
-    <p style="color:var(--muted-2);font-family:var(--font-mono);font-size:11px;margin-top:14px;text-align:center;">Form wiring comes in the final build.</p>
+    <label for="contact-name">Name</label>
+    <input type="text" id="contact-name" name="name" autocomplete="name" required>
+    <label for="contact-email">Email</label>
+    <input type="email" id="contact-email" name="email" autocomplete="email" required>
+    <label for="contact-message">Message</label>
+    <textarea id="contact-message" name="message" rows="4" required></textarea>
+    <button class="btn btn-primary" type="submit">Send message <span class="arr">→</span></button>
+    <p class="form-note">Form wiring comes in the final build.</p>
   </form>
 </div>
 </div>
@@ -76,13 +76,13 @@
         <p>We turn stuck ideas into working systems — growth, community and practical AI for founders and teams.</p>
       </div>
       <div class="footer-col">
-        <h4>Company</h4>
+        <h2>Company</h2>
         <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
       </div><div class="footer-col">
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <a href="insights.html">Insights</a><a href="insights.html">AI MVP playbook</a><a href="insights.html">AI automation</a>
       </div><div class="footer-col">
-        <h4>Connect</h4>
+        <h2>Connect</h2>
         <a href="mailto:vasishtachary@ascian.in">vasishtachary@ascian.in</a><a href="https://www.linkedin.com/company/ascian-solutions" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/in/vasishtachary/" rel="noopener">Vasishta on LinkedIn</a>
       </div>
     </div>

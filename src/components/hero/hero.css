@@ -14,9 +14,3 @@
 .hero-inner { position: relative; }
 .hero-head { max-width: 15ch; margin: 28px 0 24px; }
 .hero-head .hl { font-style: normal; }
-.hero-actions {
-  display: flex;
-  gap: 14px;
-  margin-top: 34px;
-  flex-wrap: wrap;
-}

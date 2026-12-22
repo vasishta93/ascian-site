@@ -1,11 +1,11 @@
 .tag-chip {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .16em;
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
   text-transform: uppercase;
   color: var(--accent);
-  border: 1px solid rgba(200, 240, 60, .35);
-  border-radius: 20px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
   padding: 4px 11px;
   display: inline-block;
   line-height: 1;

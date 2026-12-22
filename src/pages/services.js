@@ -19,18 +19,15 @@ export const meta = {
   description: 'Marketing Diagnostic, Pipeline Launch Sprint, and AI &amp; Automation Build — three structured ways Ascian Solutions turns stuck ideas into working systems.',
 };
 
-// Legacy anchor ids kept for parity; see the drift report (#diagnostic/#sprint mismatch).
-const rowIds = { diagnostic: 'sprint', sprint: 'sprint2', build: 'build' };
-
 export const sections = {
   hero: () => pageHero({
     eyebrow: 'Services', title: 'Three ways to make<br><span class="hl">stuck ideas work.</span>',
     lede: 'Every engagement follows the same four-step method and ends with something you own. Start small with a diagnostic, or commission a full build.',
   }),
-  offers: () => section({ id: 'diagnostic', body: html`${sectionHead({
+  offers: () => section({ id: 'growth', body: html`${sectionHead({
       eyebrow: 'Core offers', title: 'Structured, scoped, handover-ready.',
       side: 'Pricing is enquiry-only — the right scope depends on your team, your funnel and your starting point.' })}
-    ${serviceList(offers.map((o) => ({ ...o, id: rowIds[o.key], cta: { label: o.cta, href: 'contact.html' } })))}` }),
+    ${serviceList(offers.map((o) => ({ ...o, id: o.key, cta: { label: o.cta, href: 'contact.html' } })))}` }),
   method: () => section({ id: 'method', body: html`${sectionHead({
       eyebrow: 'How we work', title: 'From tangled to tangible.',
       side: "Four steps, so you always know where we are, what you'll get, and what comes next." })}

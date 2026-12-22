@@ -23,8 +23,8 @@ export const sections = {
   }),
   reach: () => section({ body: featureSplit({
     left: featureCopy({ eyebrow: 'Reach us', title: 'A human reads<br>every message.', body: html`
-      <p style="color:var(--muted);"><a href="mailto:${site.email}" style="color:var(--accent)">${site.email}</a></p>
-      <p style="color:var(--muted); margin-top:8px;">LinkedIn — <a href="${site.linkedinCompany}" rel="noopener" style="color:var(--accent)">Ascian Solutions</a> · <a href="${site.linkedinFounder}" rel="noopener" style="color:var(--accent)">Vasishta Chary</a></p>` }),
+      <p><a class="link" href="mailto:${site.email}">${site.email}</a></p>
+      <p>LinkedIn — <a class="link" href="${site.linkedinCompany}" rel="noopener">Ascian Solutions</a> · <a class="link" href="${site.linkedinFounder}" rel="noopener">Vasishta Chary</a></p>` }),
     right: contactForm(),
   }) }),
 };
