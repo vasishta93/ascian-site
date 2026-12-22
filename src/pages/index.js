@@ -29,18 +29,24 @@ export const sections = {
       { label: 'Book a 20-minute call', href: 'contact.html', arrow: true },
       { label: 'See the results', href: '#results', variant: 'ghost' },
     ],
+    proof: [
+      { n: 25, suffix: '+', label: 'communities built' }, { n: 10, suffix: '+', label: 'teams worked with' },
+      { n: 6, label: 'client results' }, { n: 2013, from: 2001, label: 'founded' },
+    ],
     visual: engagementBoard({
-      week: 'week 2 of 4',
       columns: [
-        { key: 'idea', title: 'Idea', cards: [{ text: 'Stuck on audience, offer or channel', state: 'mapped' }] },
-        { key: 'friction', title: 'Friction', cards: [{ text: 'Sign-ups stall after week one', state: 'found' }, { text: 'No follow-up after events', state: 'found' }] },
-        { key: 'path', title: 'Path', cards: [{ text: '90-day plan, scope in writing', state: 'in progress', hot: true }] },
-        { key: 'system', title: 'System', cards: [] },
+        { key: 'idea', title: 'Idea', when: 'day 1', output: 'Fit call' },
+        { key: 'friction', title: 'Friction', when: 'week 1', output: 'Diagnostic' },
+        { key: 'path', title: 'Path', when: 'week 1', output: 'Written scope' },
+        { key: 'system', title: 'System', when: 'weeks 2–4', output: 'Live, handed over' },
       ],
-      steps: [['in progress', 'week 2 of 4', 'path'], ['built in your accounts', 'week 4 of 4', 'system'], ['handed over · yours', 'handover', 'system']],
-      stats: [
-        { n: 25, suffix: '+', label: 'communities built' }, { n: 10, suffix: '+', label: 'teams worked with' },
-        { n: 6, label: 'client results' }, { n: 2013, from: 2001, label: 'solving problems since' },
+      start: 2,
+      steps: [
+        { col: 'idea', week: 'day 1', text: 'Sign-ups stall after week one', state: "what's stuck", done: 1 },
+        { col: 'friction', week: 'week 1', text: 'No follow-up after the first event', state: 'cause found', done: 2 },
+        { col: 'path', week: 'week 1', text: '90-day plan, scope in writing', state: 'agreed', done: 3 },
+        { col: 'system', week: 'week 3 of 4', text: 'Follow-up flow in your accounts', state: 'building', done: 3 },
+        { col: 'system', week: 'handover', text: 'Follow-up flow, documented', state: 'live · yours', done: 4 },
       ],
     }),
   }),

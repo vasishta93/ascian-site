@@ -1,24 +1,28 @@
 import { html, cx } from '../../lib/html.js';
 
 /**
- * Engagement board (home hero visual): a small kanban that shows an engagement moving.
- * One card is "hot"; site.js steps it through `steps` ([state, week label, column key]) and counts the stats up.
- * columns: [{ key, title, cards: [{ text, state, hot? }] }]. stats: [{ n, suffix?, label, from? }].
- * The rail under the head fills one segment per week; site.js keeps it in step with the week label.
+ * Engagement board (home hero visual): one engagement, told as one card moving left to right.
+ * columns: [{ key, title, when, output }]  phases in order; `output` is what the client holds once the phase is done.
+ * steps:   [{ col, week, text, state, done }] the card's journey; `done` = how many outputs are complete at that step.
+ * start:   the step rendered server-side (the still frame for no-JS and reduced motion). site.js plays the rest.
+ * The rail lights up to the card's column; the output tiles tick off as the card passes.
  */
-const weekOf = (w) => (w === 'handover' ? 4 : parseInt(String(w).replace(/\D+/, ''), 10) || 1);
-export const engagementBoard = ({ label = 'A typical engagement', week, columns, stats, steps = [] }) => html`<div class="eboard-stage reveal">
-  <div class="eboard" role="group" aria-label="${label}, illustrative" data-eb-steps='${JSON.stringify(steps)}'>
-    <div class="eboard-head"><span class="eboard-live"><i aria-hidden="true"></i>${label}</span><span class="eboard-week" data-eb-week>${week}</span></div>
-    <div class="eboard-rail" aria-hidden="true">${[1, 2, 3, 4].map((n) => html`<i${n <= weekOf(week) ? ' class="on"' : ''}></i>`)}</div>
-    <div class="eboard-cols">
-      ${columns.map((c) => html`<div class="eboard-col" data-col="${c.key}">
-        <p class="eboard-col-h">${c.title} <span data-eb-count>${c.cards.length}</span></p>
-        ${c.cards.map((k) => html`<div class="${cx('eboard-card', k.hot && 'is-hot')}"${k.hot ? ' data-eb-hot' : ''}>${k.text}<small${k.hot ? ' data-eb-state' : ''}>${k.state}</small></div>`)}
+export const engagementBoard = ({ label = 'A typical engagement', columns, steps, start = 0 }) => {
+  const s = steps[start];
+  const at = columns.findIndex((c) => c.key === s.col);
+  return html`<div class="eboard-stage reveal">
+  <div class="eboard" role="group" aria-label="${label}, illustrative: ${steps.map((x) => `${x.week}, ${x.text}`).join('; ')}" data-eb-steps='${JSON.stringify(steps).replace(/'/g, '&#39;')}' data-eb-start="${start}">
+    <div class="eboard-head" aria-hidden="true"><span class="eboard-live"><i></i>${label}</span><span class="eboard-week" data-eb-week>${s.week}</span></div>
+    <div class="eboard-rail" aria-hidden="true">${columns.map((c, i) => html`<i${i <= at ? ' class="on"' : ''}></i>`)}</div>
+    <div class="eboard-cols" aria-hidden="true">
+      ${columns.map((c, i) => html`<div class="${cx('eboard-col', i === at && 'is-here')}" data-col="${c.key}">
+        <p class="eboard-col-h">${c.title} <span>${c.when}</span></p>
+        ${i === at ? html`<div class="eboard-card is-hot" data-eb-hot><span data-eb-text>${s.text}</span><small data-eb-state>${s.state}</small></div>` : ''}
       </div>`)}
     </div>
-    <div class="eboard-stats">
-      ${stats.map((s) => html`<div><b data-count="${s.n}" data-count-from="${s.from ?? 0}" data-count-suffix="${s.suffix || ''}">${s.n}${s.suffix || ''}</b><span>${s.label}</span></div>`)}
-    </div>
+    <ol class="eboard-out" aria-hidden="true">
+      ${columns.map((c, i) => html`<li${i < s.done ? ' class="on"' : ''}><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>${c.output}</li>`)}
+    </ol>
   </div>
 </div>`;
+};

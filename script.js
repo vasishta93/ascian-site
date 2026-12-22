@@ -101,7 +101,8 @@ function initTabs(root) {
   });
 }
 
-// Engagement board: step the hot card through its states; count the stats up once.
+// Engagement board: one card walks the columns; text, week, rail and outputs follow the step data.
+// Counters ([data-count]) anywhere in root count up once.
 function initBoard(root, opts) {
   var still = opts && opts.still;
   var reduce = still || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -115,27 +116,40 @@ function initBoard(root, opts) {
   root.querySelectorAll('[data-eb-steps]').forEach(function (board) {
     var steps = JSON.parse(board.getAttribute('data-eb-steps') || '[]'), hot = board.querySelector('[data-eb-hot]');
     if (reduce || !hot || steps.length < 2) return;
-    var state = hot.querySelector('[data-eb-state]'), week = board.querySelector('[data-eb-week]'), i = 0;
-    setInterval(function () {
-      i = (i + 1) % steps.length;
-      var col = board.querySelector('[data-col="' + steps[i][2] + '"]');
-      if (!col) return;
+    var cols = Array.prototype.slice.call(board.querySelectorAll('.eboard-col')), keys = cols.map(function (c) { return c.getAttribute('data-col'); });
+    var rail = board.querySelectorAll('.eboard-rail i'), outs = board.querySelectorAll('.eboard-out li');
+    var txt = hot.querySelector('[data-eb-text]'), st = hot.querySelector('[data-eb-state]'), week = board.querySelector('[data-eb-week]');
+    var i = +board.getAttribute('data-eb-start') || 0;
+    function paint(s) {
+      var at = keys.indexOf(s.col);
+      cols.forEach(function (c, k) { c.classList.toggle('is-here', k === at); });
+      rail.forEach(function (r, k) { r.classList.toggle('on', k <= at); });
+      outs.forEach(function (o, k) { o.classList.toggle('on', k < s.done); });
+      week.textContent = s.week;
+      hot.classList.add('is-swap');
+      setTimeout(function () { txt.textContent = s.text; st.textContent = s.state; hot.classList.remove('is-swap'); }, 300);
+    }
+    function move(col) {
       var r0 = hot.getBoundingClientRect();
       col.appendChild(hot);
       var r1 = hot.getBoundingClientRect();
       hot.style.transition = 'none';
       hot.style.transform = 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px)';
-      requestAnimationFrame(function () { hot.style.transition = ''; hot.style.transform = ''; });
-      if (state) state.textContent = steps[i][0];
-      if (week) week.textContent = steps[i][1];
-      var wn = steps[i][1] === 'handover' ? 4 : parseInt(steps[i][1].replace(/\D+/, ''), 10) || 1;
-      board.querySelectorAll('.eboard-rail i').forEach(function (r, j) { r.classList.toggle('on', j < wn); });
-      board.querySelectorAll('.eboard-col').forEach(function (c) {
-        var n = c.querySelectorAll('.eboard-card').length, s = c.querySelector('[data-eb-count]');
-        if (s) s.textContent = n;
-        c.classList.toggle('got', c === col && steps[i][2] !== steps[0][2]);
-      });
-    }, 2600);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hot.style.transition = ''; hot.style.transform = ''; }); });
+    }
+    setInterval(function () {
+      var next = (i + 1) % steps.length, s = steps[next], col = cols[keys.indexOf(s.col)];
+      if (!col) return;
+      if (next === 0) {
+        // Loop: fade out at the end, reappear at the start rather than sliding backwards.
+        hot.classList.add('is-out');
+        setTimeout(function () { col.appendChild(hot); paint(s); hot.classList.remove('is-out'); }, 400);
+      } else {
+        if (col !== hot.parentNode) move(col);
+        paint(s);
+      }
+      i = next;
+    }, 2800);
   });
 }
 
