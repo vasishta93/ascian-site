@@ -343,6 +343,38 @@ h1, h2, h3, h4 {
 .hero-inner .eyebrow + .hero-head { margin-top: 24px; }
 .hero-head .hl { font-style: normal; }
 
+.hero > .shell { position: relative; z-index: 1; }
+/* Floor: perspective grid behind the visual, with a lit horizon. Decorative. */
+.hero-floor { position: absolute; left: 46%; right: -14%; bottom: -4%; height: 58%; perspective: 600px; pointer-events: none; z-index: 0; }
+.hero-floor::before {
+  content: ""; position: absolute; inset: 0; transform: rotateX(72deg); transform-origin: 50% 100%;
+  background-image: linear-gradient(rgba(var(--accent-rgb), .32) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-rgb), .24) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(0deg, #000 20%, transparent 92%), linear-gradient(90deg, transparent, #000 18%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(0deg, #000 20%, transparent 92%), linear-gradient(90deg, transparent, #000 18%);
+  mask-composite: intersect;
+  animation: hero-floor 3.5s linear infinite;
+}
+@keyframes hero-floor { to { background-position: 0 56px; } }
+.hero-floor::after { content: ""; position: absolute; left: 10%; right: 10%; top: 2%; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .55), transparent); filter: blur(1px); box-shadow: 0 0 40px 8px rgba(var(--accent-rgb), .12); }
+@media (max-width: 960px) { .hero-floor { left: -10%; height: 30%; } }
+/* Headline entrance: words rise in, then a sheen crosses the highlight once (site.js removes .is-sheen after, leaving plain lime text). */
+.hero-head .w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(6px); animation: hero-w .8s var(--ease) forwards; animation-delay: calc(var(--i) * .09s + .1s); }
+@keyframes hero-w { to { opacity: 1; transform: none; filter: none; } }
+.hero-head.is-sheen .hl .w {
+  background: linear-gradient(100deg, var(--accent) 40%, #f0ffc0 50%, var(--accent) 60%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: hero-w .8s var(--ease) forwards, hero-sheen 3.2s var(--ease) 1;
+  animation-delay: calc(var(--i) * .09s + .1s), 1.4s; animation-fill-mode: forwards, both;
+}
+@keyframes hero-sheen { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+/* Proof row: company figures under the buttons. */
+.hero-proof { list-style: none; margin: 36px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 36px; color: var(--muted); font-size: 13.5px; line-height: 1.3; }
+.hero-proof b { display: block; margin-bottom: 4px; font-family: var(--font-display); font-weight: 500; font-size: 24px; letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .hero-proof { grid-template-columns: repeat(2, auto); } }
+.hero-proof li:first-child b { color: var(--accent); }
+
 /* ===== components/impact-strip/impact-strip.css ===== */
 .impact {
   display: grid;
@@ -1074,7 +1106,9 @@ h1, h2, h3, h4 {
 
 /* ===== components/engagement-board/engagement-board.css ===== */
 /* Engagement board: tilted in 3D on desktop, flat on small screens. */
-.eboard-stage { perspective: 1400px; min-width: 0; }
+.eboard-stage { position: relative; perspective: 1400px; min-width: 0; }
+/* Contact shadow on the floor below the hovering board. */
+.eboard-stage::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -46px; height: 40px; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), transparent); filter: blur(8px); z-index: -1; }
 .eboard {
   padding: 18px;
   border-radius: var(--radius-lg);
@@ -1083,29 +1117,50 @@ h1, h2, h3, h4 {
   box-shadow: var(--depth);
   transform: rotateY(-9deg) rotateX(5deg);
   transition: transform .6s var(--ease);
+  position: relative;
+  overflow: hidden;
+  animation: eb-hover 6s ease-in-out infinite;
 }
+@keyframes eb-hover { 50% { translate: 0 -10px; } }
+/* A soft light sweeps across the surface every few seconds. */
+.eboard::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .06), transparent); animation: eb-sweep 5.5s var(--ease) 1.5s infinite; pointer-events: none; z-index: 3; }
+@keyframes eb-sweep { 60%, 100% { left: 120%; } }
+.eboard-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; }
+.eboard-rail i { position: relative; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line-strong); }
+.eboard-rail i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease); }
+.eboard-rail i.on::after { transform: none; }
+/* Flowing connectors between columns. */
+.eboard-col { position: relative; }
+.eboard-col:not(:last-child)::after { content: ""; position: absolute; right: -11px; top: 50%; width: 12px; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px); opacity: .7; animation: eb-flow .6s linear infinite; z-index: 2; }
+@keyframes eb-flow { to { background-position: 6px 0; } }
 .eboard-stage:hover .eboard { transform: rotateY(-3deg) rotateX(2deg); }
 .eboard-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 14px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .eboard-live { display: inline-flex; align-items: center; gap: 8px; }
 .eboard-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .eboard-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.eboard-col { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px; min-height: 210px; }
-.eboard-col-h { display: flex; justify-content: space-between; margin-bottom: 10px; font-family: var(--font-mono); font-size: var(--label-xs); color: var(--muted-2); }
-.eboard-col.got .eboard-col-h span { color: var(--accent); }
+.eboard-col { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px; min-height: 178px; transition: border-color .5s var(--ease), background .5s var(--ease); }
+.eboard-col.is-here { border-color: var(--line-strong); background: #0c0f13; }
+.eboard-col-h { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; font-family: var(--font-mono); font-size: var(--label-xs); color: var(--muted-2); }
+.eboard-col.is-here .eboard-col-h { color: var(--fg); }
+.eboard-col-h span { color: var(--muted-2); font-size: 10.5px; }
 .eboard-card { background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; margin-bottom: 8px; }
 .eboard-card small { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--muted-2); }
-.eboard-card.is-hot { border-color: var(--accent-border); background: linear-gradient(180deg, #232a1a, #1a1f15); transition: transform .7s var(--ease); }
+.eboard-card.is-hot { border-color: var(--accent-border); background: linear-gradient(180deg, #232a1a, #1a1f15); transition: transform .7s var(--ease), opacity .35s var(--ease); box-shadow: 0 14px 24px -14px rgba(0, 0, 0, .9); }
+.eboard-card.is-out { opacity: 0; }
+.eboard-card [data-eb-text], .eboard-card small { transition: opacity .3s; }
+.eboard-card.is-swap [data-eb-text], .eboard-card.is-swap small { opacity: 0; }
 .eboard-card.is-hot small { color: var(--accent); }
-.eboard-stats { margin-top: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.eboard-stats div { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; }
-.eboard-stats b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.eboard-stats div:first-child b { color: var(--accent); }
-.eboard-stats span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; line-height: 1.3; color: var(--muted-2); }
+.eboard-out { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.eboard-out li { display: flex; align-items: center; gap: 7px; padding: 10px 11px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono); font-size: 11px; line-height: 1.3; color: var(--muted-2); transition: color .4s, border-color .4s; }
+.eboard-out svg { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; transition: stroke .4s; }
+.eboard-out li.on { color: var(--fg); border-color: var(--line-strong); }
+.eboard-out li.on svg { stroke: var(--accent); animation: eb-tick .5s var(--ease) both; }
+@keyframes eb-tick { from { stroke-dashoffset: 16; } }
 @media (max-width: 960px) { .eboard, .eboard-stage:hover .eboard { transform: none; } }
 @media (max-width: 560px) {
-  .eboard-cols { grid-template-columns: 1fr 1fr; }
-  .eboard-col:nth-child(n+3) { display: none; }
-  .eboard-stats { grid-template-columns: 1fr 1fr; }
+  .eboard-cols, .eboard-out { grid-template-columns: 1fr 1fr; }
+  .eboard-col { min-height: 150px; }
+  .eboard-col:nth-child(2n)::after { display: none; }
 }
 
 /* ===== components/results-console/results-console.css ===== */
@@ -1237,22 +1292,42 @@ h1, h2, h3, h4 {
 }
 @media (max-width: 540px) { .pflow-lanes { grid-template-columns: 1fr; } }
 
-/* ===== components/closing/closing.css ===== */
-.closing-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.founder-card, .cta-panel { border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--depth); }
-.founder-card { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; padding: 28px; background: linear-gradient(180deg, var(--panel), var(--bg-2)); }
-.founder-card img { width: 150px; height: 190px; object-fit: cover; border-radius: var(--radius-md); filter: saturate(.85); }
-.founder-card h3 { font-weight: 500; font-size: 24px; letter-spacing: -.02em; margin: 10px 0 8px; }
-.founder-card p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
-.cta-panel { position: relative; overflow: hidden; padding: 32px; background: linear-gradient(150deg, #1d2413, #12160d 55%, var(--bg-2)); border-color: var(--accent-border); }
-.cta-panel::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 240px; height: 240px; border-radius: 50%; border: 1px solid rgba(var(--accent-rgb), .2); box-shadow: 0 0 0 30px rgba(var(--accent-rgb), .04), 0 0 0 60px rgba(var(--accent-rgb), .025); pointer-events: none; }
-.cta-panel h2 { max-width: 14ch; margin-bottom: 12px; }
-.cta-panel p { color: var(--muted); max-width: 40ch; }
-.cta-panel .actions { position: relative; z-index: 1; margin-top: 24px; }
+/* ===== components/company-timeline/company-timeline.css ===== */
+.ctl { padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-lg); border: 1px solid var(--line); background: linear-gradient(180deg, var(--panel), var(--bg-2)); box-shadow: var(--depth); }
+.ctl-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+.ctl-head h2 { max-width: 18ch; }
+.ctl-head > p { color: var(--muted); max-width: 40ch; }
+.ctl-track { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.ctl-track::before, .ctl-track::after { content: ""; position: absolute; left: 8px; top: 9px; height: 2px; }
+.ctl-track::before { right: 0; background: var(--line-strong); }
+.ctl-track::after { width: 0; background: linear-gradient(90deg, rgba(var(--accent-rgb), .35), var(--accent)); transition: width 1.8s var(--ease) .2s; }
+.ctl.in .ctl-track::after { width: calc(75% + 5px); }
+.ctl-track li { position: relative; padding-top: 36px; }
+.ctl-track li::before { content: ""; position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-strong); transition: border-color .4s, background .4s, box-shadow .4s; transition-delay: calc(.3s + var(--i) * .45s); }
+.ctl.in .ctl-track li::before { border-color: var(--accent); }
+.ctl.in .ctl-track li:last-child::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(var(--accent-rgb), .15); }
+.ctl-when { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--accent); }
+.ctl-track h3 { font-weight: 500; font-size: 19px; letter-spacing: -.015em; margin: 6px 0 8px; }
+.ctl-track p { color: var(--muted); font-size: 14.5px; }
+.ctl-foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ctl-foot > span { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
+.ctl-logos { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.ctl-logos img { height: 38px; filter: grayscale(1) brightness(1.6); opacity: .7; }
+.cta-strip { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: var(--radius-lg); border: 1px solid var(--accent-border); background: linear-gradient(150deg, #1d2413, #12160d 55%, var(--bg-2)); box-shadow: var(--depth); }
+.cta-strip h2 { font-weight: 500; font-size: 26px; letter-spacing: -.02em; margin-bottom: 4px; }
+.cta-strip p { color: var(--muted); }
+.cta-strip .actions { margin: 0; }
 @media (max-width: 900px) {
-  .closing-duo { grid-template-columns: 1fr; }
-  .founder-card { grid-template-columns: 110px 1fr; }
-  .founder-card img { width: 110px; height: 140px; }
+  .ctl-track { grid-template-columns: 1fr 1fr; row-gap: 30px; }
+  .ctl-track::before, .ctl-track::after { display: none; }
+}
+@media (max-width: 520px) {
+  .ctl-track { grid-template-columns: 1fr; row-gap: 26px; }
+  .ctl-track::before, .ctl-track::after { display: block; left: 7px; top: 9px; right: auto; width: 2px; }
+  .ctl-track::before { height: calc(100% - 60px); }
+  .ctl-track::after { height: 0; transition: height 1.8s var(--ease) .2s; }
+  .ctl.in .ctl-track::after { width: 2px; height: calc(100% - 60px); }
+  .ctl-track li { padding: 0 0 0 34px; }
 }
 
 /* ===== styles/motion.css ===== */
@@ -1264,6 +1339,7 @@ h1, h2, h3, h4 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-iteration-count: 1 !important; }
   .pflow-runner { display: none; }
+  .hero-floor::before, .eboard, .eboard::before, .eboard-col::after { animation: none !important; }
   .eboard, .eboard-stage:hover .eboard { transform: none; }
 }
 </style>
@@ -1291,34 +1367,37 @@ h1, h2, h3, h4 {
 
 <main id="main">
 <section class="hero">
+  <div class="hero-floor" aria-hidden="true"></div>
   <div class="shell hero-grid">
     <div class="hero-inner">
       
       <h1 class="display-xl hero-head">Stuck ideas, <span class="hl">moving again</span></h1>
       <p class="lede">Growth, community and AI, run like an operation. We find the friction, put the path in writing and build the system in your accounts. Then we hand it over.</p>
       <div class="actions"><a class="btn btn-primary" href="contact.html">Book a 20-minute call <span class="arr">→</span></a><a class="btn btn-ghost" href="#results">See the results</a></div>
+      <ul class="hero-proof"><li><b data-count="25" data-count-from="0" data-count-suffix="+">25+</b> communities built</li><li><b data-count="10" data-count-from="0" data-count-suffix="+">10+</b> teams worked with</li><li><b data-count="6" data-count-from="0" data-count-suffix="">6</b> client results</li><li><b data-count="2013" data-count-from="2001" data-count-suffix="">2013</b> founded</li></ul>
     </div>
     <div class="eboard-stage reveal">
-  <div class="eboard" role="group" aria-label="A typical engagement, illustrative" data-eb-steps='[["in progress","week 2 of 4","path"],["built in your accounts","week 4 of 4","system"],["handed over · yours","handover","system"]]'>
-    <div class="eboard-head"><span class="eboard-live"><i aria-hidden="true"></i>A typical engagement</span><span class="eboard-week" data-eb-week>week 2 of 4</span></div>
-    <div class="eboard-cols">
+  <div class="eboard" role="group" aria-label="A typical engagement, illustrative: day 1, Sign-ups stall after week one; week 1, No follow-up after the first event; week 1, 90-day plan, scope in writing; week 3 of 4, Follow-up flow in your accounts; handover, Follow-up flow, documented" data-eb-steps='[{"col":"idea","week":"day 1","text":"Sign-ups stall after week one","state":"what&#39;s stuck","done":1},{"col":"friction","week":"week 1","text":"No follow-up after the first event","state":"cause found","done":2},{"col":"path","week":"week 1","text":"90-day plan, scope in writing","state":"agreed","done":3},{"col":"system","week":"week 3 of 4","text":"Follow-up flow in your accounts","state":"building","done":3},{"col":"system","week":"handover","text":"Follow-up flow, documented","state":"live · yours","done":4}]' data-eb-start="2">
+    <div class="eboard-head" aria-hidden="true"><span class="eboard-live"><i></i>A typical engagement</span><span class="eboard-week" data-eb-week>week 1</span></div>
+    <div class="eboard-rail" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <div class="eboard-cols" aria-hidden="true">
       <div class="eboard-col" data-col="idea">
-        <p class="eboard-col-h">Idea <span data-eb-count>1</span></p>
-        <div class="eboard-card">Stuck on audience, offer or channel<small>mapped</small></div>
+        <p class="eboard-col-h">Idea <span>day 1</span></p>
+        
       </div><div class="eboard-col" data-col="friction">
-        <p class="eboard-col-h">Friction <span data-eb-count>2</span></p>
-        <div class="eboard-card">Sign-ups stall after week one<small>found</small></div><div class="eboard-card">No follow-up after events<small>found</small></div>
-      </div><div class="eboard-col" data-col="path">
-        <p class="eboard-col-h">Path <span data-eb-count>1</span></p>
-        <div class="eboard-card is-hot" data-eb-hot>90-day plan, scope in writing<small data-eb-state>in progress</small></div>
+        <p class="eboard-col-h">Friction <span>week 1</span></p>
+        
+      </div><div class="eboard-col is-here" data-col="path">
+        <p class="eboard-col-h">Path <span>week 1</span></p>
+        <div class="eboard-card is-hot" data-eb-hot><span data-eb-text>90-day plan, scope in writing</span><small data-eb-state>agreed</small></div>
       </div><div class="eboard-col" data-col="system">
-        <p class="eboard-col-h">System <span data-eb-count>0</span></p>
+        <p class="eboard-col-h">System <span>weeks 2–4</span></p>
         
       </div>
     </div>
-    <div class="eboard-stats">
-      <div><b data-count="25" data-count-from="0" data-count-suffix="+">25+</b><span>communities built</span></div><div><b data-count="10" data-count-from="0" data-count-suffix="+">10+</b><span>teams worked with</span></div><div><b data-count="6" data-count-from="0" data-count-suffix="">6</b><span>client results</span></div><div><b data-count="2013" data-count-from="2001" data-count-suffix="">2013</b><span>solving problems since</span></div>
-    </div>
+    <ol class="eboard-out" aria-hidden="true">
+      <li class="on"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Fit call</li><li class="on"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Diagnostic</li><li class="on"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Written scope</li><li><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7"/></svg>Live, handed over</li>
+    </ol>
   </div>
 </div>
   </div>
@@ -1505,15 +1584,20 @@ h1, h2, h3, h4 {
 </div>
   </div>
 </section>
-<section class="section" id="talk">
-  <div class="shell closing-duo"><div class="founder-card reveal">
-  <img src="../../../assets/portrait.jpg" alt="Portrait of Vasishta Chary, founder of Ascian Solutions">
-  <div><span class="eyebrow">Led by</span><h3>Vasishta Chary</h3><p>Since 2013, Vasishta has built startups, communities and operating systems. Every engagement draws on the same systems he runs himself.</p><a class="link" href="about.html">About the practice →</a></div>
-</div><div class="cta-panel reveal">
-  <h2 class="display-m">What's stuck on your side?</h2>
-  <p>Twenty minutes, free. If we're not the right fit, we'll point you to who is.</p>
+<section class="section" id="company">
+  <div class="shell">
+    <div class="ctl reveal">
+  <div class="ctl-head"><div><span class="eyebrow">The company</span><h2 class="display-m">A product company that became a practice</h2></div><p>Ascian has been building since 2013. The systems we build for clients come from building our own.</p></div>
+  <ol class="ctl-track">
+    <li style="--i:0"><span class="ctl-when">2013</span><h3>Founded in Delhi NCR</h3><p>Started as a product-oriented software company.</p></li><li style="--i:1"><span class="ctl-when">Product years</span><h3>Software and machine learning</h3><p>Ecommerce and fashion products, and an ML team focused on NLP and computer vision.</p></li><li style="--i:2"><span class="ctl-when">Relaunch</span><h3>A services practice</h3><p>Growth, community, and AI and automation, for founders and teams.</p></li><li style="--i:3"><span class="ctl-when">Now</span><h3>Working with founders and teams</h3><p>25+ communities built, 10+ teams worked with, 6 client results.</p></li>
+  </ol>
+  
+</div>
+    <div class="cta-strip reveal">
+  <div><h2>What's stuck on your side?</h2><p>Twenty minutes, free. If we're not the right fit, we'll point you to who is.</p></div>
   <div class="actions"><a class="btn btn-primary" href="contact.html">Book a 20-minute call <span class="arr">→</span></a><a class="btn btn-ghost" href="mailto:vasishtachary@ascian.in">Email us</a></div>
-</div></div>
+</div>
+  </div>
 </section>
 </main>
 
@@ -1593,6 +1677,31 @@ function initSite(root, { revealAll = false } = {}) {
 
   initTabs(root);
   initBoard(root);
+  initHeadline(root);
+}
+
+// Hero headline: wrap each word so CSS can rise them in one after another.
+function initHeadline(root) {
+  var h = root.querySelector('.hero-head');
+  if (!h || h.querySelector('.w') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var i = 0;
+  h.classList.add('is-sheen');
+  setTimeout(function () { h.classList.remove('is-sheen'); }, 4800);
+  (function wrap(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 1) return wrap(n);
+      if (n.nodeType !== 3) return;
+      var f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (t) {
+        if (!t) return;
+        if (/^\s+$/.test(t)) return f.appendChild(document.createTextNode(t));
+        var s = document.createElement('span');
+        s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = t;
+        f.appendChild(s);
+      });
+      n.parentNode.replaceChild(f, n);
+    });
+  })(h);
 }
 
 // Tabs ([data-tabs]: results console, offer picker). Click or arrow keys; panels are server-rendered.
@@ -1622,7 +1731,8 @@ function initTabs(root) {
   });
 }
 
-// Engagement board: step the hot card through its states; count the stats up once.
+// Engagement board: one card walks the columns; text, week, rail and outputs follow the step data.
+// Counters ([data-count]) anywhere in root count up once.
 function initBoard(root, opts) {
   var still = opts && opts.still;
   var reduce = still || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1636,25 +1746,40 @@ function initBoard(root, opts) {
   root.querySelectorAll('[data-eb-steps]').forEach(function (board) {
     var steps = JSON.parse(board.getAttribute('data-eb-steps') || '[]'), hot = board.querySelector('[data-eb-hot]');
     if (reduce || !hot || steps.length < 2) return;
-    var state = hot.querySelector('[data-eb-state]'), week = board.querySelector('[data-eb-week]'), i = 0;
-    setInterval(function () {
-      i = (i + 1) % steps.length;
-      var col = board.querySelector('[data-col="' + steps[i][2] + '"]');
-      if (!col) return;
+    var cols = Array.prototype.slice.call(board.querySelectorAll('.eboard-col')), keys = cols.map(function (c) { return c.getAttribute('data-col'); });
+    var rail = board.querySelectorAll('.eboard-rail i'), outs = board.querySelectorAll('.eboard-out li');
+    var txt = hot.querySelector('[data-eb-text]'), st = hot.querySelector('[data-eb-state]'), week = board.querySelector('[data-eb-week]');
+    var i = +board.getAttribute('data-eb-start') || 0;
+    function paint(s) {
+      var at = keys.indexOf(s.col);
+      cols.forEach(function (c, k) { c.classList.toggle('is-here', k === at); });
+      rail.forEach(function (r, k) { r.classList.toggle('on', k <= at); });
+      outs.forEach(function (o, k) { o.classList.toggle('on', k < s.done); });
+      week.textContent = s.week;
+      hot.classList.add('is-swap');
+      setTimeout(function () { txt.textContent = s.text; st.textContent = s.state; hot.classList.remove('is-swap'); }, 300);
+    }
+    function move(col) {
       var r0 = hot.getBoundingClientRect();
       col.appendChild(hot);
       var r1 = hot.getBoundingClientRect();
       hot.style.transition = 'none';
       hot.style.transform = 'translate(' + (r0.left - r1.left) + 'px,' + (r0.top - r1.top) + 'px)';
-      requestAnimationFrame(function () { hot.style.transition = ''; hot.style.transform = ''; });
-      if (state) state.textContent = steps[i][0];
-      if (week) week.textContent = steps[i][1];
-      board.querySelectorAll('.eboard-col').forEach(function (c) {
-        var n = c.querySelectorAll('.eboard-card').length, s = c.querySelector('[data-eb-count]');
-        if (s) s.textContent = n;
-        c.classList.toggle('got', c === col && steps[i][2] !== steps[0][2]);
-      });
-    }, 2600);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hot.style.transition = ''; hot.style.transform = ''; }); });
+    }
+    setInterval(function () {
+      var next = (i + 1) % steps.length, s = steps[next], col = cols[keys.indexOf(s.col)];
+      if (!col) return;
+      if (next === 0) {
+        // Loop: fade out at the end, reappear at the start rather than sliding backwards.
+        hot.classList.add('is-out');
+        setTimeout(function () { col.appendChild(hot); paint(s); hot.classList.remove('is-out'); }, 400);
+      } else {
+        if (col !== hot.parentNode) move(col);
+        paint(s);
+      }
+      i = next;
+    }, 2800);
   });
 }
 

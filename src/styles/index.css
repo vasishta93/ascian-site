@@ -35,4 +35,5 @@
 @import '../components/offer-picker/offer-picker.css';
 @import '../components/process-flow/process-flow.css';
 @import '../components/company-timeline/company-timeline.css';
+@import '../components/lighthouse/lighthouse.css';
 @import './motion.css';

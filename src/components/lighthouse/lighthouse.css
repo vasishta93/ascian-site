@@ -1,0 +1,14 @@
+.lh { display: block; fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linejoin: round; }
+.lh .lh-band { stroke: var(--accent); stroke-width: 3; }
+.lh .lh-lamp { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .9)); }
+/* Turning beam: a soft wedge rotating around the lamp. The parent sets --lh-x / --lh-y (lamp position). */
+.lh-beam {
+  position: absolute; left: var(--lh-x, 50%); top: var(--lh-y, 50%); width: 1400px; height: 1400px; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--lh-a, 0deg));
+  background: conic-gradient(from -8deg, rgba(var(--accent-rgb), .22), transparent 16deg, transparent 344deg, rgba(var(--accent-rgb), .22));
+  -webkit-mask-image: radial-gradient(circle, #000 4%, transparent 45%); mask-image: radial-gradient(circle, #000 4%, transparent 45%);
+  animation: lh-turn 8s linear infinite;
+}
+@property --lh-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes lh-turn { to { --lh-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .lh-beam { animation: none; --lh-a: 300deg; } }

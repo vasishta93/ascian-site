@@ -1,4 +1,5 @@
 import { html } from '../../lib/html.js';
+import { lighthouse } from '../lighthouse/lighthouse.js';
 
 const icons = {
   call: '<path d="M4 5h16v10H8l-4 4z"/>',
@@ -9,9 +10,10 @@ const icons = {
 
 /**
  * Process flow: the engagement as an infographic. Icon nodes on a line that fills when revealed,
- * with a marker that runs along it. steps: [{ icon, when, title, text, items }].
+ * with a pulse of light that runs along it, like a beam. kicker: optional line beside a small lighthouse. steps: [{ icon, when, title, text, items }].
  */
-export const processFlow = ({ steps, footnote, aside }) => html`<div class="pflow reveal">
+export const processFlow = ({ steps, footnote, aside, kicker }) => html`<div class="pflow reveal">
+  ${kicker ? html`<p class="pflow-kicker">${lighthouse()}${kicker}</p>` : ''}
   <ol class="pflow-lanes">
     ${steps.map((s, i) => html`<li class="pflow-node" style="--i:${i}">
       <span class="pflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[s.icon] || ''}</svg></span>

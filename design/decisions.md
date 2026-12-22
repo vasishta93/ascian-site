@@ -1,3 +1,18 @@
+## 2026-12-22: Real logo and green, Insights removed, lighthouse motif
+
+- **Context:** the owner asked for the actual Ascian logo and colours, for the Insights page to go, and for the lighthouse concept to run through the page.
+- **Decision:**
+  - Logo: the Ascian emblem (ring and returning arrow) with an "ASCIAN SOLUTIONS" wordmark. It was traced to SVG from the original site's 114px icon, in an on-dark version and the original-colour version.
+  - Accent: lime is replaced by the original brand green `#88c425`. The emblem greens `#3b823e` and `#226f28` and the ring charcoal `#3e3f43` are recorded in the brief.
+  - Insights: the page, the nav link and the footer Resources column are removed.
+  - Lighthouse (round 5, option B):
+    - the process line is a glowing beam, with a pulse of light and the kicker "Every step lit before you take it";
+    - the CTA strip has a lighthouse with a turning beam, and its line adds "We'll help you see the way through";
+    - the timeline's "Now" stop glows.
+- **Consequences:**
+  - An original vector logo file would still be better than the trace; this is listed as pending in the brief.
+  - `serviceCard` has no page any more and is kept in Storybook.
+
 ## 2026-12-22: Hero B, a coherent board, and a company close
 
 - **Context:** the owner asked for more depth and motion in the hero, called the board illogical, rejected four founder-photo treatments and asked for the site to read as an agency, not a founder.

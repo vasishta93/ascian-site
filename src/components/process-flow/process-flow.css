@@ -2,20 +2,22 @@
 .pflow-lanes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .pflow-lanes::before, .pflow-lanes::after { content: ""; position: absolute; left: 0; top: 27px; height: 2px; }
 .pflow-lanes::before { right: 0; background: var(--line-strong); }
-.pflow-lanes::after { width: 0; background: var(--accent); transition: width 2.2s var(--ease) .2s; }
+.pflow-lanes::after { width: 0; background: linear-gradient(90deg, rgba(var(--accent-rgb), .25), var(--accent)); box-shadow: 0 0 18px 2px rgba(var(--accent-rgb), .45); transition: width 2.2s var(--ease) .2s; }
 .pflow.in .pflow-lanes::after { width: 100%; }
 .pflow-node { position: relative; }
 .pflow-icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; position: relative; z-index: 1; background: var(--bg); border: 1px solid var(--line-strong); transition: border-color .4s, background .4s; transition-delay: calc(.3s + var(--i) * .5s); }
-.pflow.in .pflow-icon { border-color: var(--accent-border); background: var(--panel-2); box-shadow: 0 0 0 6px var(--bg-2); }
+.pflow.in .pflow-icon { border-color: var(--accent-border); background: var(--panel-2); box-shadow: 0 0 0 6px var(--bg-2), 0 0 24px -2px rgba(var(--accent-rgb), .55); }
 .pflow-icon svg { width: 22px; height: 22px; stroke: var(--fg); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pflow-when { display: block; margin: 18px 0 4px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--accent); }
 .pflow-node h3 { font-weight: 500; font-size: 20px; letter-spacing: -.015em; margin-bottom: 8px; }
 .pflow-node p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
 .pflow-node ul { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .pflow-node ul li { padding: 5px 0; border-top: 1px dashed var(--line-strong); }
-.pflow-runner { position: absolute; top: 22px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .18); opacity: 0; z-index: 2; }
+.pflow-runner { position: absolute; top: 23px; left: 0; width: 90px; height: 10px; border-radius: 5px; background: radial-gradient(ellipse at 70% 50%, #f4ffe0, rgba(var(--accent-rgb), .9) 30%, transparent 70%); filter: blur(1px); opacity: 0; z-index: 0; }
+.pflow-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
+.pflow-kicker .lh { width: 14px; height: 28px; }
 .pflow.in .pflow-runner { animation: pflow-run 6s var(--ease) 2.6s infinite; }
-@keyframes pflow-run { 0% { left: 0; opacity: 0; } 8%, 85% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+@keyframes pflow-run { 0% { left: 0; opacity: 0; } 8%, 85% { opacity: 1; } 100% { left: calc(100% - 90px); opacity: 0; } }
 .pflow-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
 .pflow-aside { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted-2); }
 @media (max-width: 900px) {

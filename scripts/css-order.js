@@ -12,6 +12,6 @@ export const cssOrder = [
   'components/trust-band/trust-band', 'components/service-row/service-row', 'components/steps/steps',
   'components/values/values', 'components/testimonial/testimonial', 'components/faq/faq', 'components/contact-form/contact-form',
   'components/engagement-board/engagement-board', 'components/results-console/results-console',
-  'components/offer-picker/offer-picker', 'components/process-flow/process-flow', 'components/company-timeline/company-timeline',
+  'components/offer-picker/offer-picker', 'components/process-flow/process-flow', 'components/company-timeline/company-timeline', 'components/lighthouse/lighthouse',
   'styles/motion',
 ];

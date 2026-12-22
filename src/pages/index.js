@@ -68,14 +68,14 @@ export const sections = {
       side: 'Pricing is on enquiry. Every scope is agreed in writing before work starts. <a class="link" href="services.html">Full details →</a>' })}
     ${offerPicker({ offers })}` }),
   process: () => section({ id: 'process', body: html`${sectionHead({ eyebrow: 'How it runs', title: 'From a 20-minute call to a system you own' })}
-    ${processFlow({ steps: process, footnote: 'No build before a plan. <b>No plan before a conversation.</b>', aside: 'Durations from our standard offers' })}` }),
+    ${processFlow({ steps: process, kicker: 'Every step lit before you take it', footnote: 'No build before a plan. <b>No plan before a conversation.</b>', aside: 'Durations from our standard offers' })}` }),
   close: () => section({ id: 'company', body: html`${companyTimeline({
       eyebrow: 'The company', title: 'A product company that became a practice',
       side: 'Ascian has been building since 2013. The systems we build for clients come from building our own.',
       stops: companyStops })}
     ${ctaStrip({
       title: "What's stuck on your side?",
-      text: "Twenty minutes, free. If we're not the right fit, we'll point you to who is.",
+      text: "Twenty minutes, free. We'll help you see the way through, and if we're not the right fit, we'll point you to who is.",
       buttons: [
         { label: 'Book a 20-minute call', href: 'contact.html', arrow: true },
         { label: 'Email us', href: `mailto:${site.email}`, variant: 'ghost' },

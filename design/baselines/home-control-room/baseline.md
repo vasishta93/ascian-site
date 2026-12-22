@@ -8,7 +8,7 @@ status: draft   # draft -> reviewed -> exploring -> translated
 
 <!-- auto:start (rewritten by scripts/baseline.mjs) -->
 Snapshot: `snapshot.html` · Screenshots: `desktop.png` (1440) · `tablet.png` (834) · `mobile.png` (390)
-Source commit: 5e090ed · Taken: 2026-12-22 · Horizontal overflow: desktop 0px, tablet 0px, mobile 0px
+Source commit: b7fb0cd · Taken: 2026-12-22 · Horizontal overflow: desktop 0px, tablet 0px, mobile 0px
 
 ### Components and classes in play
 - `components/brand/brand`: .brand .brand-mark .brand-text
@@ -17,8 +17,9 @@ Source commit: 5e090ed · Taken: 2026-12-22 · Horizontal overflow: desktop 0px,
 - `components/engagement-board/engagement-board`: .eboard-stage .eboard .eboard-head .eboard-live .eboard-rail .on .eboard-cols .eboard-col .eboard-col-h .is-here .eboard-card .is-hot .eboard-out
 - `components/hero-visual/hero-visual`: .hero-grid
 - `components/hero/hero`: .hero .hero-floor .hero-inner .hero-head .hero-proof
+- `components/lighthouse/lighthouse`: .lh .lh-lamp .lh-band .lh-beam
 - `components/offer-picker/offer-picker`: .is-on .offers .offers-scale .offers-list .offers-t .offers-d .offers-g .offers-spec .offers-spec-k
-- `components/process-flow/process-flow`: .pflow .pflow-lanes .pflow-node .pflow-icon .pflow-when .pflow-runner .pflow-foot .pflow-aside
+- `components/process-flow/process-flow`: .pflow .pflow-kicker .pflow-lanes .pflow-node .pflow-icon .pflow-when .pflow-runner .pflow-foot .pflow-aside
 - `components/results-console/results-console`: .rconsole .rconsole-list .rconsole-panel .rconsole-head .rconsole-story .rconsole-headline .rconsole-kpis .rconsole-chart .rconsole-chart-h .ax .b0 .b1 .v .rconsole-bars .rconsole-note
 - `components/section-head/section-head`: .sec-head .side
 - `components/trust-band/trust-band`: .trust .trust-inner .trust-marks .t-label .trust-logos

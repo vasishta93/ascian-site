@@ -55,6 +55,7 @@ Rules of composition:
 - Display headings weight 500; never 700+ (the brand wordmark is the exception).
 - Don't group everything in threes. Vary counts and shapes; show things working (board, console, flow) rather than describing them in matching cards.
 - Copy talks to the reader ("What's stuck on your side?"), not about the company. No taglines.
+- Brand idea: Ascian is a lighthouse for stuck ideas. Light is the metaphor (the process line is a beam, the CTA has a lighthouse, "Now" glows like a lamp). Use it sparingly; no new claims.
 - The site presents an organisation, not a person: no founder photo. The founder is named only in About's leadership section and the footer line.
 - Animated diagrams must be logically consistent at every frame (the board's card, rail, timing and outputs always agree).
 - One primary button per view: the header "Book a call" is the ghost variant so the hero CTA leads.
@@ -86,6 +87,7 @@ Rules of composition:
 | Hero company figures | `hero({ proof })` row under the buttons; counts up once | figures inside the board |
 | The company's arc (Home close, About story) | `companyTimeline({ stops: companyStops })` from `content/company.js`; `logos` optional | a founder photo or founder card |
 | Slim closing ask | `ctaStrip({ title, text, buttons })` (Home) | |
+| The lighthouse motif | `lighthouse({ beam? })`: line-drawn tower, lit lamp; `beam` adds a turning wedge (parent sets `--lh-x/--lh-y`). Used in the process kicker and the CTA strip | stock lighthouse imagery |
 | Closing call to action | `ctaBand()` (interior pages; Contact has none) | |
 | Tabs | any `[data-tabs]` with `role=tab` buttons and server-rendered panels; `site.js` wires clicks and arrow keys | |
 | Q&A | `faq()` (one open at a time; behaviour in `src/scripts/site.js`) | |
@@ -134,6 +136,7 @@ flowchart LR
   hero(hero)
   hero_visual(hero-visual)
   impact_strip(impact-strip)
+  lighthouse(lighthouse)
   logo_wall(logo-wall)
   method(method)
   offer_picker(offer-picker)
@@ -157,6 +160,7 @@ flowchart LR
   case_card --> eyebrow
   company_timeline --> button
   company_timeline --> eyebrow
+  company_timeline --> lighthouse
   cta_band --> button
   cta_band --> eyebrow
   cta_band --> section
@@ -207,6 +211,7 @@ flowchart LR
   page_work --> section_head
   page_work --> testimonial
   practice_card --> tag_chip
+  process_flow --> lighthouse
   section_head --> eyebrow
   service_row --> tag_chip
   site_footer --> brand
@@ -222,7 +227,7 @@ flowchart LR
 | **button** (component)<br>`src/components/button`<br>`button()` `actions()` | `.btn` `.btn-primary` `.btn-ghost` `.actions` `.actions--center` | — | via company-timeline<br>via cta-band<br>via hero<br>via offer-picker<br>via page-hero<br>via site-header | yes |
 | **capability-card** (component)<br>`src/components/capability-card`<br>`capabilityCard()` `capabilityGrid()` | `.caps` `.capability-card` | — | services/ai | yes |
 | **case-card** (component)<br>`src/components/case-card`<br>`caseCard()` `caseGrid()` | `.case-grid` `.case-card` `.case-top` `.case-logo` `.case-kicker` `.case-metrics` `.case-grid--3` | eyebrow | services/community<br>work/cases | yes |
-| **company-timeline** (component)<br>`src/components/company-timeline`<br>`companyTimeline()` `ctaStrip()` | `.ctl` `.ctl-head` `.ctl-track` `.ctl-when` `.ctl-foot` `.ctl-logos` `.cta-strip` | eyebrow, button | about/story<br>home/close | yes |
+| **company-timeline** (component)<br>`src/components/company-timeline`<br>`companyTimeline()` `ctaStrip()` | `.ctl` `.ctl-head` `.ctl-track` `.ctl-when` `.ctl-foot` `.ctl-logos` `.cta-strip` | eyebrow, button, lighthouse | about/story<br>home/close | yes |
 | **contact-form** (component)<br>`src/components/contact-form`<br>`contactForm()` | `.contact-form` | — | contact/reach | yes |
 | **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>services/cta<br>work/cta | yes |
 | **engagement-board** (component)<br>`src/components/engagement-board`<br>`engagementBoard()` | `.eboard-stage` `.eboard` `.eboard-rail` `.eboard-col` `.eboard-head` `.eboard-live` `.eboard-cols` `.eboard-col-h` `.eboard-card` `.eboard-out` | — | home/hero | yes |
@@ -232,13 +237,14 @@ flowchart LR
 | **hero** (component)<br>`src/components/hero`<br>`hero()` | `.hero` `.hero-inner` `.hero-head` `.hero-floor` `.hero-proof` | eyebrow, button | home/hero | yes |
 | **hero-visual** (component)<br>`src/components/hero-visual`<br>`heroVisual()` | `.hero-grid` `.hero-visual` `.hv-head` `.hv-dot` `.hv-track` `.hv-n` `.hv-state` `.hv-proof` | eyebrow | — | yes |
 | **impact-strip** (component)<br>`src/components/impact-strip`<br>`impactStrip()` | `.impact` `.impact-cell` | — | work/impact | yes |
+| **lighthouse** (component)<br>`src/components/lighthouse`<br>`lighthouse()` | `.lh` `.lh-beam` | — | via company-timeline<br>via process-flow | yes |
 | **logo-wall** (component)<br>`src/components/logo-wall`<br>`logoWall()` | `.wall` | — | work/wall | yes |
 | **method** (component)<br>`src/components/method`<br>`method()` | `.method` `.method-step` | — | about/leadership<br>services/method | yes |
 | **offer-picker** (component)<br>`src/components/offer-picker`<br>`offerPicker()` | `.offers` `.offers-scale` `.offers-list` `.offers-t` `.offers-d` `.offers-g` `.offers-spec` `.offers-spec-k` | button | home/offers | yes |
 | **page-hero** (component)<br>`src/components/page-hero`<br>`pageHero()` | `.page-hero` | eyebrow, button | about/hero<br>contact/hero<br>services/hero<br>work/hero | yes |
 | **panel** (component)<br>`src/components/panel`<br>`panel()` | `.panel` `.panel--tick` | — | — | yes |
 | **practice-card** (component)<br>`src/components/practice-card`<br>`practiceCard()` `practiceGrid()` | `.practice-grid` `.practice-card` `.practice-card-head` | tag-chip | — | yes |
-| **process-flow** (component)<br>`src/components/process-flow`<br>`processFlow()` | `.pflow` `.pflow-lanes` `.pflow-node` `.pflow-icon` `.pflow-when` `.pflow-runner` `.pflow-foot` `.pflow-aside` | — | home/process | yes |
+| **process-flow** (component)<br>`src/components/process-flow`<br>`processFlow()` | `.pflow` `.pflow-lanes` `.pflow-node` `.pflow-icon` `.pflow-when` `.pflow-runner` `.pflow-kicker` `.pflow-foot` `.pflow-aside` | lighthouse | home/process | yes |
 | **results-console** (component)<br>`src/components/results-console`<br>`resultsConsole()` | `.rconsole` `.rconsole-list` `.rconsole-panel` `.rconsole-head` `.rconsole-story` `.rconsole-headline` `.rconsole-kpis` `.rconsole-chart` `.rconsole-chart-h` `.rconsole-bars` `.rconsole-note` | — | home/results | yes |
 | **section** (component)<br>`src/components/section`<br>`section()` | — | — | about/leadership<br>about/story<br>about/values<br>contact/reach<br>home/close<br>home/offers<br>home/process<br>home/results<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/cases<br>work/impact<br>work/testimonials<br>work/wall<br>via cta-band | yes |
 | **section-head** (component)<br>`src/components/section-head`<br>`sectionHead()` | `.sec-head` | eyebrow | about/leadership<br>about/values<br>home/offers<br>home/process<br>home/results<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/testimonials<br>work/wall | yes |
@@ -271,14 +277,14 @@ flowchart LR
 | `--bg-2` | `#0f1217` | company-timeline, contact-form, engagement-board, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, site-header |
 | `--panel` | `#151922` | button, company-timeline, engagement-board, faq, feature-split, hero-visual, offer-picker, panel, process-flow, results-console, service-row, values |
 | `--panel-2` | `#1b202b` | engagement-board, offer-picker, panel, process-flow, results-console, service-row, testimonial |
-| `--fg` | `#eef0ee` | button, case-card, contact-form, engagement-board, faq, feature-split, hero, logo-wall, practice-card, process-flow, results-console, service-card, service-row, testimonial, site-header |
+| `--fg` | `#eef0ee` | button, case-card, contact-form, engagement-board, faq, feature-split, hero, lighthouse, logo-wall, practice-card, process-flow, results-console, service-card, service-row, testimonial, site-header |
 | `--muted` | `#98a0ab` | brand, button, capability-card, case-card, company-timeline, contact-form, cta-band, engagement-board, faq, feature-split, hero, hero-visual, impact-strip, logo-wall, method, offer-picker, practice-card, process-flow, results-console, section-head, service-card, service-row, steps, tag-chip, trust-band, values, site-footer, site-header |
 | `--muted-2` | `#868e9b` | case-card, contact-form, engagement-board, hero-visual, method, offer-picker, practice-card, process-flow, results-console, service-row, steps, testimonial, trust-band, values, site-footer |
 | `--line` | `#232833` | company-timeline, contact-form, engagement-board, faq, feature-split, hero, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, service-card, service-row, testimonial, values, site-footer, site-header |
 | `--line-soft` | `#1b1f29` | hero-visual, page-hero, trust-band, site-footer, site-header |
 | `--line-strong` | `#333c4c` | button, company-timeline, engagement-board, logo-wall, offer-picker, panel, process-flow, results-console, service-row, tag-chip, values |
-| `--accent` | `#88c425` | button, case-card, company-timeline, contact-form, engagement-board, hero, hero-visual, impact-strip, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
-| `--accent-rgb` | `136, 196, 37` | button, company-timeline, hero, offer-picker, process-flow |
+| `--accent` | `#88c425` | button, case-card, company-timeline, contact-form, engagement-board, hero, hero-visual, impact-strip, lighthouse, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
+| `--accent-rgb` | `136, 196, 37` | button, company-timeline, hero, lighthouse, offer-picker, process-flow |
 | `--accent-hover` | `#9dd648` | button |
 | `--accent-border` | `rgba(var(--accent-rgb), .35)` | company-timeline, engagement-board, offer-picker, process-flow |
 | `--accent-dim` | `#61773c` | globals only |
