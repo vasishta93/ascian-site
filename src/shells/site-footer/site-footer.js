@@ -16,7 +16,7 @@ export const siteFooter = () => html`<footer class="site-footer">
       </div>`)}
     </div>
     <div class="footer-base">
-      <span>© ${site.year} Ascian Solutions · Solving problems since 2013</span>
+      <span>© ${site.year} Ascian Solutions</span>
       <span class="led">Led by Vasishta Chary</span>
     </div>
   </div>

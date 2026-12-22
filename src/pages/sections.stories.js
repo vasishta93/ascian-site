@@ -4,13 +4,11 @@ import { pages } from './index.pages.js';
 export default { title: 'Sections', parameters: { layout: 'fullscreen' } };
 
 export const HomeHero = { name: 'Home / hero', render: () => pages.home.sections.hero() };
-export const HomeTrust = { name: 'Home / trust', render: () => pages.home.sections.trust() };
-export const HomePractice = { name: 'Home / practice', render: () => pages.home.sections.practice() };
+export const HomeLogos = { name: 'Home / logos', render: () => pages.home.sections.logos() };
 export const HomeResults = { name: 'Home / results', render: () => pages.home.sections.results() };
-export const HomeServices = { name: 'Home / services', render: () => pages.home.sections.services() };
-export const HomeStart = { name: 'Home / start', render: () => pages.home.sections.start() };
-export const HomeFounder = { name: 'Home / founder', render: () => pages.home.sections.founder() };
-export const HomeCta = { name: 'Home / cta', render: () => pages.home.sections.cta() };
+export const HomeOffers = { name: 'Home / offers', render: () => pages.home.sections.offers() };
+export const HomeProcess = { name: 'Home / process', render: () => pages.home.sections.process() };
+export const HomeClose = { name: 'Home / close', render: () => pages.home.sections.close() };
 export const ServicesHero = { name: 'Services / hero', render: () => pages.services.sections.hero() };
 export const ServicesOffers = { name: 'Services / offers', render: () => pages.services.sections.offers() };
 export const ServicesMethod = { name: 'Services / method', render: () => pages.services.sections.method() };

@@ -1,0 +1,29 @@
+{
+  "exploration": "home-redesign",
+  "round": 2,
+  "title": "Concept B developed",
+  "baseline": "home-polish",
+  "target": "page:home",
+  "previous": {
+    "round": "round-01",
+    "id": "v2"
+  },
+  "artifact": {
+    "slug": "e0095e03-8ecd-4f0e-a8eb-1e53becb1dee",
+    "version": "1797912311-dd9e"
+  },
+  "pick": null,
+  "variants": [
+    {
+      "id": "v2",
+      "name": "Control room, round 2",
+      "changes": [
+        "Hero board steps the plan card Path \u2192 System \u2192 handed over, with the week counter",
+        "Results console leads with each client's headline figure",
+        "Offers get their own lit band and a week scale on the gauges",
+        "Process line has a travelling marker",
+        "Mobile menu"
+      ]
+    }
+  ]
+}

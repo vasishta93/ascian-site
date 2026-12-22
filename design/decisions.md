@@ -1,3 +1,23 @@
+## 2026-12-22: Home redesign, concept B "control room"
+
+- **Context:** the owner rejected the polished home as still robotic and template-like. Their asks:
+  - stop grouping everything in threes;
+  - more conversation, motion, texture and depth;
+  - drop the practice-areas section and the taglines;
+  - a simpler hero;
+  - better proof;
+  - stronger offers and process, the process as an infographic, more dashboard.
+- **Decision:** two concepts were compared side by side (`design/explorations/home-redesign/round-01`). The owner picked B, refined in round 02, and it is now built into `src/`:
+  - new components: engagement-board, results-console, offer-picker, process-flow and closing (founder card + CTA panel);
+  - Home reduced to six sections: hero → logos → results → offers → process → close;
+  - global tokens moved to B: deeper ink, gradient panels with `--depth`, radii 10/14/18, display weight 500, Inter buttons, lime eyebrows, dot field and grain;
+  - the "Think AI. Think Ascian." quote and the "Solving problems since 2013" footer tagline removed;
+  - every figure comes from the existing case and offer content (no new claims).
+- **Rationale:** the proof and the process are the product. Showing them working, as a board, a console and a flow, reads as an operation rather than a brochure.
+- **Consequences:**
+  - `practiceGrid`, `heroVisual` and `steps` are no longer used on any page; they are kept in Storybook.
+  - Interior pages inherit the new surfaces through tokens, but their layouts are unchanged; they are a candidate for the same treatment.
+
 ## 2026-12-22: unslop polish pass
 
 - **Context:** an unslop audit (heydamir/unslop) of the home page found light slop:

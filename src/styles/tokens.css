@@ -1,13 +1,13 @@
 :root {
   /* Colour */
-  --bg: #0b0d10;
-  --bg-2: #10131a;
-  --panel: #131722;
-  --panel-2: #171b26;
-  --fg: #f2f1ec;
-  --muted: #97a0ad;
+  --bg: #090b0e;
+  --bg-2: #0f1217;
+  --panel: #151922;
+  --panel-2: #1b202b;
+  --fg: #eef0ee;
+  --muted: #98a0ab;
   /* Faint text and labels. Lightened from #6b7380 (3.6–4.1:1) to pass AA 4.5:1 on --bg, --bg-2, --panel and --panel-2. */
-  --muted-2: #7e8694;
+  --muted-2: #868e9b;
   --line: #232833;
   --line-soft: #1b1f29;
   --line-strong: #333c4c;                        /* hover border on panels and service rows */
@@ -16,7 +16,7 @@
   --accent-hover: #daf65a;                       /* primary button hover */
   --accent-border: rgba(var(--accent-rgb), .35); /* lime hairline (tag chip) */
   --accent-dim: #9fc21e;
-  --accent-ink: #0b0d10;
+  --accent-ink: #090b0e;
 
   /* Type */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -35,7 +35,9 @@
   --track-wide: .02em;
 
   /* Shape */
-  --radius: 4px;
+  --radius: 10px;                                /* controls: buttons, tabs, inputs */
+  --radius-md: 14px;                             /* inset tiles inside a panel */
+  --radius-lg: 18px;                             /* panels and cards */
   --radius-sm: 3px;                              /* inset tiles inside a panel (metrics, pipeline rows) */
   --radius-pill: 20px;
 
@@ -44,6 +46,8 @@
   --max: 1240px;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+  /* Depth: a top highlight plus a soft drop. Panels, the board, the console. */
+  --depth: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 30px 60px -30px rgba(0, 0, 0, .7);
 }
 
 /* Motif: joined cells. A grid whose cells are split by 1px hairlines is drawn as `gap: 1px`

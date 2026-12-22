@@ -23,35 +23,38 @@ Rules of composition:
 
 | Need | Token(s) | Notes |
 |---|---|---|
-| Page background | `--bg` | Ink `#0b0d10`. Theme is dark only. |
+| Page background | `--bg` | Ink `#090b0e`. Theme is dark only. A fixed dot field and film grain sit behind everything (`base.css`). |
 | Inset cells, joined-cell grids, form fields | `--bg-2` | |
-| Card surface / hover | `--panel` / `--panel-2` | Panels lift and switch to `--panel-2` on hover. |
+| Card surface / inset tile | `--panel` / `--panel-2` | Panels use a `--panel` → `--bg-2` gradient with `--depth`. |
+| Depth | `--depth` | Inset top highlight plus soft drop shadow. On every panel-like surface (panel, board, console, offer spec, process flow, closing cards). |
 | Text / secondary / labels | `--fg` / `--muted` / `--muted-2` | `--muted-2` is the dimmest text allowed (AA on every surface). |
 | Hairlines | `--line-soft` < `--line` < `--line-strong` | Section borders, card borders, hover borders. |
-| The accent | `--accent`, `--accent-hover`, `rgba(var(--accent-rgb), a)` | **Lime is rationed.** It goes on the primary button, the hero headline highlight (`.hl`), the hero engagement panel, the key figure in each case card (first metric), impact numbers, the brand mark and the focus ring. Nowhere else: eyebrows, chips, step numbers, links and bullets are neutral. `--accent-ink` for text on lime. |
+| The accent | `--accent`, `--accent-hover`, `rgba(var(--accent-rgb), a)` | **Lime is rationed.** It goes on the primary button, the hero headline highlight (`.hl`), the hero engagement board, the key figure in each case card (first metric), the results-console headline figure, the selected offer gauge, impact numbers, eyebrows, the brand mark and the focus ring. Chips, step numbers, links and bullets stay neutral. `--accent-ink` for text on lime. |
 | Type families | `--font-display` (Space Grotesk), `--font-body` (Inter), `--font-mono` (JetBrains Mono) | Self-hosted in `fonts/` via `fonts.css`. |
-| Headline sizes | `.display-xl` (h1 only), `.display-l` (section h2), `.display-m` (split-block h2) | In `typography.css`. |
+| Headline sizes | `.display-xl` (h1 only), `.display-l` (section h2), `.display-m` (split-block h2) | In `typography.css`. Weight 500, tight tracking. |
 | Mono labels | `--label-xs/sm/md` + `--track-tight/mid/wide` | **Sentence case**, never uppercase. Each label picks one size and one tracking from this set. Mono is for meta and figures. |
-| Shape | `--radius` (4px), `--radius-sm` (3px, inset tiles), `--radius-pill` | |
+| Shape | `--radius` (10px, controls), `--radius-md` (14px, inset tiles), `--radius-lg` (18px, panels), `--radius-pill` | |
 | Layout | `--max` (1240px), `--gutter` | `.shell` centres content; `section()` gives vertical rhythm (`size: 'tight'` for dense bands). |
-| Motion | `--ease`, `.reveal` | One fade-and-rise reveal on scroll. Hover is a colour or surface step only (no lift); press scales to .98. No looping animation. All off under reduced motion. |
+| Motion | `--ease`, `.reveal` | Fade-and-rise reveal on scroll. Motion is allowed where it explains something: the engagement board steps its plan card along, stats count up, the process line fills and a marker runs along it, charts grow in on tab switch. Hover is a surface step; press scales to .98. All of it is off under reduced motion. |
 
 ## Motifs → where they live
 
 | Motif | Implementation |
 |---|---|
 | Corner tick (the signature) | `.panel--tick::before` (primitive **panel**) on case cards, plus `.hero-visual::before`. Only on the two colour moments: do not add it to other cards |
-| Mono eyebrow with leading rule | `.eyebrow` (`eyebrow()`), always above a display heading |
+| Mono eyebrow (lime, no rule) | `.eyebrow` (`eyebrow()`), always above a display heading |
 | Numbered items 01, 02 | `.idx` (practice card), `.n` in service-row / steps / method / values |
 | Category tag chip | `.tag-chip` (`tagChip()`): sentence-case mono, neutral hairline pill |
 | Big metric numerals | `.m-num` (case card), `.hv-proof b` (hero visual), `.impact-cell .num` (impact strip) |
 | Joined cells (1px hairline grid) | `.joined` utility in `layout.css`: method, steps, case-metrics, hv-proof |
 | Dashed placeholder | **No component yet** (the old unused `.quote` class was removed). Testimonial placeholders are regular `testimonial()` cards with placeholder text. If you need a missing-content box, add a `placeholder` primitive (dashed `--line` border, `--muted-2` mono text) rather than an inline style. Never fake content. |
 
-## Polish rules (unslop pass, 2026-12)
+## Polish rules (unslop pass and Home redesign, 2026-12)
 
 - Headlines end without a full stop; paragraphs keep theirs.
-- Heading weight 600, never 700+ (the brand wordmark is the exception).
+- Display headings weight 500; never 700+ (the brand wordmark is the exception).
+- Don't group everything in threes. Vary counts and shapes; show things working (board, console, flow) rather than describing them in matching cards.
+- Copy talks to the reader ("What's stuck on your side?"), not about the company. No taglines.
 - One primary button per view: the header "Book a call" is the ghost variant so the hero CTA leads.
 - No decorative backgrounds (the hero grid was removed) and no fake-live motion (the hero dot is static).
 - Three case cards: two up, the third spans the row (`.case-grid--3`, applied automatically by `caseGrid`).
@@ -63,25 +66,31 @@ Rules of composition:
 | A section title | `sectionHead({ eyebrow, title, side? })` | a bare `<h2>` |
 | The page's h1 | `pageHero()` (interior) or `hero()` (home only) | a second h1 anywhere |
 | A row of buttons | `actions(buttons, { align })` | hand-written `.btn` groups |
-| A client result | `caseCard()` / `caseGrid()` with data from `content/cases.js` | new metric markup |
-| An offer | `serviceRow()` (numbered rows) with `content/offers.js` | `serviceCard()` |
+| Client results, interactive (Home) | `resultsConsole({ items: caseList })`: tabs, headline figure, KPIs, chart from `headline` + `shifts` / `bars` / `note` in `content/cases.js` | |
+| A client result card | `caseCard()` / `caseGrid()` with data from `content/cases.js` | new metric markup |
+| Offers, interactive (Home) | `offerPicker({ offers })`: week-scale gauges + spec sheet (`weeks`, `who` in `content/offers.js`) | |
+| An offer row | `serviceRow()` (numbered rows) with `content/offers.js` | `serviceCard()` |
 | A resource / status card | `serviceCard()` (pill label + key/value footer) | |
 | Practice area teaser | `practiceCard()` / `practiceGrid()` | |
-| Steps with durations and bullets | `steps()` (3 items) | `method()` |
+| The engagement process as an infographic | `processFlow({ steps: process })` with `content/process.js` | |
+| Steps with durations and bullets | `steps()` (3 items; no page uses it now) | `method()` |
 | Short labelled sequence or roles (4 items) | `method()` | |
 | Capability or feature list (4 up) | `capabilityGrid()` | |
 | Commitments / values (5 up) | `values()` | |
 | Copy beside a picture or form | `featureSplit({ left: featureCopy(), right: featureFigure() \| contactForm() })` | |
 | Big numbers in a bar | `impactStrip()` | |
 | Names as chips | `logoWall()`; logos as images: `trustBand()` | |
-| Closing call to action | `ctaBand()` (every page ends with one, except Contact) | |
+| Home hero visual | `engagementBoard()` (kanban that moves; behaviour in `site.js`) | `heroVisual()` (kept, unused) |
+| Home closing | `closingDuo({ left: founderCard(), right: ctaPanel() })` | |
+| Closing call to action | `ctaBand()` (interior pages; Contact has none) | |
+| Tabs | any `[data-tabs]` with `role=tab` buttons and server-rendered panels; `site.js` wires clicks and arrow keys | |
 | Q&A | `faq()` (one open at a time; behaviour in `src/scripts/site.js`) | |
 
 ## Page map
 
 | Page | Sections in order (keys of `sections`) |
 |---|---|
-| home (`index.html`) | hero → trust → practice → results → services → start → founder → cta |
+| home (`index.html`) | hero (engagement board) → logos → results (console) → offers (picker, `.band`) → process (flow) → close (founder + CTA) |
 | services | hero → offers (`#growth`, rows `#diagnostic` `#sprint` `#build`) → method → community → ai → faq → cta |
 | work | hero → impact → cases → wall → testimonials → cta |
 | about | hero → story → leadership → values → cta |
@@ -113,8 +122,10 @@ flowchart LR
   button(button)
   capability_card(capability-card)
   case_card(case-card)
+  closing(closing)
   contact_form(contact-form)
   cta_band(cta-band)
+  engagement_board(engagement-board)
   eyebrow(eyebrow)
   faq(faq)
   feature_split(feature-split)
@@ -123,9 +134,12 @@ flowchart LR
   impact_strip(impact-strip)
   logo_wall(logo-wall)
   method(method)
+  offer_picker(offer-picker)
   page_hero(page-hero)
   panel(panel)
   practice_card(practice-card)
+  process_flow(process-flow)
+  results_console(results-console)
   section(section)
   section_head(section-head)
   service_card(service-card)
@@ -139,6 +153,8 @@ flowchart LR
   site_footer[[site-footer]]
   site_header[[site-header]]
   case_card --> eyebrow
+  closing --> button
+  closing --> eyebrow
   cta_band --> button
   cta_band --> eyebrow
   cta_band --> section
@@ -146,6 +162,7 @@ flowchart LR
   hero --> button
   hero --> eyebrow
   hero_visual --> eyebrow
+  offer_picker --> button
   page --> site_footer
   page --> site_header
   page_about --> cta_band
@@ -161,17 +178,14 @@ flowchart LR
   page_contact --> section
   page_hero --> button
   page_hero --> eyebrow
-  page_home --> button
-  page_home --> case_card
-  page_home --> cta_band
-  page_home --> feature_split
+  page_home --> closing
+  page_home --> engagement_board
   page_home --> hero
-  page_home --> hero_visual
-  page_home --> practice_card
+  page_home --> offer_picker
+  page_home --> process_flow
+  page_home --> results_console
   page_home --> section
   page_home --> section_head
-  page_home --> service_row
-  page_home --> steps
   page_home --> trust_band
   page_insights --> cta_band
   page_insights --> page_hero
@@ -207,30 +221,35 @@ flowchart LR
 | Unit | Owns classes | Composes | Used in | Stories |
 |---|---|---|---|---|
 | **brand** (component)<br>`src/components/brand`<br>`brand()` | `.brand` `.brand-mark` `.brand-text` | — | via site-footer<br>via site-header | yes |
-| **button** (component)<br>`src/components/button`<br>`button()` `actions()` | `.btn` `.btn-primary` `.btn-ghost` `.actions` `.actions--center` | — | home/founder<br>via cta-band<br>via hero<br>via page-hero<br>via site-header | yes |
+| **button** (component)<br>`src/components/button`<br>`button()` `actions()` | `.btn` `.btn-primary` `.btn-ghost` `.actions` `.actions--center` | — | via closing<br>via cta-band<br>via hero<br>via offer-picker<br>via page-hero<br>via site-header | yes |
 | **capability-card** (component)<br>`src/components/capability-card`<br>`capabilityCard()` `capabilityGrid()` | `.caps` `.capability-card` | — | services/ai | yes |
-| **case-card** (component)<br>`src/components/case-card`<br>`caseCard()` `caseGrid()` | `.case-grid` `.case-card` `.case-top` `.case-logo` `.case-kicker` `.case-metrics` `.case-grid--3` | eyebrow | home/results<br>services/community<br>work/cases | yes |
+| **case-card** (component)<br>`src/components/case-card`<br>`caseCard()` `caseGrid()` | `.case-grid` `.case-card` `.case-top` `.case-logo` `.case-kicker` `.case-metrics` `.case-grid--3` | eyebrow | services/community<br>work/cases | yes |
+| **closing** (component)<br>`src/components/closing`<br>`founderCard()` `ctaPanel()` `closingDuo()` | `.closing-duo` `.founder-card` `.cta-panel` | eyebrow, button | home/close | yes |
 | **contact-form** (component)<br>`src/components/contact-form`<br>`contactForm()` | `.contact-form` | — | contact/reach | yes |
-| **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>home/cta<br>insights/cta<br>services/cta<br>work/cta | yes |
-| **eyebrow** (component)<br>`src/components/eyebrow`<br>`eyebrow()` `tag()` | — | — | via case-card<br>via cta-band<br>via feature-split<br>via hero<br>via hero-visual<br>via page-hero<br>via section-head | yes |
+| **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>insights/cta<br>services/cta<br>work/cta | yes |
+| **engagement-board** (component)<br>`src/components/engagement-board`<br>`engagementBoard()` | `.eboard-stage` `.eboard` `.eboard-head` `.eboard-live` `.eboard-cols` `.eboard-col` `.eboard-col-h` `.eboard-card` `.eboard-stats` | — | home/hero | yes |
+| **eyebrow** (component)<br>`src/components/eyebrow`<br>`eyebrow()` `tag()` | — | — | via case-card<br>via closing<br>via cta-band<br>via feature-split<br>via hero<br>via hero-visual<br>via page-hero<br>via section-head | yes |
 | **faq** (component)<br>`src/components/faq`<br>`faq()` | `.faq` `.faq-item` `.faq-q` `.faq-a` | — | services/faq | yes |
-| **feature-split** (component)<br>`src/components/feature-split`<br>`featureSplit()` `featureCopy()` `featureFigure()` | `.feature-split` `.feature-split-copy` `.feature-split-fig` `.feature-split-cap` | eyebrow | about/story<br>contact/reach<br>home/founder | yes |
+| **feature-split** (component)<br>`src/components/feature-split`<br>`featureSplit()` `featureCopy()` `featureFigure()` | `.feature-split` `.feature-split-copy` `.feature-split-fig` `.feature-split-cap` | eyebrow | about/story<br>contact/reach | yes |
 | **hero** (component)<br>`src/components/hero`<br>`hero()` | `.hero` `.hero-inner` `.hero-head` | eyebrow, button | home/hero | yes |
-| **hero-visual** (component)<br>`src/components/hero-visual`<br>`heroVisual()` | `.hero-grid` `.hero-visual` `.hv-head` `.hv-dot` `.hv-track` `.hv-n` `.hv-state` `.hv-proof` | eyebrow | home/hero | yes |
+| **hero-visual** (component)<br>`src/components/hero-visual`<br>`heroVisual()` | `.hero-grid` `.hero-visual` `.hv-head` `.hv-dot` `.hv-track` `.hv-n` `.hv-state` `.hv-proof` | eyebrow | — | yes |
 | **impact-strip** (component)<br>`src/components/impact-strip`<br>`impactStrip()` | `.impact` `.impact-cell` | — | work/impact | yes |
 | **logo-wall** (component)<br>`src/components/logo-wall`<br>`logoWall()` | `.wall` | — | work/wall | yes |
 | **method** (component)<br>`src/components/method`<br>`method()` | `.method` `.method-step` | — | about/leadership<br>services/method | yes |
+| **offer-picker** (component)<br>`src/components/offer-picker`<br>`offerPicker()` | `.offers` `.offers-scale` `.offers-list` `.offers-t` `.offers-d` `.offers-g` `.offers-spec` `.offers-spec-k` | button | home/offers | yes |
 | **page-hero** (component)<br>`src/components/page-hero`<br>`pageHero()` | `.page-hero` | eyebrow, button | about/hero<br>contact/hero<br>insights/hero<br>services/hero<br>work/hero | yes |
 | **panel** (component)<br>`src/components/panel`<br>`panel()` | `.panel` `.panel--tick` | — | — | yes |
-| **practice-card** (component)<br>`src/components/practice-card`<br>`practiceCard()` `practiceGrid()` | `.practice-grid` `.practice-card` `.practice-card-head` | tag-chip | home/practice | yes |
-| **section** (component)<br>`src/components/section`<br>`section()` | — | — | about/leadership<br>about/story<br>about/values<br>contact/reach<br>home/founder<br>home/practice<br>home/results<br>home/services<br>home/start<br>insights/resources<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/cases<br>work/impact<br>work/testimonials<br>work/wall<br>via cta-band | yes |
-| **section-head** (component)<br>`src/components/section-head`<br>`sectionHead()` | `.sec-head` | eyebrow | about/leadership<br>about/values<br>home/practice<br>home/results<br>home/services<br>home/start<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/testimonials<br>work/wall | yes |
+| **practice-card** (component)<br>`src/components/practice-card`<br>`practiceCard()` `practiceGrid()` | `.practice-grid` `.practice-card` `.practice-card-head` | tag-chip | — | yes |
+| **process-flow** (component)<br>`src/components/process-flow`<br>`processFlow()` | `.pflow` `.pflow-lanes` `.pflow-node` `.pflow-icon` `.pflow-when` `.pflow-runner` `.pflow-foot` `.pflow-aside` | — | home/process | yes |
+| **results-console** (component)<br>`src/components/results-console`<br>`resultsConsole()` | `.rconsole` `.rconsole-list` `.rconsole-panel` `.rconsole-head` `.rconsole-story` `.rconsole-headline` `.rconsole-kpis` `.rconsole-chart` `.rconsole-chart-h` `.rconsole-bars` `.rconsole-note` | — | home/results | yes |
+| **section** (component)<br>`src/components/section`<br>`section()` | — | — | about/leadership<br>about/story<br>about/values<br>contact/reach<br>home/offers<br>home/process<br>home/results<br>insights/resources<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/cases<br>work/impact<br>work/testimonials<br>work/wall<br>via cta-band | yes |
+| **section-head** (component)<br>`src/components/section-head`<br>`sectionHead()` | `.sec-head` | eyebrow | about/leadership<br>about/values<br>home/offers<br>home/process<br>home/results<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/testimonials<br>work/wall | yes |
 | **service-card** (component)<br>`src/components/service-card`<br>`serviceCard()` `serviceGrid()` | `.service-grid` `.service-card` | — | insights/resources | yes |
-| **service-row** (component)<br>`src/components/service-row`<br>`serviceRow()` `serviceList()` | `.svc-list` `.svc-row` `.svc-cta` | tag-chip | home/services<br>services/offers | yes |
-| **steps** (component)<br>`src/components/steps`<br>`steps()` | `.steps` `.step` | — | home/start | yes |
+| **service-row** (component)<br>`src/components/service-row`<br>`serviceRow()` `serviceList()` | `.svc-list` `.svc-row` `.svc-cta` | tag-chip | services/offers | yes |
+| **steps** (component)<br>`src/components/steps`<br>`steps()` | `.steps` `.step` | — | — | yes |
 | **tag-chip** (component)<br>`src/components/tag-chip`<br>`tagChip()` | `.tag-chip` | — | via practice-card<br>via service-row | yes |
 | **testimonial** (component)<br>`src/components/testimonial`<br>`testimonial()` `testimonialGrid()` | `.tst-grid` `.tst` | — | work/testimonials | yes |
-| **trust-band** (component)<br>`src/components/trust-band`<br>`trustBand()` | `.trust` `.trust-inner` `.trust-marks` `.trust-logos` | — | home/trust | yes |
+| **trust-band** (component)<br>`src/components/trust-band`<br>`trustBand()` | `.trust` `.trust-inner` `.trust-marks` `.trust-logos` | — | home/logos | yes |
 | **values** (component)<br>`src/components/values`<br>`values()` | `.values` `.value` | — | about/values | yes |
 | **page** (shell)<br>`src/shells/page`<br>`pageFrame()` `pageDocument()` | — | site-header, site-footer | every page | **missing** |
 | **site-footer** (shell)<br>`src/shells/site-footer`<br>`siteFooter()` | `.site-footer` `.footer-grid` `.footer-brand` `.footer-col` `.footer-base` | brand | every page<br>via page | **missing** |
@@ -240,46 +259,49 @@ flowchart LR
 
 | File | Defines |
 |---|---|
-| `base.css` | `*` `html` `body` `.skip-link` `.skip-link:focus` `p` `a` `:focus-visible` `.skip-link:focus-visible` |
-| `layout.css` | `.shell` `.section` `.section--tight` `.joined` |
-| `motion.css` | `.reveal` `.reveal.in` `*` `*::before` `*::after` `html` |
+| `base.css` | `*` `html` `body` `body::before` `body::after` `.skip-link` `.skip-link:focus` `p` `a` `:focus-visible` `.skip-link:focus-visible` |
+| `layout.css` | `.shell` `.section` `.section--tight` `.joined` `.band` `.band::before` |
+| `motion.css` | `.reveal` `.reveal.in` `*` `*::before` `*::after` `html` `.pflow-runner` `.eboard` `.eboard-stage:hover` |
 | `tokens.css` | `:root` |
-| `typography.css` | `h1` `h2` `h3` `h4` `.display-xl` `.display-l` `.display-m` `.eyebrow` `.eyebrow::before` `.lede` `.hl` `.tag` `.link` `.link:hover` |
+| `typography.css` | `h1` `h2` `h3` `h4` `.display-xl` `.display-l` `.display-m` `.eyebrow` `.lede` `.hl` `.tag` `.link` `.link:hover` |
 
 ### Tokens
 
 | Token | Value | Read by |
 |---|---|---|
-| `--bg` | `#0b0d10` | site-header |
-| `--bg-2` | `#10131a` | contact-form, hero-visual, impact-strip, logo-wall, site-header |
-| `--panel` | `#131722` | button, faq, feature-split, hero-visual, panel, service-row, values |
-| `--panel-2` | `#171b26` | panel, service-row, testimonial |
-| `--fg` | `#f2f1ec` | button, case-card, contact-form, faq, feature-split, logo-wall, practice-card, service-card, service-row, testimonial, site-header |
-| `--muted` | `#97a0ad` | brand, button, capability-card, case-card, contact-form, cta-band, faq, feature-split, hero-visual, impact-strip, logo-wall, method, practice-card, section-head, service-card, service-row, steps, tag-chip, trust-band, values, site-footer, site-header |
-| `--muted-2` | `#7e8694` | case-card, contact-form, hero-visual, method, practice-card, service-row, steps, testimonial, trust-band, values, site-footer |
-| `--line` | `#232833` | button, contact-form, faq, feature-split, hero-visual, impact-strip, logo-wall, panel, service-card, service-row, testimonial, values, site-footer, site-header |
+| `--bg` | `#090b0e` | engagement-board, offer-picker, process-flow, results-console, site-header |
+| `--bg-2` | `#0f1217` | closing, contact-form, engagement-board, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, site-header |
+| `--panel` | `#151922` | button, closing, engagement-board, faq, feature-split, hero-visual, offer-picker, panel, process-flow, results-console, service-row, values |
+| `--panel-2` | `#1b202b` | engagement-board, offer-picker, panel, process-flow, results-console, service-row, testimonial |
+| `--fg` | `#eef0ee` | button, case-card, contact-form, faq, feature-split, logo-wall, practice-card, process-flow, results-console, service-card, service-row, testimonial, site-header |
+| `--muted` | `#98a0ab` | brand, button, capability-card, case-card, closing, contact-form, cta-band, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, method, offer-picker, practice-card, process-flow, results-console, section-head, service-card, service-row, steps, tag-chip, trust-band, values, site-footer, site-header |
+| `--muted-2` | `#868e9b` | case-card, contact-form, engagement-board, hero-visual, method, offer-picker, practice-card, process-flow, results-console, service-row, steps, testimonial, trust-band, values, site-footer |
+| `--line` | `#232833` | closing, contact-form, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, service-card, service-row, testimonial, values, site-footer, site-header |
 | `--line-soft` | `#1b1f29` | hero-visual, page-hero, trust-band, site-footer, site-header |
-| `--line-strong` | `#333c4c` | logo-wall, panel, service-row, tag-chip, values |
-| `--accent` | `#c8f03c` | brand, button, case-card, contact-form, hero-visual, impact-strip, panel, testimonial, site-footer, site-header |
-| `--accent-rgb` | `200, 240, 60` | globals only |
+| `--line-strong` | `#333c4c` | button, engagement-board, logo-wall, offer-picker, panel, process-flow, results-console, service-row, tag-chip, values |
+| `--accent` | `#c8f03c` | brand, button, case-card, contact-form, engagement-board, hero-visual, impact-strip, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
+| `--accent-rgb` | `200, 240, 60` | button, closing, offer-picker, process-flow |
 | `--accent-hover` | `#daf65a` | button |
-| `--accent-border` | `rgba(var(--accent-rgb), .35)` | globals only |
+| `--accent-border` | `rgba(var(--accent-rgb), .35)` | closing, engagement-board, offer-picker, process-flow |
 | `--accent-dim` | `#9fc21e` | globals only |
-| `--accent-ink` | `#0b0d10` | button |
-| `--font-display` | `'Space Grotesk', system-ui, sans-serif` | brand, case-card, faq, hero-visual, impact-strip, service-row, testimonial |
-| `--font-body` | `'Inter', system-ui, sans-serif` | contact-form |
-| `--font-mono` | `'JetBrains Mono', ui-monospace, monospace` | brand, button, capability-card, case-card, contact-form, cta-band, faq, feature-split, hero-visual, impact-strip, logo-wall, method, practice-card, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |
-| `--label-xs` | `12px` | case-card, hero-visual, steps, tag-chip |
-| `--label-sm` | `12px` | case-card, contact-form, feature-split, service-card, testimonial, trust-band, site-footer |
+| `--accent-ink` | `#090b0e` | button |
+| `--font-display` | `'Space Grotesk', system-ui, sans-serif` | brand, case-card, engagement-board, faq, hero-visual, impact-strip, offer-picker, results-console, service-row, testimonial |
+| `--font-body` | `'Inter', system-ui, sans-serif` | button, contact-form |
+| `--font-mono` | `'JetBrains Mono', ui-monospace, monospace` | brand, capability-card, case-card, contact-form, cta-band, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, method, offer-picker, practice-card, process-flow, results-console, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |
+| `--label-xs` | `12px` | case-card, engagement-board, hero-visual, steps, tag-chip |
+| `--label-sm` | `12px` | case-card, contact-form, engagement-board, feature-split, offer-picker, process-flow, results-console, service-card, testimonial, trust-band, site-footer |
 | `--label-md` | `13px` | contact-form, impact-strip, practice-card, service-row |
 | `--track-tight` | `0` | case-card, contact-form, practice-card, service-row, testimonial |
 | `--track-mid` | `.01em` | feature-split, hero-visual, impact-strip, service-card, steps, tag-chip |
 | `--track-wide` | `.02em` | case-card, trust-band, site-footer |
-| `--radius` | `4px` | button, contact-form, faq, feature-split, hero-visual, impact-strip, logo-wall, panel, service-row, values, site-header |
+| `--radius` | `10px` | button, contact-form, faq, feature-split, hero-visual, impact-strip, logo-wall, results-console, service-row, values, site-header |
+| `--radius-md` | `14px` | closing, engagement-board, results-console |
+| `--radius-lg` | `18px` | closing, engagement-board, offer-picker, panel, process-flow, results-console |
 | `--radius-sm` | `3px` | case-card, hero-visual |
 | `--radius-pill` | `20px` | service-card, tag-chip |
 | `--gutter` | `clamp(20px, 4vw, 56px)` | site-header |
 | `--max` | `1240px` | globals only |
-| `--ease` | `cubic-bezier(.2, .7, .2, 1)` | button, faq, logo-wall, panel, service-row, values, site-header |
+| `--ease` | `cubic-bezier(.2, .7, .2, 1)` | button, engagement-board, faq, logo-wall, offer-picker, panel, process-flow, results-console, service-row, values, site-header |
 | `--shadow` | `0 30px 60px -30px rgba(0, 0, 0, .6)` | hero-visual |
+| `--depth` | `0 1px 0 rgba(255, 255, 255, .05) inset, 0 30px 60px -30px rgba(0, 0, 0, .7)` | closing, engagement-board, offer-picker, panel, process-flow, results-console |
 <!-- graph:end -->

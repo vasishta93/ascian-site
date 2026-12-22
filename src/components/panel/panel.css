@@ -1,8 +1,9 @@
 .panel {
   position: relative;
-  background: var(--panel);
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--depth);
   padding: clamp(26px, 3vw, 40px);
   transition: border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
 }

@@ -17,10 +17,10 @@ An agency site for Ascian Solutions (founded 2013, Delhi NCR; relaunched as a se
 Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler. The founder appears only in About/Leadership, the Home founder block and the footer line "Led by Vasishta Chary".
 
 ## Visual identity (current)
-- Dark industrial / editorial. Ink `#0b0d10`, panels `#131722`, one accent: electric lime `#c8f03c`, rationed to the primary action and the key figures. Labels are sentence case; headlines carry no full stop. Muted text `#97a0ad`.
-- Type: Space Grotesk (display), Inter (body), JetBrains Mono (eyebrows, tags, metric labels, buttons). Self-hosted.
-- Motifs: corner tick on the colour moments only (hero panel, case cards), mono eyebrows with a leading rule, numbered items (01, 02), category tag chips, big metric numerals, dashed placeholder boxes.
-- Motion: subtle reveal on scroll, surface-step hovers, no looping motion. Respect reduced motion.
+- Dark "control room": ink `#090b0e`, panels `#151922` with gradient and depth, one accent: electric lime `#c8f03c`, rationed to the primary action, eyebrows and the key figures. Dot-field and grain texture. Labels are sentence case; headlines (weight 500) carry no full stop. Muted text `#98a0ab`.
+- Type: Space Grotesk (display), Inter (body, buttons), JetBrains Mono (eyebrows, tags, metric labels). Self-hosted.
+- Motifs: working dashboards over static cards (engagement board, results console, offer picker, process flow), big metric numerals, mono eyebrows, corner tick on case cards, category tag chips. Nothing in matching sets of three; no taglines.
+- Motion: reveal on scroll plus motion that explains (the board's card moving, counters, the process line filling, charts growing). Respect reduced motion.
 
 An exploration may propose a different identity when the user asks for one (e.g. "neo-brutalism"). The content rules and voice above still apply unchanged.
 

@@ -1,4 +1,5 @@
 .hero { position: relative; padding: clamp(72px, 11vw, 160px) 0 clamp(56px, 8vw, 110px); overflow: hidden; }
 .hero-inner { position: relative; }
-.hero-head { max-width: 15ch; margin: 28px 0 24px; }
+.hero-head { max-width: 16ch; margin: 0 0 24px; }
+.hero-inner .eyebrow + .hero-head { margin-top: 24px; }
 .hero-head .hl { font-style: normal; }

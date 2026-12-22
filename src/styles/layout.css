@@ -11,3 +11,7 @@
   overflow: hidden;
 }
 .joined > * { background: var(--bg-2); }
+/* Band: a section lifted onto its own softly lit strip (Home offers). */
+.band { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+.band::before { content: ""; position: absolute; left: 50%; top: -30%; width: 900px; height: 600px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(var(--accent-rgb), .07), transparent); pointer-events: none; }
+.band > .shell { position: relative; }

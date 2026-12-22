@@ -1,0 +1,26 @@
+{
+  "exploration": "home-redesign",
+  "round": 1,
+  "title": "Home page from scratch: conversational vs control room",
+  "baseline": "home-polish",
+  "target": "page:home",
+  "prompt": "No sets of threes; less robotic, more conversational and engaging; more motion, texture and depth. Drop the practice-area section and the trust taglines; simplify the hero; better proof cards; highlight the offers and the process, process as an infographic, more dashboard. Starting from scratch is fine.",
+  "artifact": {
+    "slug": "e0095e03-8ecd-4f0e-a8eb-1e53becb1dee",
+    "version": "1797909801-6f40"
+  },
+  "pick": "v2",
+  "variants": [
+    {
+      "id": "v1",
+      "name": "The conversation",
+      "intent": "Warm editorial: serif display, grain and paper textures, chat hero, one big result at a time, offers on a week timeline, a process path that draws itself."
+    },
+    {
+      "id": "v2",
+      "name": "The control room",
+      "intent": "Dashboard depth: tilted engagement board hero with count-ups, results console with charts, offer selector with spec sheet, process infographic."
+    }
+  ],
+  "notes": "Standalone pages (markup is new, so not token-only variants). Assets resolve from the repo-root assets/ when published with them. Content limited to src/content facts; the hero chat is labelled as an example, not a quote."
+}

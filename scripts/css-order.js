@@ -11,5 +11,7 @@ export const cssOrder = [
   'components/page-hero/page-hero', 'components/hero-visual/hero-visual', 'components/tag-chip/tag-chip',
   'components/trust-band/trust-band', 'components/service-row/service-row', 'components/steps/steps',
   'components/values/values', 'components/testimonial/testimonial', 'components/faq/faq', 'components/contact-form/contact-form',
+  'components/engagement-board/engagement-board', 'components/results-console/results-console',
+  'components/offer-picker/offer-picker', 'components/process-flow/process-flow', 'components/closing/closing',
   'styles/motion',
 ];

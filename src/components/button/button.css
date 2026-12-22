@@ -2,21 +2,22 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: .01em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0;
   text-decoration: none;
-  padding: 14px 22px;
+  padding: 13px 20px;
   border-radius: var(--radius);
   border: 1px solid transparent;
   cursor: pointer;
   transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
   white-space: nowrap;
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 10px 24px -12px rgba(var(--accent-rgb), .5); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn:active { transform: scale(.98); }
-.btn-ghost { border-color: var(--line); color: var(--fg); }
+.btn-ghost { border-color: var(--line-strong); color: var(--fg); background: rgba(255, 255, 255, .02); }
 .btn-ghost:hover { border-color: var(--muted); background: var(--panel); }
 /* Row of buttons (hero, page hero, CTA band). */
 .actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }

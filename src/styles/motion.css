@@ -4,4 +4,7 @@
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-iteration-count: 1 !important; }
+  .pflow-runner { display: none; }
+  .eboard, .eboard-stage:hover .eboard { transform: none; }
 }

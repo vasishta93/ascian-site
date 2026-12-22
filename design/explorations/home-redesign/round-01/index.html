@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascian home page: two new directions</title>
+<meta name="claude:search" content="Two from-scratch home page concepts for the Ascian Solutions agency site: Concept A, a warm conversational editorial direction with grain texture and a chat-style hero; Concept B, a dashboard control-room direction with an engagement board, results console and process infographic. Switch between them at desktop and mobile widths.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0c0e;color:#eee;font:14px/1.5 system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #222}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:#bbb;background:#16181c;border:1px solid #2a2d33;border-radius:8px;padding:8px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#c8f03c;color:#0b0c0e;border-color:#c8f03c}
+.note{color:#8a8f98;max-width:60ch;margin:0}
+.stage{flex:1;display:flex;justify-content:center;overflow:auto;background:#060708;padding:16px}
+iframe{border:0;background:#111;height:100%;width:100%;max-width:1440px;border-radius:8px;transition:max-width .3s}
+</style></head><body>
+<div class="bar">
+  <div class="grp" id="v"><button data-src="v1.html" aria-pressed="true">A · The conversation</button><button data-src="v2.html" aria-pressed="false">B · The control room</button></div>
+  <p class="note" id="n"></p>
+  <div class="grp" id="w"><button data-w="1440" aria-pressed="true">Desktop</button><button data-w="834" aria-pressed="false">Tablet</button><button data-w="390" aria-pressed="false">Mobile</button></div>
+</div>
+<div class="stage"><iframe id="f" src="v1.html" title="Concept"></iframe></div>
+<script>
+const notes={'v1.html':'Warm, editorial and conversational: serif headlines, paper and grain textures, a first-call chat in the hero, one big result at a time, offers on a week timeline, and a process path that draws itself.',
+'v2.html':'Dashboard and depth: a tilted engagement board in the hero, a results console with charts, an offer selector with a spec sheet, and a process infographic.'};
+const f=document.getElementById('f'),n=document.getElementById('n');n.textContent=notes['v1.html'];
+function grp(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+grp('v',b=>{f.src=b.dataset.src;n.textContent=notes[b.dataset.src]});grp('w',b=>f.style.maxWidth=b.dataset.w+'px');
+</script></body></html>
