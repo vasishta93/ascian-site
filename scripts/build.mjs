@@ -10,6 +10,7 @@ import { cssOrder } from './css-order.js';
 import { pages } from '../src/pages/index.pages.js';
 import { pageDocument } from '../src/shells/page/page.js';
 import { generated as storyFiles } from './gen-stories.mjs';
+import { renderGraph } from './graph.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => join(root, 'src', p);
@@ -38,6 +39,9 @@ outputs['script.js'] = `// Generated from src/scripts/site.js by \`npm run build
 
 // Generated section/page stories
 Object.assign(outputs, storyFiles);
+
+// Generated inventory block inside DESIGN-SYSTEM.md
+if (existsSync(join(root, 'DESIGN-SYSTEM.md'))) outputs['DESIGN-SYSTEM.md'] = renderGraph(readFileSync(join(root, 'DESIGN-SYSTEM.md'), 'utf8'));
 
 let drift = 0;
 for (const [file, content] of Object.entries(outputs)) {

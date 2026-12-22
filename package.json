@@ -10,7 +10,11 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static",
     "shots": "node scripts/shots.mjs",
-    "standalone": "node scripts/standalone.mjs"
+    "standalone": "node scripts/standalone.mjs",
+    "baseline": "node scripts/baseline.mjs",
+    "audit": "node scripts/audit.mjs",
+    "explore": "node scripts/explore.mjs",
+    "graph": "node scripts/graph.mjs"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.0.7",

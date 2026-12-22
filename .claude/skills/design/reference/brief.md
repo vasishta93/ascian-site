@@ -1,0 +1,28 @@
+# Ascian Solutions — design brief (the brief wins)
+
+## What the site is
+An agency site for Ascian Solutions (founded 2013, Delhi NCR; relaunched as a services practice). Clients should see an organisation, not a freelancer. Every page is in **persuade** mode: a founder or team lead decides whether to book a 20-minute fit call.
+
+## Content rules
+- Three practice areas, exactly: Marketing & Growth; Community & Events; AI & Automation.
+- Three core offers, exactly: Marketing Diagnostic (1 week, B2B teams of 5–50, 90-day plan); Pipeline Launch Sprint (3 weeks, B2B teams of 10–200, live outbound pipeline); AI & Automation Build (3 weeks + 30 days, founders and teams, a working system the client owns).
+- Six client results: Let's Hang, Nurrish, Radian Move, Scalix by LetsVenture, Bugasura, Rush by Kira. Metrics only as written in `src/content/cases.js`.
+- Impact figures: 25+ communities built; 10+ teams worked with; 6 client results; solving problems since 2013.
+- AI/ML heritage: Computer Vision, NLP, Recommendation Engine, Genetic Algorithm.
+- Out of scope on the site: colleges, sessions, mentoring, institutions, the owner's other ventures.
+- Pricing is enquiry-only: never publish rates or ranges. Every CTA leads to the fit call or contact.
+- Testimonials stay as placeholders until real quotes (name, role, company, quote) are supplied.
+
+## Voice
+Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler. The founder appears only in About/Leadership, the Home founder block and the footer line "Led by Vasishta Chary".
+
+## Visual identity (current)
+- Dark industrial / editorial. Ink `#0b0d10`, panels `#131722`, one accent: electric lime `#c8f03c`. Muted text `#97a0ad`.
+- Type: Space Grotesk (display), Inter (body), JetBrains Mono (eyebrows, tags, metric labels, buttons). Self-hosted.
+- Motifs: corner-tick panels, mono eyebrows with a leading rule, numbered items (01, 02), category tag chips, big metric numerals, dashed placeholder boxes.
+- Motion: subtle reveal on scroll, hover lift on panels, pulsing dot in the hero card. Respect reduced motion.
+
+An exploration may propose a different identity when the user asks for one (e.g. "neo-brutalism"). The content rules and voice above still apply unchanged.
+
+## Pending owner inputs (do not invent)
+New Calendly link; real testimonials; final logo file; custom domain approval.
