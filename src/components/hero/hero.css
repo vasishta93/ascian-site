@@ -3,3 +3,30 @@
 .hero-head { max-width: 16ch; margin: 0 0 24px; }
 .hero-inner .eyebrow + .hero-head { margin-top: 24px; }
 .hero-head .hl { font-style: normal; }
+
+.hero > .shell { position: relative; z-index: 1; }
+/* Floor: perspective grid behind the visual, with a lit horizon. Decorative. */
+.hero-floor { position: absolute; left: 46%; right: -14%; bottom: -4%; height: 58%; perspective: 600px; pointer-events: none; z-index: 0; }
+.hero-floor::before {
+  content: ""; position: absolute; inset: 0; transform: rotateX(72deg); transform-origin: 50% 100%;
+  background-image: linear-gradient(rgba(var(--accent-rgb), .32) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--accent-rgb), .24) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(0deg, #000 20%, transparent 92%), linear-gradient(90deg, transparent, #000 18%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(0deg, #000 20%, transparent 92%), linear-gradient(90deg, transparent, #000 18%);
+  mask-composite: intersect;
+  animation: hero-floor 3.5s linear infinite;
+}
+@keyframes hero-floor { to { background-position: 0 56px; } }
+.hero-floor::after { content: ""; position: absolute; left: 10%; right: 10%; top: 2%; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .55), transparent); filter: blur(1px); box-shadow: 0 0 40px 8px rgba(var(--accent-rgb), .12); }
+@media (max-width: 960px) { .hero-floor { left: -10%; height: 30%; } }
+/* Headline entrance: words rise in, then a sheen crosses the highlight once. */
+.hero-head .w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(6px); animation: hero-w .8s var(--ease) forwards; animation-delay: calc(var(--i) * .09s + .1s); }
+@keyframes hero-w { to { opacity: 1; transform: none; filter: none; } }
+.hero-head .hl .w {
+  background: linear-gradient(100deg, var(--accent) 40%, #f0ffc0 50%, var(--accent) 60%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: hero-w .8s var(--ease) forwards, hero-sheen 3.2s var(--ease) 1;
+  animation-delay: calc(var(--i) * .09s + .1s), 1.4s; animation-fill-mode: forwards, both;
+}
+@keyframes hero-sheen { from { background-position: 100% 0; } to { background-position: -50% 0; } }

@@ -1,5 +1,7 @@
 /* Engagement board: tilted in 3D on desktop, flat on small screens. */
-.eboard-stage { perspective: 1400px; min-width: 0; }
+.eboard-stage { position: relative; perspective: 1400px; min-width: 0; }
+/* Contact shadow on the floor below the hovering board. */
+.eboard-stage::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -46px; height: 40px; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), transparent); filter: blur(8px); z-index: -1; }
 .eboard {
   padding: 18px;
   border-radius: var(--radius-lg);
@@ -8,7 +10,22 @@
   box-shadow: var(--depth);
   transform: rotateY(-9deg) rotateX(5deg);
   transition: transform .6s var(--ease);
+  position: relative;
+  overflow: hidden;
+  animation: eb-hover 6s ease-in-out infinite;
 }
+@keyframes eb-hover { 50% { translate: 0 -10px; } }
+/* A soft light sweeps across the surface every few seconds. */
+.eboard::before { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .06), transparent); animation: eb-sweep 5.5s var(--ease) 1.5s infinite; pointer-events: none; z-index: 3; }
+@keyframes eb-sweep { 60%, 100% { left: 120%; } }
+.eboard-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 6px 12px; }
+.eboard-rail i { position: relative; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line-strong); }
+.eboard-rail i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 2.4s linear; }
+.eboard-rail i.on::after { transform: none; }
+/* Flowing connectors between columns. */
+.eboard-col { position: relative; }
+.eboard-col:not(:last-child)::after { content: ""; position: absolute; right: -11px; top: 50%; width: 12px; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 3px, transparent 3px 6px); opacity: .7; animation: eb-flow .6s linear infinite; z-index: 2; }
+@keyframes eb-flow { to { background-position: 6px 0; } }
 .eboard-stage:hover .eboard { transform: rotateY(-3deg) rotateX(2deg); }
 .eboard-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 6px 14px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .eboard-live { display: inline-flex; align-items: center; gap: 8px; }
@@ -30,5 +47,6 @@
 @media (max-width: 560px) {
   .eboard-cols { grid-template-columns: 1fr 1fr; }
   .eboard-col:nth-child(n+3) { display: none; }
+  .eboard-col:nth-child(2)::after { display: none; }
   .eboard-stats { grid-template-columns: 1fr 1fr; }
 }

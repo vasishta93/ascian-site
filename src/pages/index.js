@@ -22,6 +22,7 @@ export const meta = {
 
 export const sections = {
   hero: () => hero({
+    floor: true,
     title: 'Stuck ideas, <span class="hl">moving again</span>',
     lede: 'Growth, community and AI, run like an operation. We find the friction, put the path in writing and build the system in your accounts. Then we hand it over.',
     buttons: [

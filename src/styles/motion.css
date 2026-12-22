@@ -6,5 +6,6 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-iteration-count: 1 !important; }
   .pflow-runner { display: none; }
+  .hero-floor::before, .eboard, .eboard::before, .eboard-col::after { animation: none !important; }
   .eboard, .eboard-stage:hover .eboard { transform: none; }
 }

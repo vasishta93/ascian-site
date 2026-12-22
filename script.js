@@ -47,6 +47,29 @@ function initSite(root, { revealAll = false } = {}) {
 
   initTabs(root);
   initBoard(root);
+  initHeadline(root);
+}
+
+// Hero headline: wrap each word so CSS can rise them in one after another.
+function initHeadline(root) {
+  var h = root.querySelector('.hero-head');
+  if (!h || h.querySelector('.w') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var i = 0;
+  (function wrap(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 1) return wrap(n);
+      if (n.nodeType !== 3) return;
+      var f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(function (t) {
+        if (!t) return;
+        if (/^\s+$/.test(t)) return f.appendChild(document.createTextNode(t));
+        var s = document.createElement('span');
+        s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = t;
+        f.appendChild(s);
+      });
+      n.parentNode.replaceChild(f, n);
+    });
+  })(h);
 }
 
 // Tabs ([data-tabs]: results console, offer picker). Click or arrow keys; panels are server-rendered.
@@ -103,6 +126,8 @@ function initBoard(root, opts) {
       requestAnimationFrame(function () { hot.style.transition = ''; hot.style.transform = ''; });
       if (state) state.textContent = steps[i][0];
       if (week) week.textContent = steps[i][1];
+      var wn = steps[i][1] === 'handover' ? 4 : parseInt(steps[i][1].replace(/\D+/, ''), 10) || 1;
+      board.querySelectorAll('.eboard-rail i').forEach(function (r, j) { r.classList.toggle('on', j < wn); });
       board.querySelectorAll('.eboard-col').forEach(function (c) {
         var n = c.querySelectorAll('.eboard-card').length, s = c.querySelector('[data-eb-count]');
         if (s) s.textContent = n;

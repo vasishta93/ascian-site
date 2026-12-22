@@ -227,11 +227,11 @@ flowchart LR
 | **closing** (component)<br>`src/components/closing`<br>`founderCard()` `ctaPanel()` `closingDuo()` | `.closing-duo` `.founder-card` `.cta-panel` | eyebrow, button | home/close | yes |
 | **contact-form** (component)<br>`src/components/contact-form`<br>`contactForm()` | `.contact-form` | — | contact/reach | yes |
 | **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>insights/cta<br>services/cta<br>work/cta | yes |
-| **engagement-board** (component)<br>`src/components/engagement-board`<br>`engagementBoard()` | `.eboard-stage` `.eboard` `.eboard-head` `.eboard-live` `.eboard-cols` `.eboard-col` `.eboard-col-h` `.eboard-card` `.eboard-stats` | — | home/hero | yes |
+| **engagement-board** (component)<br>`src/components/engagement-board`<br>`engagementBoard()` | `.eboard-stage` `.eboard` `.eboard-rail` `.eboard-col` `.eboard-head` `.eboard-live` `.eboard-cols` `.eboard-col-h` `.eboard-card` `.eboard-stats` | — | home/hero | yes |
 | **eyebrow** (component)<br>`src/components/eyebrow`<br>`eyebrow()` `tag()` | — | — | via case-card<br>via closing<br>via cta-band<br>via feature-split<br>via hero<br>via hero-visual<br>via page-hero<br>via section-head | yes |
 | **faq** (component)<br>`src/components/faq`<br>`faq()` | `.faq` `.faq-item` `.faq-q` `.faq-a` | — | services/faq | yes |
 | **feature-split** (component)<br>`src/components/feature-split`<br>`featureSplit()` `featureCopy()` `featureFigure()` | `.feature-split` `.feature-split-copy` `.feature-split-fig` `.feature-split-cap` | eyebrow | about/story<br>contact/reach | yes |
-| **hero** (component)<br>`src/components/hero`<br>`hero()` | `.hero` `.hero-inner` `.hero-head` | eyebrow, button | home/hero | yes |
+| **hero** (component)<br>`src/components/hero`<br>`hero()` | `.hero` `.hero-inner` `.hero-head` `.hero-floor` | eyebrow, button | home/hero | yes |
 | **hero-visual** (component)<br>`src/components/hero-visual`<br>`heroVisual()` | `.hero-grid` `.hero-visual` `.hv-head` `.hv-dot` `.hv-track` `.hv-n` `.hv-state` `.hv-proof` | eyebrow | — | yes |
 | **impact-strip** (component)<br>`src/components/impact-strip`<br>`impactStrip()` | `.impact` `.impact-cell` | — | work/impact | yes |
 | **logo-wall** (component)<br>`src/components/logo-wall`<br>`logoWall()` | `.wall` | — | work/wall | yes |
@@ -261,7 +261,7 @@ flowchart LR
 |---|---|
 | `base.css` | `*` `html` `body` `body::before` `body::after` `.skip-link` `.skip-link:focus` `p` `a` `:focus-visible` `.skip-link:focus-visible` |
 | `layout.css` | `.shell` `.section` `.section--tight` `.joined` `.band` `.band::before` |
-| `motion.css` | `.reveal` `.reveal.in` `*` `*::before` `*::after` `html` `.pflow-runner` `.eboard` `.eboard-stage:hover` |
+| `motion.css` | `.reveal` `.reveal.in` `*` `*::before` `*::after` `html` `.pflow-runner` `.hero-floor::before` `.eboard` `.eboard::before` `.eboard-col::after` `.eboard-stage:hover` |
 | `tokens.css` | `:root` |
 | `typography.css` | `h1` `h2` `h3` `h4` `.display-xl` `.display-l` `.display-m` `.eyebrow` `.lede` `.hl` `.tag` `.link` `.link:hover` |
 
@@ -279,8 +279,8 @@ flowchart LR
 | `--line` | `#232833` | closing, contact-form, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, service-card, service-row, testimonial, values, site-footer, site-header |
 | `--line-soft` | `#1b1f29` | hero-visual, page-hero, trust-band, site-footer, site-header |
 | `--line-strong` | `#333c4c` | button, engagement-board, logo-wall, offer-picker, panel, process-flow, results-console, service-row, tag-chip, values |
-| `--accent` | `#c8f03c` | brand, button, case-card, contact-form, engagement-board, hero-visual, impact-strip, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
-| `--accent-rgb` | `200, 240, 60` | button, closing, offer-picker, process-flow |
+| `--accent` | `#c8f03c` | brand, button, case-card, contact-form, engagement-board, hero, hero-visual, impact-strip, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
+| `--accent-rgb` | `200, 240, 60` | button, closing, hero, offer-picker, process-flow |
 | `--accent-hover` | `#daf65a` | button |
 | `--accent-border` | `rgba(var(--accent-rgb), .35)` | closing, engagement-board, offer-picker, process-flow |
 | `--accent-dim` | `#9fc21e` | globals only |
@@ -301,7 +301,7 @@ flowchart LR
 | `--radius-pill` | `20px` | service-card, tag-chip |
 | `--gutter` | `clamp(20px, 4vw, 56px)` | site-header |
 | `--max` | `1240px` | globals only |
-| `--ease` | `cubic-bezier(.2, .7, .2, 1)` | button, engagement-board, faq, logo-wall, offer-picker, panel, process-flow, results-console, service-row, values, site-header |
+| `--ease` | `cubic-bezier(.2, .7, .2, 1)` | button, engagement-board, faq, hero, logo-wall, offer-picker, panel, process-flow, results-console, service-row, values, site-header |
 | `--shadow` | `0 30px 60px -30px rgba(0, 0, 0, .6)` | hero-visual |
 | `--depth` | `0 1px 0 rgba(255, 255, 255, .05) inset, 0 30px 60px -30px rgba(0, 0, 0, .7)` | closing, engagement-board, offer-picker, panel, process-flow, results-console |
 <!-- graph:end -->
