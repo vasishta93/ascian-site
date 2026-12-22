@@ -11,7 +11,8 @@ import { sectionHead } from '../components/section-head/section-head.js';
 import { resultsConsole } from '../components/results-console/results-console.js';
 import { offerPicker } from '../components/offer-picker/offer-picker.js';
 import { processFlow } from '../components/process-flow/process-flow.js';
-import { closingDuo, founderCard, ctaPanel } from '../components/closing/closing.js';
+import { companyTimeline, ctaStrip } from '../components/company-timeline/company-timeline.js';
+import { companyStops } from '../content/company.js';
 
 export const meta = {
   file: 'index.html',
@@ -68,22 +69,18 @@ export const sections = {
     ${offerPicker({ offers })}` }),
   process: () => section({ id: 'process', body: html`${sectionHead({ eyebrow: 'How it runs', title: 'From a 20-minute call to a system you own' })}
     ${processFlow({ steps: process, footnote: 'No build before a plan. <b>No plan before a conversation.</b>', aside: 'Durations from our standard offers' })}` }),
-  close: () => closingDuo({
-    id: 'talk',
-    left: founderCard({
-      name: 'Vasishta Chary', href: 'about.html', linkLabel: 'About the practice',
-      text: 'Since 2013, Vasishta has built startups, communities and operating systems. Every engagement draws on the same systems he runs himself.',
-      img: { src: 'assets/portrait.jpg', alt: 'Portrait of Vasishta Chary, founder of Ascian Solutions' },
-    }),
-    right: ctaPanel({
+  close: () => section({ id: 'company', body: html`${companyTimeline({
+      eyebrow: 'The company', title: 'A product company that became a practice',
+      side: 'Ascian has been building since 2013. The systems we build for clients come from building our own.',
+      stops: companyStops })}
+    ${ctaStrip({
       title: "What's stuck on your side?",
       text: "Twenty minutes, free. If we're not the right fit, we'll point you to who is.",
       buttons: [
         { label: 'Book a 20-minute call', href: 'contact.html', arrow: true },
         { label: 'Email us', href: `mailto:${site.email}`, variant: 'ghost' },
       ],
-    }),
-  }),
+    })}` }),
 };
 
 export const main = () => Object.values(sections).map((s) => s()).join('\n');

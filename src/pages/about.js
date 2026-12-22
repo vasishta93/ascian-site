@@ -2,7 +2,8 @@ import { html } from '../lib/html.js';
 import { pageHero } from '../components/page-hero/page-hero.js';
 import { section } from '../components/section/section.js';
 import { sectionHead } from '../components/section-head/section-head.js';
-import { featureSplit, featureCopy, featureFigure } from '../components/feature-split/feature-split.js';
+import { companyTimeline } from '../components/company-timeline/company-timeline.js';
+import { companyStops } from '../content/company.js';
 import { method } from '../components/method/method.js';
 import { values } from '../components/values/values.js';
 import { ctaBand } from '../components/cta-band/cta-band.js';
@@ -19,12 +20,15 @@ export const sections = {
     eyebrow: 'About', title: 'Built in 2013.<br><span class="hl">Back to build</span>',
     lede: 'Ascian Solutions was founded in Delhi NCR in 2013, went quiet for a few years, and is now relaunched as a services practice for founders and teams.',
   }),
-  story: () => section({ body: featureSplit({
-    left: featureCopy({ eyebrow: 'The story', title: 'Where it started', body: html`
-      <p>Ascian began as a product-oriented company — building software across ecommerce, fashion and more, with a strong machine-learning team focused on NLP and computer vision.</p>
-      <p>Today it's the practice through which its founder brings that same builder's mindset to client work: understand the audience, find the friction, build the system that moves things forward.</p>
-` }),
-    right: featureFigure({ src: 'assets/portrait.jpg', alt: 'Portrait of Vasishta Chary', caption: 'Founded 2013 · Delhi NCR' }),
+  story: () => section({ body: companyTimeline({
+    eyebrow: 'The story', title: 'Where it started',
+    side: "Today Ascian brings the same builder's mindset to client work: understand the audience, find the friction, build the system that moves things forward.",
+    stops: companyStops,
+    logos: [
+      { src: 'assets/logo-rushbykira.png', alt: 'Rush by Kira' }, { src: 'assets/logo-scalix.png', alt: 'Scalix by LetsVenture' },
+      { src: 'assets/logo-bugasura.png', alt: 'Bugasura' }, { src: 'assets/logo-nurrish.png', alt: 'Nurrish' },
+      { src: 'assets/logo-radian.png', alt: 'Radian Move' },
+    ],
   }) }),
   leadership: () => section({ body: html`${sectionHead({
       eyebrow: 'Leadership', title: 'Led by Vasishta Chary',

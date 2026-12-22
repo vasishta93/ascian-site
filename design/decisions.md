@@ -1,3 +1,13 @@
+## 2026-12-22: Hero B, a coherent board, and a company close
+
+- **Context:** the owner asked for more depth and motion in the hero, called the board illogical, rejected four founder-photo treatments and asked for the site to read as an agency, not a founder.
+- **Decision:**
+  - Hero B: the board hovers over a moving grid floor, with a light sweep, flowing connectors and a word-by-word headline entrance.
+  - The board now follows one engagement. A single card moves through problem, cause, written plan, build and handover; column timings, the rail and the output tiles agree at every step. The company figures moved to a proof row under the buttons.
+  - The founder card and the About portrait are replaced by a company timeline (2013, product years, relaunch, now). Home ends with a CTA strip. The `closing` component was removed.
+  - "Taking new engagements" was left out, since it is not an existing claim.
+- **Consequences:** `assets/portrait.jpg` is no longer used on any page. The founder appears only in About's leadership section and the footer.
+
 ## 2026-12-22: Home redesign, concept B "control room"
 
 - **Context:** the owner rejected the polished home as still robotic and template-like. Their asks:

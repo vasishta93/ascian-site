@@ -14,12 +14,12 @@ An agency site for Ascian Solutions (founded 2013, Delhi NCR; relaunched as a se
 - Testimonials stay as placeholders until real quotes (name, role, company, quote) are supplied.
 
 ## Voice
-Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler. The founder appears only in About/Leadership, the Home founder block and the footer line "Led by Vasishta Chary".
+Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler. The founder appears only in About/Leadership and the footer line "Led by Vasishta Chary" (the Home founder block was removed at the owner's request, 2026-12-22).
 
 ## Visual identity (current)
 - Dark "control room": ink `#090b0e`, panels `#151922` with gradient and depth, one accent: electric lime `#c8f03c`, rationed to the primary action, eyebrows and the key figures. Dot-field and grain texture. Labels are sentence case; headlines (weight 500) carry no full stop. Muted text `#98a0ab`.
 - Type: Space Grotesk (display), Inter (body, buttons), JetBrains Mono (eyebrows, tags, metric labels). Self-hosted.
-- Motifs: working dashboards over static cards (engagement board, results console, offer picker, process flow), big metric numerals, mono eyebrows, corner tick on case cards, category tag chips. Nothing in matching sets of three; no taglines.
+- Motifs: working dashboards over static cards (engagement board, results console, offer picker, process flow), big metric numerals, mono eyebrows, corner tick on case cards, category tag chips. Nothing in matching sets of three; no taglines. An organisation, not a founder: no founder photo.
 - Motion: reveal on scroll plus motion that explains (the board's card moving, counters, the process line filling, charts growing). Respect reduced motion.
 
 An exploration may propose a different identity when the user asks for one (e.g. "neo-brutalism"). The content rules and voice above still apply unchanged.
