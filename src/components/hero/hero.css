@@ -20,10 +20,10 @@
 @keyframes hero-floor { to { background-position: 0 56px; } }
 .hero-floor::after { content: ""; position: absolute; left: 10%; right: 10%; top: 2%; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .55), transparent); filter: blur(1px); box-shadow: 0 0 40px 8px rgba(var(--accent-rgb), .12); }
 @media (max-width: 960px) { .hero-floor { left: -10%; height: 30%; } }
-/* Headline entrance: words rise in, then a sheen crosses the highlight once. */
+/* Headline entrance: words rise in, then a sheen crosses the highlight once (site.js removes .is-sheen after, leaving plain lime text). */
 .hero-head .w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(6px); animation: hero-w .8s var(--ease) forwards; animation-delay: calc(var(--i) * .09s + .1s); }
 @keyframes hero-w { to { opacity: 1; transform: none; filter: none; } }
-.hero-head .hl .w {
+.hero-head.is-sheen .hl .w {
   background: linear-gradient(100deg, var(--accent) 40%, #f0ffc0 50%, var(--accent) 60%); background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: hero-w .8s var(--ease) forwards, hero-sheen 3.2s var(--ease) 1;

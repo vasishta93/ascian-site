@@ -55,6 +55,8 @@ function initHeadline(root) {
   var h = root.querySelector('.hero-head');
   if (!h || h.querySelector('.w') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   var i = 0;
+  h.classList.add('is-sheen');
+  setTimeout(function () { h.classList.remove('is-sheen'); }, 4800);
   (function wrap(node) {
     Array.prototype.slice.call(node.childNodes).forEach(function (n) {
       if (n.nodeType === 1) return wrap(n);

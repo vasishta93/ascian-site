@@ -21,6 +21,8 @@ for (const width of [1440, 834, 390]) {
   page.on('request', (r) => { const u = r.url(); if (/^https?:/.test(u)) report.external.push(u); });
   await page.goto('file://' + tmp);
   await page.evaluate(() => document.fonts.ready);
+  // Let entrance animations (reveal, hero headline) settle so contrast is measured on the final state.
+  await page.waitForTimeout(5000);
   report.widths[width] = { overflow: await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) };
   if (width === 1440) {
     Object.assign(report, await page.evaluate(() => ({ h1: document.querySelectorAll('h1').length, imgNoAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length })));
