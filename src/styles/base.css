@@ -28,7 +28,7 @@ body::after {
   left: -9999px;
   top: 0;
   z-index: 200;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-ink);
   padding: 10px 18px;
   font-family: var(--font-mono);

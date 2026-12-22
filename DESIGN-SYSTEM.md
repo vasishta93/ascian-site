@@ -283,13 +283,14 @@ flowchart LR
 | `--line` | `#232833` | company-timeline, contact-form, engagement-board, faq, feature-split, hero, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, service-card, service-row, testimonial, values, site-footer, site-header |
 | `--line-soft` | `#1b1f29` | hero-visual, page-hero, trust-band, site-footer, site-header |
 | `--line-strong` | `#333c4c` | button, company-timeline, engagement-board, logo-wall, offer-picker, panel, process-flow, results-console, service-row, tag-chip, values |
-| `--accent` | `#88c425` | button, case-card, company-timeline, contact-form, engagement-board, hero, hero-visual, impact-strip, lighthouse, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
-| `--accent-rgb` | `136, 196, 37` | button, company-timeline, hero, lighthouse, offer-picker, process-flow |
-| `--accent-hover` | `#9dd648` | button |
+| `--accent` | `#4a9a4c` | case-card, company-timeline, contact-form, engagement-board, hero, hero-visual, impact-strip, lighthouse, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
+| `--accent-rgb` | `74, 154, 76` | button, company-timeline, hero, lighthouse, offer-picker, process-flow |
+| `--accent-fill` | `#2f7a33` | button |
+| `--accent-hover` | `#3b823e` | button |
 | `--accent-border` | `rgba(var(--accent-rgb), .35)` | company-timeline, engagement-board, offer-picker, process-flow |
-| `--accent-dim` | `#61773c` | globals only |
+| `--accent-dim` | `#226f28` | globals only |
 | `--brand-deep` | `#3b823e` | globals only |
-| `--accent-ink` | `#090b0e` | button |
+| `--accent-ink` | `#ffffff` | button |
 | `--font-display` | `'Space Grotesk', system-ui, sans-serif` | brand, case-card, faq, hero, hero-visual, impact-strip, offer-picker, results-console, service-row, testimonial |
 | `--font-body` | `'Inter', system-ui, sans-serif` | button, contact-form |
 | `--font-mono` | `'JetBrains Mono', ui-monospace, monospace` | capability-card, case-card, company-timeline, contact-form, cta-band, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, method, offer-picker, practice-card, process-flow, results-console, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |

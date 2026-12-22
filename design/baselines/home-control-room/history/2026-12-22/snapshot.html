@@ -73,11 +73,12 @@
   --line: #232833;
   --line-soft: #1b1f29;
   --line-strong: #333c4c;                        /* hover border on panels and service rows */
-  --accent: #c8f03c;
-  --accent-rgb: 200, 240, 60;                    /* the same lime as channels: rgba(var(--accent-rgb), a) */
-  --accent-hover: #daf65a;                       /* primary button hover */
-  --accent-border: rgba(var(--accent-rgb), .35); /* lime hairline (tag chip) */
-  --accent-dim: #9fc21e;
+  --accent: #88c425;                             /* Ascian green, from the company's original brand */
+  --accent-rgb: 136, 196, 37;                    /* the same green as channels: rgba(var(--accent-rgb), a) */
+  --accent-hover: #9dd648;                       /* primary button hover */
+  --accent-border: rgba(var(--accent-rgb), .35); /* green hairline (tag chip) */
+  --accent-dim: #61773c;                         /* brand olive */
+  --brand-deep: #3b823e;                         /* emblem arrow green (light backgrounds) */
   --accent-ink: #090b0e;
 
   /* Type */
@@ -303,38 +304,23 @@ h1, h2, h3, h4 {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
   flex-shrink: 0;
 }
-.brand-mark {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 3px;
-}
-.brand-mark span { background: var(--accent); border-radius: 1px; }
-.brand-mark span:nth-child(2) { opacity: .55; }
-.brand-mark span:nth-child(3) { opacity: .55; }
-.brand-mark span:nth-child(4) { opacity: .3; }
+.brand-mark { width: 34px; height: 34px; display: block; }
+/* Wordmark: capitals, as in the original lockup (the one place uppercase is allowed). */
 .brand-text {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -.01em;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   line-height: 1;
+  white-space: nowrap;
 }
-.brand-text small {
-  display: block;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 9px;
-  letter-spacing: .3em;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.brand-text span { color: var(--muted); font-weight: 500; }
+@media (max-width: 380px) { .brand-text span { display: none; } }
 
 /* ===== components/hero/hero.css ===== */
 .hero { position: relative; padding: clamp(72px, 11vw, 160px) 0 clamp(56px, 8vw, 110px); overflow: hidden; }
@@ -359,11 +345,11 @@ h1, h2, h3, h4 {
 @keyframes hero-floor { to { background-position: 0 56px; } }
 .hero-floor::after { content: ""; position: absolute; left: 10%; right: 10%; top: 2%; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .55), transparent); filter: blur(1px); box-shadow: 0 0 40px 8px rgba(var(--accent-rgb), .12); }
 @media (max-width: 960px) { .hero-floor { left: -10%; height: 30%; } }
-/* Headline entrance: words rise in, then a sheen crosses the highlight once (site.js removes .is-sheen after, leaving plain lime text). */
+/* Headline entrance: words rise in, then a sheen crosses the highlight once (site.js removes .is-sheen after, leaving plain green text). */
 .hero-head .w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(6px); animation: hero-w .8s var(--ease) forwards; animation-delay: calc(var(--i) * .09s + .1s); }
 @keyframes hero-w { to { opacity: 1; transform: none; filter: none; } }
 .hero-head.is-sheen .hl .w {
-  background: linear-gradient(100deg, var(--accent) 40%, #f0ffc0 50%, var(--accent) 60%); background-size: 250% 100%;
+  background: linear-gradient(100deg, var(--accent) 40%, #d6f0a8 50%, var(--accent) 60%); background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: hero-w .8s var(--ease) forwards, hero-sheen 3.2s var(--ease) 1;
   animation-delay: calc(var(--i) * .09s + .1s), 1.4s; animation-fill-mode: forwards, both;
@@ -661,7 +647,7 @@ h1, h2, h3, h4 {
 .site-footer { border-top: 1px solid var(--line); padding: clamp(48px, 7vw, 80px) 0 40px; }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 32px;
   margin-bottom: 48px;
 }
@@ -1270,20 +1256,22 @@ h1, h2, h3, h4 {
 .pflow-lanes { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .pflow-lanes::before, .pflow-lanes::after { content: ""; position: absolute; left: 0; top: 27px; height: 2px; }
 .pflow-lanes::before { right: 0; background: var(--line-strong); }
-.pflow-lanes::after { width: 0; background: var(--accent); transition: width 2.2s var(--ease) .2s; }
+.pflow-lanes::after { width: 0; background: linear-gradient(90deg, rgba(var(--accent-rgb), .25), var(--accent)); box-shadow: 0 0 18px 2px rgba(var(--accent-rgb), .45); transition: width 2.2s var(--ease) .2s; }
 .pflow.in .pflow-lanes::after { width: 100%; }
 .pflow-node { position: relative; }
 .pflow-icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; position: relative; z-index: 1; background: var(--bg); border: 1px solid var(--line-strong); transition: border-color .4s, background .4s; transition-delay: calc(.3s + var(--i) * .5s); }
-.pflow.in .pflow-icon { border-color: var(--accent-border); background: var(--panel-2); box-shadow: 0 0 0 6px var(--bg-2); }
+.pflow.in .pflow-icon { border-color: var(--accent-border); background: var(--panel-2); box-shadow: 0 0 0 6px var(--bg-2), 0 0 24px -2px rgba(var(--accent-rgb), .55); }
 .pflow-icon svg { width: 22px; height: 22px; stroke: var(--fg); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pflow-when { display: block; margin: 18px 0 4px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--accent); }
 .pflow-node h3 { font-weight: 500; font-size: 20px; letter-spacing: -.015em; margin-bottom: 8px; }
 .pflow-node p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
 .pflow-node ul { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .pflow-node ul li { padding: 5px 0; border-top: 1px dashed var(--line-strong); }
-.pflow-runner { position: absolute; top: 22px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .18); opacity: 0; z-index: 2; }
+.pflow-runner { position: absolute; top: 23px; left: 0; width: 90px; height: 10px; border-radius: 5px; background: radial-gradient(ellipse at 70% 50%, #f4ffe0, rgba(var(--accent-rgb), .9) 30%, transparent 70%); filter: blur(1px); opacity: 0; z-index: 0; }
+.pflow-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
+.pflow-kicker .lh { width: 14px; height: 28px; }
 .pflow.in .pflow-runner { animation: pflow-run 6s var(--ease) 2.6s infinite; }
-@keyframes pflow-run { 0% { left: 0; opacity: 0; } 8%, 85% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+@keyframes pflow-run { 0% { left: 0; opacity: 0; } 8%, 85% { opacity: 1; } 100% { left: calc(100% - 90px); opacity: 0; } }
 .pflow-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
 .pflow-aside { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted-2); }
 @media (max-width: 900px) {
@@ -1305,7 +1293,7 @@ h1, h2, h3, h4 {
 .ctl-track li { position: relative; padding-top: 36px; }
 .ctl-track li::before { content: ""; position: absolute; top: 2px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-strong); transition: border-color .4s, background .4s, box-shadow .4s; transition-delay: calc(.3s + var(--i) * .45s); }
 .ctl.in .ctl-track li::before { border-color: var(--accent); }
-.ctl.in .ctl-track li:last-child::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(var(--accent-rgb), .15); }
+.ctl.in .ctl-track li:last-child::before { background: var(--accent); box-shadow: 0 0 0 6px rgba(var(--accent-rgb), .15), 0 0 26px 6px rgba(var(--accent-rgb), .35); }
 .ctl-when { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--accent); }
 .ctl-track h3 { font-weight: 500; font-size: 19px; letter-spacing: -.015em; margin: 6px 0 8px; }
 .ctl-track p { color: var(--muted); font-size: 14.5px; }
@@ -1317,6 +1305,13 @@ h1, h2, h3, h4 {
 .cta-strip h2 { font-weight: 500; font-size: 26px; letter-spacing: -.02em; margin-bottom: 4px; }
 .cta-strip p { color: var(--muted); }
 .cta-strip .actions { margin: 0; }
+.cta-strip { position: relative; overflow: hidden; padding-left: 124px; min-height: 150px; --lh-x: 57px; --lh-y: calc(100% - 77px); }
+.cta-strip > .lh { position: absolute; left: 34px; bottom: -2px; width: 46px; height: 92px; }
+.cta-strip > div, .cta-strip .actions { position: relative; z-index: 1; }
+@media (max-width: 700px) {
+  .cta-strip { padding: 128px 24px 26px; --lh-x: 53px; --lh-y: 36px; }
+  .cta-strip > .lh { left: 30px; top: 20px; bottom: auto; }
+}
 @media (max-width: 900px) {
   .ctl-track { grid-template-columns: 1fr 1fr; row-gap: 30px; }
   .ctl-track::before, .ctl-track::after { display: none; }
@@ -1329,6 +1324,22 @@ h1, h2, h3, h4 {
   .ctl.in .ctl-track::after { width: 2px; height: calc(100% - 60px); }
   .ctl-track li { padding: 0 0 0 34px; }
 }
+
+/* ===== components/lighthouse/lighthouse.css ===== */
+.lh { display: block; fill: none; stroke: var(--fg); stroke-width: 1.6; stroke-linejoin: round; }
+.lh .lh-band { stroke: var(--accent); stroke-width: 3; }
+.lh .lh-lamp { fill: var(--accent); stroke: none; filter: drop-shadow(0 0 6px rgba(var(--accent-rgb), .9)); }
+/* Turning beam: a soft wedge rotating around the lamp. The parent sets --lh-x / --lh-y (lamp position). */
+.lh-beam {
+  position: absolute; left: var(--lh-x, 50%); top: var(--lh-y, 50%); width: 1400px; height: 1400px; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--lh-a, 0deg));
+  background: conic-gradient(from -8deg, rgba(var(--accent-rgb), .22), transparent 16deg, transparent 344deg, rgba(var(--accent-rgb), .22));
+  -webkit-mask-image: radial-gradient(circle, #000 4%, transparent 45%); mask-image: radial-gradient(circle, #000 4%, transparent 45%);
+  animation: lh-turn 8s linear infinite;
+}
+@property --lh-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes lh-turn { to { --lh-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .lh-beam { animation: none; --lh-a: 300deg; } }
 
 /* ===== styles/motion.css ===== */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -1352,11 +1363,11 @@ h1, h2, h3, h4 {
 <header class="site-header">
   <div class="shell nav-inner">
     <a class="brand" href="index.html" aria-label="Ascian Solutions — home">
-  <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-  <span class="brand-text">Ascian<small>SOLUTIONS</small></span>
+  <img class="brand-mark" src="../../../assets/ascian-mark.svg" alt="" width="34" height="34">
+  <span class="brand-text">Ascian<span> Solutions</span></span>
 </a>
     <nav class="nav-links" id="primary-nav" aria-label="Primary">
-      <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a>
+      <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="contact.html">Book a call <span class="arr">→</span></a>
@@ -1428,7 +1439,7 @@ h1, h2, h3, h4 {
     <p class="rconsole-story">Growth &amp; GTM · Events · Built an outbound go-to-market motion for B2B user acquisition and improved event conversion on the website.</p>
     <p class="rconsole-headline"><b>$8 → $24</b><span>commission per event</span></p>
     <div class="rconsole-kpis"><div><b>40% <small>/ 9.6%</small></b><span>open / click rate</span></div><div><b>20+</b><span>meetings per week</span></div><div><b>3 → 10</b><span>events created / day</span></div><div><b>$8 → $24</b><span>commission / event</span></div></div>
-    <div class="rconsole-chart"><p class="rconsole-chart-h">Before (dark) → after (lime)</p>
+    <div class="rconsole-chart"><p class="rconsole-chart-h">Before (dark) → after (green)</p>
   <svg viewBox="0 0 420 200" role="img" aria-label="Events created per day: 3 before, 10 after; Commission per event ($): 8 before, 24 after">
     <line x1="24" x2="396" y1="170" y2="170" class="ax"/>
     <rect class="b0" x="57" y="133.47826086956522" width="56" height="36.52173913043478" rx="5"/>
@@ -1466,7 +1477,7 @@ h1, h2, h3, h4 {
     <p class="rconsole-story">Community · SaaS · Built a community and event-led go-to-market motion over six months.</p>
     <p class="rconsole-headline"><b>0 → 25+</b><span>deals per month</span></p>
     <div class="rconsole-kpis"><div><b>7</b><span>events in six months</span></div><div><b>500+</b><span>members in community</span></div><div><b>0 → 25+</b><span>deals per month</span></div><div><b>~150</b><span>users onboarded</span></div></div>
-    <div class="rconsole-chart"><p class="rconsole-chart-h">Before (dark) → after (lime)</p>
+    <div class="rconsole-chart"><p class="rconsole-chart-h">Before (dark) → after (green)</p>
   <svg viewBox="0 0 420 200" role="img" aria-label="Deals per month: 0 before, 25+ after">
     <line x1="24" x2="396" y1="170" y2="170" class="ax"/>
     <rect class="b0" x="150" y="170" width="56" height="0" rx="5"/>
@@ -1552,6 +1563,12 @@ h1, h2, h3, h4 {
   
 </div>
     <div class="pflow reveal">
+  <p class="pflow-kicker"><svg class="lh" viewBox="0 0 60 120" aria-hidden="true" focusable="false">
+  <circle class="lh-lamp" cx="30" cy="15" r="8"/>
+  <path d="M22 10l8-7 8 7z"/><rect x="21" y="10" width="18" height="10" rx="1"/><path d="M24 15h12"/>
+  <path d="M18 22h24M20 20v2M40 20v2"/><path d="M22 24l-6 92h28l-6-92z"/>
+  <path class="lh-band" d="M20.6 46h18.8M19.2 68h21.6M17.8 90h24.4"/><path d="M8 116h44"/>
+</svg>Every step lit before you take it</p>
   <ol class="pflow-lanes">
     <li class="pflow-node" style="--i:0">
       <span class="pflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/></svg></span>
@@ -1594,7 +1611,13 @@ h1, h2, h3, h4 {
   
 </div>
     <div class="cta-strip reveal">
-  <div><h2>What's stuck on your side?</h2><p>Twenty minutes, free. If we're not the right fit, we'll point you to who is.</p></div>
+  <span class="lh-beam" aria-hidden="true"></span><svg class="lh" viewBox="0 0 60 120" aria-hidden="true" focusable="false">
+  <circle class="lh-lamp" cx="30" cy="15" r="8"/>
+  <path d="M22 10l8-7 8 7z"/><rect x="21" y="10" width="18" height="10" rx="1"/><path d="M24 15h12"/>
+  <path d="M18 22h24M20 20v2M40 20v2"/><path d="M22 24l-6 92h28l-6-92z"/>
+  <path class="lh-band" d="M20.6 46h18.8M19.2 68h21.6M17.8 90h24.4"/><path d="M8 116h44"/>
+</svg>
+  <div><h2>What's stuck on your side?</h2><p>Twenty minutes, free. We'll help you see the way through, and if we're not the right fit, we'll point you to who is.</p></div>
   <div class="actions"><a class="btn btn-primary" href="contact.html">Book a 20-minute call <span class="arr">→</span></a><a class="btn btn-ghost" href="mailto:vasishtachary@ascian.in">Email us</a></div>
 </div>
   </div>
@@ -1606,17 +1629,14 @@ h1, h2, h3, h4 {
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="index.html" aria-label="Ascian Solutions — home">
-  <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-  <span class="brand-text">Ascian<small>SOLUTIONS</small></span>
+  <img class="brand-mark" src="../../../assets/ascian-mark.svg" alt="" width="34" height="34">
+  <span class="brand-text">Ascian<span> Solutions</span></span>
 </a>
         <p>We turn stuck ideas into working systems — growth, community and practical AI for founders and teams.</p>
       </div>
       <div class="footer-col">
         <h2>Company</h2>
         <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
-      </div><div class="footer-col">
-        <h2>Resources</h2>
-        <a href="insights.html">Insights</a><a href="insights.html">AI MVP playbook</a><a href="insights.html">AI automation</a>
       </div><div class="footer-col">
         <h2>Connect</h2>
         <a href="mailto:vasishtachary@ascian.in">vasishtachary@ascian.in</a><a href="https://www.linkedin.com/company/ascian-solutions" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/in/vasishtachary/" rel="noopener">Vasishta on LinkedIn</a>

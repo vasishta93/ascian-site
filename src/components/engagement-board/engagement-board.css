@@ -38,7 +38,7 @@
 .eboard-col-h span { color: var(--muted-2); font-size: 10.5px; }
 .eboard-card { background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; margin-bottom: 8px; }
 .eboard-card small { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--muted-2); }
-.eboard-card.is-hot { border-color: var(--accent-border); background: linear-gradient(180deg, #232a1a, #1a1f15); transition: transform .7s var(--ease), opacity .35s var(--ease); box-shadow: 0 14px 24px -14px rgba(0, 0, 0, .9); }
+.eboard-card.is-hot { border-color: var(--accent-border); background: linear-gradient(180deg, #1a2a1c, #131e15); transition: transform .7s var(--ease), opacity .35s var(--ease); box-shadow: 0 14px 24px -14px rgba(0, 0, 0, .9); }
 .eboard-card.is-out { opacity: 0; }
 .eboard-card [data-eb-text], .eboard-card small { transition: opacity .3s; }
 .eboard-card.is-swap [data-eb-text], .eboard-card.is-swap small { opacity: 0; }

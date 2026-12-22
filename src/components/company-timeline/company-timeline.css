@@ -18,7 +18,7 @@
 .ctl-foot > span { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .ctl-logos { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 .ctl-logos img { height: 38px; filter: grayscale(1) brightness(1.6); opacity: .7; }
-.cta-strip { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: var(--radius-lg); border: 1px solid var(--accent-border); background: linear-gradient(150deg, #1d2413, #12160d 55%, var(--bg-2)); box-shadow: var(--depth); }
+.cta-strip { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: var(--radius-lg); border: 1px solid var(--accent-border); background: linear-gradient(150deg, #14251a, #0e1811 55%, var(--bg-2)); box-shadow: var(--depth); }
 .cta-strip h2 { font-weight: 500; font-size: 26px; letter-spacing: -.02em; margin-bottom: 4px; }
 .cta-strip p { color: var(--muted); }
 .cta-strip .actions { margin: 0; }

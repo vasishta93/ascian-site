@@ -11,13 +11,15 @@
   --line: #232833;
   --line-soft: #1b1f29;
   --line-strong: #333c4c;                        /* hover border on panels and service rows */
-  --accent: #88c425;                             /* Ascian green, from the company's original brand */
-  --accent-rgb: 136, 196, 37;                    /* the same green as channels: rgba(var(--accent-rgb), a) */
-  --accent-hover: #9dd648;                       /* primary button hover */
+  /* Ascian green, from the original logo. Two roles so it stays dark and still reads on ink: */
+  --accent: #4a9a4c;                             /* green as text, lines, dots (logo arrow green, lifted to pass AA on dark) */
+  --accent-rgb: 74, 154, 76;                     /* the same green as channels: rgba(var(--accent-rgb), a) */
+  --accent-fill: #2f7a33;                        /* solid fills with text on them: primary button, skip link */
+  --accent-hover: #3b823e;                       /* primary button hover: the logo's arrow green */
   --accent-border: rgba(var(--accent-rgb), .35); /* green hairline (tag chip) */
-  --accent-dim: #61773c;                         /* brand olive */
+  --accent-dim: #226f28;                         /* logo outer-ring green */
   --brand-deep: #3b823e;                         /* emblem arrow green (light backgrounds) */
-  --accent-ink: #090b0e;
+  --accent-ink: #ffffff;                         /* text on --accent-fill */
 
   /* Type */
   --font-display: 'Space Grotesk', system-ui, sans-serif;

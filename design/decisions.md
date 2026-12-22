@@ -1,3 +1,13 @@
+## 2026-12-22: Dark logo green instead of neon
+
+- **Context:** the owner asked to move away from the neon green `#88c425` to the dark green of the original logo.
+- **Decision:** the green has two roles.
+  - `--accent` `#4a9a4c` is for green text, lines and dots. It is the logo arrow green `#3b823e` lifted just enough to pass AA as small text on ink; the logo green itself is 4.2:1.
+  - `--accent-fill` `#2f7a33` is for buttons, with white text (5.3:1); the hover is the logo arrow green.
+  - The emblem on dark uses the logo greens (outer ring `#2b7a30`, arrow `#3b823e`) with a light inner ring.
+  - The green-tinted surfaces (hot card, CTA strip) moved from olive to true green.
+- **Rationale:** it keeps the logo's own colour while every label stays readable.
+
 ## 2026-12-22: Real logo and green, Insights removed, lighthouse motif
 
 - **Context:** the owner asked for the actual Ascian logo and colours, for the Insights page to go, and for the lighthouse concept to run through the page.

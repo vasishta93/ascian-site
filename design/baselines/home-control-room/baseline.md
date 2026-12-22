@@ -8,7 +8,7 @@ status: draft   # draft -> reviewed -> exploring -> translated
 
 <!-- auto:start (rewritten by scripts/baseline.mjs) -->
 Snapshot: `snapshot.html` · Screenshots: `desktop.png` (1440) · `tablet.png` (834) · `mobile.png` (390)
-Source commit: b7fb0cd · Taken: 2026-12-22 · Horizontal overflow: desktop 0px, tablet 0px, mobile 0px
+Source commit: 84d05bb · Taken: 2026-12-22 · Horizontal overflow: desktop 0px, tablet 0px, mobile 0px
 
 ### Components and classes in play
 - `components/brand/brand`: .brand .brand-mark .brand-text

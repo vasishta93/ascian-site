@@ -14,13 +14,15 @@
   --line: #232833;
   --line-soft: #1b1f29;
   --line-strong: #333c4c;                        /* hover border on panels and service rows */
-  --accent: #88c425;                             /* Ascian green, from the company's original brand */
-  --accent-rgb: 136, 196, 37;                    /* the same green as channels: rgba(var(--accent-rgb), a) */
-  --accent-hover: #9dd648;                       /* primary button hover */
+  /* Ascian green, from the original logo. Two roles so it stays dark and still reads on ink: */
+  --accent: #4a9a4c;                             /* green as text, lines, dots (logo arrow green, lifted to pass AA on dark) */
+  --accent-rgb: 74, 154, 76;                     /* the same green as channels: rgba(var(--accent-rgb), a) */
+  --accent-fill: #2f7a33;                        /* solid fills with text on them: primary button, skip link */
+  --accent-hover: #3b823e;                       /* primary button hover: the logo's arrow green */
   --accent-border: rgba(var(--accent-rgb), .35); /* green hairline (tag chip) */
-  --accent-dim: #61773c;                         /* brand olive */
+  --accent-dim: #226f28;                         /* logo outer-ring green */
   --brand-deep: #3b823e;                         /* emblem arrow green (light backgrounds) */
-  --accent-ink: #090b0e;
+  --accent-ink: #ffffff;                         /* text on --accent-fill */
 
   /* Type */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -90,7 +92,7 @@ body::after {
   left: -9999px;
   top: 0;
   z-index: 200;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-ink);
   padding: 10px 18px;
   font-family: var(--font-mono);
@@ -173,7 +175,7 @@ h1, h2, h3, h4 {
   transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
   white-space: nowrap;
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 10px 24px -12px rgba(var(--accent-rgb), .5); }
+.btn-primary { background: var(--accent-fill); color: var(--accent-ink); box-shadow: 0 1px 0 rgba(255, 255, 255, .16) inset, 0 10px 24px -12px rgba(var(--accent-rgb), .5); }
 .btn-primary:hover { background: var(--accent-hover); }
 .btn:active { transform: scale(.98); }
 .btn-ghost { border-color: var(--line-strong); color: var(--fg); background: rgba(255, 255, 255, .02); }
@@ -290,7 +292,7 @@ h1, h2, h3, h4 {
 .hero-head .w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(6px); animation: hero-w .8s var(--ease) forwards; animation-delay: calc(var(--i) * .09s + .1s); }
 @keyframes hero-w { to { opacity: 1; transform: none; filter: none; } }
 .hero-head.is-sheen .hl .w {
-  background: linear-gradient(100deg, var(--accent) 40%, #d6f0a8 50%, var(--accent) 60%); background-size: 250% 100%;
+  background: linear-gradient(100deg, var(--accent) 40%, #b4dcb5 50%, var(--accent) 60%); background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: hero-w .8s var(--ease) forwards, hero-sheen 3.2s var(--ease) 1;
   animation-delay: calc(var(--i) * .09s + .1s), 1.4s; animation-fill-mode: forwards, both;
@@ -1072,7 +1074,7 @@ h1, h2, h3, h4 {
 .eboard-col-h span { color: var(--muted-2); font-size: 10.5px; }
 .eboard-card { background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 9px; padding: 9px 10px; font-size: 12.5px; line-height: 1.35; margin-bottom: 8px; }
 .eboard-card small { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; color: var(--muted-2); }
-.eboard-card.is-hot { border-color: var(--accent-border); background: linear-gradient(180deg, #232a1a, #1a1f15); transition: transform .7s var(--ease), opacity .35s var(--ease); box-shadow: 0 14px 24px -14px rgba(0, 0, 0, .9); }
+.eboard-card.is-hot { border-color: var(--accent-border); background: linear-gradient(180deg, #1a2a1c, #131e15); transition: transform .7s var(--ease), opacity .35s var(--ease); box-shadow: 0 14px 24px -14px rgba(0, 0, 0, .9); }
 .eboard-card.is-out { opacity: 0; }
 .eboard-card [data-eb-text], .eboard-card small { transition: opacity .3s; }
 .eboard-card.is-swap [data-eb-text], .eboard-card.is-swap small { opacity: 0; }
@@ -1208,7 +1210,7 @@ h1, h2, h3, h4 {
 .pflow-node p { color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
 .pflow-node ul { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .pflow-node ul li { padding: 5px 0; border-top: 1px dashed var(--line-strong); }
-.pflow-runner { position: absolute; top: 23px; left: 0; width: 90px; height: 10px; border-radius: 5px; background: radial-gradient(ellipse at 70% 50%, #f4ffe0, rgba(var(--accent-rgb), .9) 30%, transparent 70%); filter: blur(1px); opacity: 0; z-index: 0; }
+.pflow-runner { position: absolute; top: 23px; left: 0; width: 90px; height: 10px; border-radius: 5px; background: radial-gradient(ellipse at 70% 50%, #d8eed9, rgba(var(--accent-rgb), .9) 30%, transparent 70%); filter: blur(1px); opacity: 0; z-index: 0; }
 .pflow-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .pflow-kicker .lh { width: 14px; height: 28px; }
 .pflow.in .pflow-runner { animation: pflow-run 6s var(--ease) 2.6s infinite; }
@@ -1242,7 +1244,7 @@ h1, h2, h3, h4 {
 .ctl-foot > span { font-family: var(--font-mono); font-size: var(--label-sm); color: var(--muted); }
 .ctl-logos { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 .ctl-logos img { height: 38px; filter: grayscale(1) brightness(1.6); opacity: .7; }
-.cta-strip { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: var(--radius-lg); border: 1px solid var(--accent-border); background: linear-gradient(150deg, #1d2413, #12160d 55%, var(--bg-2)); box-shadow: var(--depth); }
+.cta-strip { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: var(--radius-lg); border: 1px solid var(--accent-border); background: linear-gradient(150deg, #14251a, #0e1811 55%, var(--bg-2)); box-shadow: var(--depth); }
 .cta-strip h2 { font-weight: 500; font-size: 26px; letter-spacing: -.02em; margin-bottom: 4px; }
 .cta-strip p { color: var(--muted); }
 .cta-strip .actions { margin: 0; }
