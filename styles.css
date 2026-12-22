@@ -489,8 +489,9 @@ a { color: inherit; }
 .trust-marks .t-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted-2); }
 .trust-marks .t-item { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .05em; color: var(--muted); }
 .trust-marks .t-item::before { content: "▸ "; color: var(--accent); }
-.trust-logos { display: flex; align-items: center; justify-content: flex-end; gap: 28px; flex-wrap: wrap; }
-.trust-logos img { height: 24px; width: auto; filter: grayscale(1) brightness(1.4); opacity: .7; }
+.trust-logos { display: flex; align-items: center; justify-content: flex-end; gap: 20px 36px; flex-wrap: wrap; }
+.trust-logos img { height: 84px; width: auto; filter: grayscale(1) brightness(1.4); opacity: .85; transition: opacity .2s; }
+.trust-logos img:hover { opacity: 1; }
 
 /* ---------- numbered services ---------- */
 .svc-list { display: grid; gap: 16px; }
@@ -572,7 +573,8 @@ a { color: inherit; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: 1fr; }
   .trust-inner { grid-template-columns: 1fr; gap: 20px; }
-  .trust-logos { justify-content: flex-start; }
+  .trust-logos { justify-content: flex-start; gap: 12px 20px; }
+  .trust-logos img { height: 60px; }
   .svc-row { grid-template-columns: 54px 1fr; gap: 18px; }
   .svc-row .cta { grid-column: 2; }
   .steps { grid-template-columns: 1fr; }
