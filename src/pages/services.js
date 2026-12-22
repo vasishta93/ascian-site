@@ -21,15 +21,15 @@ export const meta = {
 
 export const sections = {
   hero: () => pageHero({
-    eyebrow: 'Services', title: 'Three ways to make<br><span class="hl">stuck ideas work.</span>',
+    eyebrow: 'Services', title: 'Three ways to make<br><span class="hl">stuck ideas work</span>',
     lede: 'Every engagement follows the same four-step method and ends with something you own. Start small with a diagnostic, or commission a full build.',
   }),
   offers: () => section({ id: 'growth', body: html`${sectionHead({
-      eyebrow: 'Core offers', title: 'Structured, scoped, handover-ready.',
+      eyebrow: 'Core offers', title: 'Structured, scoped, handover-ready',
       side: 'Pricing is enquiry-only — the right scope depends on your team, your funnel and your starting point.' })}
     ${serviceList(offers.map((o) => ({ ...o, id: o.key, cta: { label: o.cta, href: 'contact.html' } })))}` }),
   method: () => section({ id: 'method', body: html`${sectionHead({
-      eyebrow: 'How we work', title: 'From tangled to tangible.',
+      eyebrow: 'How we work', title: 'From tangled to tangible',
       side: "Four steps, so you always know where we are, what you'll get, and what comes next." })}
     ${method([
       { n: '01', title: 'See the system', text: 'Map your audience, offer, activities and tools to understand how things work today.' },
@@ -38,7 +38,7 @@ export const sections = {
       { n: '04', title: 'Make it work', text: 'Build and launch the agreed campaigns or AI workflows in your accounts, documented.' },
     ])}` }),
   community: () => section({ id: 'community', body: html`${sectionHead({
-      eyebrow: 'Practice area', title: 'Community &amp; Events.',
+      eyebrow: 'Practice area', title: 'Community &amp; Events',
       side: 'Community design, activation and event-led GTM — the motion behind several of our client results.' })}
     ${caseGrid([
       { ...cases.scalix, kicker: 'Founder ecosystem', logo: { ...cases.scalix.logo, alt: 'Scalix' }, title: 'Community built for scale',
@@ -47,7 +47,7 @@ export const sections = {
       { ...cases.bugasura, title: 'Event-led GTM', metrics: [cases.bugasura.metrics[0], cases.bugasura.metrics[2]] },
     ])}` }),
   ai: () => section({ id: 'ai', body: html`${sectionHead({
-      eyebrow: 'AI &amp; Automation', title: 'Technical depth,<br>not just prompts.',
+      eyebrow: 'AI &amp; Automation', title: 'Technical depth,<br>not just prompts',
       side: "Ascian's AI lineage goes back to 2013 — product-grade machine learning that now powers practical automation for clients." })}
     ${capabilityGrid([
       { icon: '▦', title: 'Computer Vision', text: 'Object, anomaly and emotion detection; facial recognition for image-led products.' },
@@ -56,7 +56,7 @@ export const sections = {
       { icon: '✦', title: 'Genetic Algorithm', text: 'Route, marketing and resource optimisation from messy, multi-variable data.' },
     ])}` }),
   faq: () => section({ id: 'faq', body: html`${sectionHead({
-      eyebrow: 'Before we talk', title: 'Straight answers.', side: "The call, the work, and what you're committing to." })}
+      eyebrow: 'Before we talk', title: 'Straight answers', side: "The call, the work, and what you're committing to." })}
     ${faq([
       { q: 'What happens on the first call?', a: "A 20-minute conversation about your business, the people you're trying to reach, and what's stuck. You'll leave with a clear next step and no obligation. If we're not the right fit, we'll tell you and point you to what is." },
       { q: 'How much does it cost?', a: 'Pricing is enquiry-only, because the right scope depends on your team, your funnel and your starting point. We discuss your situation first, then shape a scope around it — written down before any work begins.' },
@@ -65,7 +65,7 @@ export const sections = {
       { q: 'Why should I trust Ascian?', a: "Start with attributable work — see the <a href=\"work.html\">client results</a>. Ascian has been solving problems since 2013, from product-grade AI to the growth and community systems behind the case studies. That's a track record, not a forecast." },
     ])}` }),
   cta: () => ctaBand({
-    eyebrow: 'Not sure where to start?', title: 'Start with the diagnostic.',
+    eyebrow: 'Not sure where to start?', title: 'Start with the diagnostic',
     lede: 'A one-week review of your marketing, audience and channels — with a 90-day plan and a clear next step. Pricing on enquiry.',
     buttons: [
       { label: 'Book a fit call', href: 'contact.html', arrow: true },

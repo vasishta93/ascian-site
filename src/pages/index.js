@@ -25,7 +25,7 @@ export const meta = {
 export const sections = {
   hero: () => hero({
     eyebrow: 'Ascian Solutions · Growth · Community · AI',
-    title: 'Your idea is stuck. <span class="hl">We build what moves it.</span>',
+    title: 'Your idea is stuck. <span class="hl">We build what moves it</span>',
     lede: 'A growth, community and AI practice for founders and teams. We find the friction, design the path and build the system in your accounts, documented and yours to keep.',
     buttons: [
       { label: 'Book a 20-minute fit call', href: 'contact.html', arrow: true },
@@ -55,7 +55,7 @@ export const sections = {
     ],
   }),
   practice: () => section({ id: 'practice', body: html`${sectionHead({
-      eyebrow: 'What we do', title: 'Three practice areas, one outcome.',
+      eyebrow: 'What we do', title: 'Three practice areas, one outcome',
       side: 'Every engagement is organised around finding friction and building the way forward — no matter the surface.' })}
     ${practiceGrid([
       { idx: '01', chip: 'Growth', title: 'Marketing &amp; Growth', href: 'services.html#growth',
@@ -66,15 +66,15 @@ export const sections = {
         text: 'Practical AI systems and workflows, built in your accounts — from campaigns to operations — that you own.' },
     ])}` }),
   results: () => section({ id: 'work', body: html`${sectionHead({
-      eyebrow: 'Selected results', title: 'Proof, not promises.',
+      eyebrow: 'Selected results', title: 'Proof, not promises',
       side: 'A sample of outcomes across growth, community and events. <a class="link" href="work.html">See the full set →</a>' })}
     ${caseGrid([cases.letsHang, cases.nurrish, cases.radian].map(forHome))}` }),
   services: () => section({ id: 'services', body: html`${sectionHead({
-      eyebrow: 'How to engage', title: 'Three ways to move forward.',
+      eyebrow: 'How to engage', title: 'Three ways to move forward',
       side: 'Start small with a diagnostic, or commission a build. Pricing is enquiry-only. <a class="link" href="services.html">Full details →</a>' })}
     ${serviceList(offers.map((o) => ({ ...o, note: null, href: `services.html#${o.key}`, ctaText: `${o.duration} →` })))}` }),
   start: () => section({ id: 'start', body: html`${sectionHead({
-      eyebrow: 'How we start', title: 'One conversation. Three steps.',
+      eyebrow: 'How we start', title: 'One conversation. Three steps',
       side: 'The same simple path for every engagement — no build before a plan, no plan before a conversation.' })}
     ${steps([
       { n: '01', flag: 'Free · 20 min', title: 'Discovery call', text: 'A short conversation to find the right path for your idea before you commit anything.',
@@ -85,14 +85,14 @@ export const sections = {
         bullets: ['Sprint or AI/automation build', 'Live in your accounts', 'Documented, and you own it'] },
     ])}` }),
   founder: () => section({ id: 'founder', body: featureSplit({
-    left: featureCopy({ eyebrow: 'Led by', title: 'Vasishta Chary,<br>founder &amp; collaborator.', body: html`
+    left: featureCopy({ eyebrow: 'Led by', title: 'Vasishta Chary,<br>founder &amp; collaborator', body: html`
       <p>Since 2013, Vasishta has built startups, communities and operating systems — working as a founder, a collaborator alongside teams, and an enabler for the next generation of ideas.</p>
       <p>His experience is the engine behind Ascian Solutions: every engagement draws on the same systems he runs himself.</p>
       ${button({ label: 'About the practice', href: 'about.html', variant: 'ghost', arrow: true })}` }),
     right: featureFigure({ src: 'assets/portrait.jpg', alt: 'Portrait of Vasishta Chary, founder of Ascian Solutions', caption: 'Founder · Vasishta Chary' }),
   }) }),
   cta: () => ctaBand({
-    eyebrow: 'Have something in mind?', title: "Let's make it work.",
+    eyebrow: 'Have something in mind?', title: "Let's make it work",
     lede: "Have a marketing challenge or an idea for AI and automation? Book a 20-minute call — if we're not the right fit, we'll point you to what is.",
     buttons: [
       { label: 'Book a 20-minute fit call', href: 'contact.html', arrow: true },

@@ -14,7 +14,7 @@ const soon = { key: 'Status', value: 'coming soon' };
 
 export const sections = {
   hero: () => pageHero({
-    eyebrow: 'Insights', title: 'Building with AI,<br><span class="hl">shared.</span>',
+    eyebrow: 'Insights', title: 'Building with AI,<br><span class="hl">shared</span>',
     lede: "What we've built, why we built it, and how you can start. Playbooks and field guides.",
   }),
   resources: () => section({ body: serviceGrid([
@@ -26,7 +26,7 @@ export const sections = {
       text: 'Short notes on growth, community and systems — published as we build.' },
   ]) }),
   cta: () => ctaBand({
-    eyebrow: 'Want the playbook?', title: 'Start building with AI.',
+    eyebrow: 'Want the playbook?', title: 'Start building with AI',
     buttons: [{ label: 'Book a call', href: 'contact.html', arrow: true }],
   }),
 };

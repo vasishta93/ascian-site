@@ -21,7 +21,7 @@ const placeholder = { quote: 'Testimonial coming soon — a real client quote wi
 
 export const sections = {
   hero: () => pageHero({
-    eyebrow: 'Work &amp; results', title: 'Client success,<br><span class="hl">in numbers.</span>',
+    eyebrow: 'Work &amp; results', title: 'Client success,<br><span class="hl">in numbers</span>',
     lede: 'Six engagements across growth, community and events — built around understanding the audience and measuring what works.',
   }),
   impact: () => section({ size: 'tight', body: impactStrip([
@@ -30,14 +30,14 @@ export const sections = {
   ]) }),
   cases: () => section({ body: caseGrid(
     [cases.letsHang, cases.nurrish, cases.radian, cases.scalix, cases.bugasura, cases.rush], { showAi: true }) }),
-  wall: () => section({ size: 'tight', body: html`${sectionHead({ eyebrow: "Who we've worked with", title: 'Teams and communities.' })}
+  wall: () => section({ size: 'tight', body: html`${sectionHead({ eyebrow: "Who we've worked with", title: 'Teams and communities' })}
     ${logoWall(['Rush by Kira', 'Scalix by LetsVenture', 'Bugasura', 'Nurrish', 'Radian Move', "Let's Hang",
       'The Mindsmyth', 'Successbrew', 'Body Café', 'GoNuts', 'Introbot', 'Helm of Eight'])}` }),
   testimonials: () => section({ id: 'testimonials', body: html`${sectionHead({
-      eyebrow: 'Client voices', title: 'What they say.', side: 'Placeholder cards — drop in real quotes and photos when ready.' })}
+      eyebrow: 'Client voices', title: 'What they say', side: 'Placeholder cards — drop in real quotes and photos when ready.' })}
     ${testimonialGrid([placeholder, placeholder])}` }),
   cta: () => ctaBand({
-    eyebrow: 'Your turn', title: "Let's write your numbers.",
+    eyebrow: 'Your turn', title: "Let's write your numbers",
     lede: "Book a 20-minute fit call and tell us what's stuck. If we're not the right fit, we'll point you to what is.",
     buttons: [
       { label: 'Book a fit call', href: 'contact.html', arrow: true },

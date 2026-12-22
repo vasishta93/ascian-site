@@ -1,6 +1,6 @@
 .caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .capability-card { min-height: 180px; }
-.capability-card .icon { font-family: var(--font-mono); color: var(--accent); font-size: 20px; }
+.capability-card .icon { font-family: var(--font-mono); color: var(--muted); font-size: 20px; }
 .capability-card h3 { font-size: 19px; margin: 30px 0 10px; }
 .capability-card p { color: var(--muted); font-size: 13.5px; }
 @media (max-width: 960px) {

@@ -28,26 +28,33 @@ Rules of composition:
 | Card surface / hover | `--panel` / `--panel-2` | Panels lift and switch to `--panel-2` on hover. |
 | Text / secondary / labels | `--fg` / `--muted` / `--muted-2` | `--muted-2` is the dimmest text allowed (AA on every surface). |
 | Hairlines | `--line-soft` < `--line` < `--line-strong` | Section borders, card borders, hover borders. |
-| The accent | `--accent`, `--accent-hover`, `--accent-border`, `rgba(var(--accent-rgb), a)` | **One accent.** Use it for action, emphasis and data highlights, never decoration alone. `--accent-ink` for text on lime. |
+| The accent | `--accent`, `--accent-hover`, `rgba(var(--accent-rgb), a)` | **Lime is rationed.** It goes on the primary button, the hero headline highlight (`.hl`), the hero engagement panel, the key figure in each case card (first metric), impact numbers, the brand mark and the focus ring. Nowhere else: eyebrows, chips, step numbers, links and bullets are neutral. `--accent-ink` for text on lime. |
 | Type families | `--font-display` (Space Grotesk), `--font-body` (Inter), `--font-mono` (JetBrains Mono) | Self-hosted in `fonts/` via `fonts.css`. |
 | Headline sizes | `.display-xl` (h1 only), `.display-l` (section h2), `.display-m` (split-block h2) | In `typography.css`. |
-| Mono uppercase labels | `--label-xs/sm/md` + `--track-tight/mid/wide` | Every label picks one size and one tracking from this set. |
+| Mono labels | `--label-xs/sm/md` + `--track-tight/mid/wide` | **Sentence case**, never uppercase. Each label picks one size and one tracking from this set. Mono is for meta and figures. |
 | Shape | `--radius` (4px), `--radius-sm` (3px, inset tiles), `--radius-pill` | |
 | Layout | `--max` (1240px), `--gutter` | `.shell` centres content; `section()` gives vertical rhythm (`size: 'tight'` for dense bands). |
-| Motion | `--ease`, `.reveal` | Reveal on scroll, hover lift −2/−4px, pulsing dot. All off under reduced motion. |
+| Motion | `--ease`, `.reveal` | One fade-and-rise reveal on scroll. Hover is a colour or surface step only (no lift); press scales to .98. No looping animation. All off under reduced motion. |
 
 ## Motifs → where they live
 
 | Motif | Implementation |
 |---|---|
-| Corner-tick panel | `.panel::before` (primitive **panel**); every card is a panel |
+| Corner tick (the signature) | `.panel--tick::before` (primitive **panel**) on case cards, plus `.hero-visual::before`. Only on the two colour moments: do not add it to other cards |
 | Mono eyebrow with leading rule | `.eyebrow` (`eyebrow()`), always above a display heading |
 | Numbered items 01, 02 | `.idx` (practice card), `.n` in service-row / steps / method / values |
-| Category tag chip | `.tag-chip` (`tagChip()`): uppercase mono, lime hairline pill |
+| Category tag chip | `.tag-chip` (`tagChip()`): sentence-case mono, neutral hairline pill |
 | Big metric numerals | `.m-num` (case card), `.hv-proof b` (hero visual), `.impact-cell .num` (impact strip) |
 | Joined cells (1px hairline grid) | `.joined` utility in `layout.css`: method, steps, case-metrics, hv-proof |
 | Dashed placeholder | **No component yet** (the old unused `.quote` class was removed). Testimonial placeholders are regular `testimonial()` cards with placeholder text. If you need a missing-content box, add a `placeholder` primitive (dashed `--line` border, `--muted-2` mono text) rather than an inline style. Never fake content. |
-| Grid background | `.hero::before` (home hero only) |
+
+## Polish rules (unslop pass, 2026-12)
+
+- Headlines end without a full stop; paragraphs keep theirs.
+- Heading weight 600, never 700+ (the brand wordmark is the exception).
+- One primary button per view: the header "Book a call" is the ghost variant so the hero CTA leads.
+- No decorative backgrounds (the hero grid was removed) and no fake-live motion (the hero dot is static).
+- Three case cards: two up, the third spans the row (`.case-grid--3`, applied automatically by `caseGrid`).
 
 ## Choosing a component
 
@@ -202,7 +209,7 @@ flowchart LR
 | **brand** (component)<br>`src/components/brand`<br>`brand()` | `.brand` `.brand-mark` `.brand-text` | — | via site-footer<br>via site-header | yes |
 | **button** (component)<br>`src/components/button`<br>`button()` `actions()` | `.btn` `.btn-primary` `.btn-ghost` `.actions` `.actions--center` | — | home/founder<br>via cta-band<br>via hero<br>via page-hero<br>via site-header | yes |
 | **capability-card** (component)<br>`src/components/capability-card`<br>`capabilityCard()` `capabilityGrid()` | `.caps` `.capability-card` | — | services/ai | yes |
-| **case-card** (component)<br>`src/components/case-card`<br>`caseCard()` `caseGrid()` | `.case-grid` `.case-card` `.case-top` `.case-logo` `.case-kicker` `.case-metrics` | eyebrow | home/results<br>services/community<br>work/cases | yes |
+| **case-card** (component)<br>`src/components/case-card`<br>`caseCard()` `caseGrid()` | `.case-grid` `.case-card` `.case-top` `.case-logo` `.case-kicker` `.case-metrics` `.case-grid--3` | eyebrow | home/results<br>services/community<br>work/cases | yes |
 | **contact-form** (component)<br>`src/components/contact-form`<br>`contactForm()` | `.contact-form` | — | contact/reach | yes |
 | **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>home/cta<br>insights/cta<br>services/cta<br>work/cta | yes |
 | **eyebrow** (component)<br>`src/components/eyebrow`<br>`eyebrow()` `tag()` | — | — | via case-card<br>via cta-band<br>via feature-split<br>via hero<br>via hero-visual<br>via page-hero<br>via section-head | yes |
@@ -214,7 +221,7 @@ flowchart LR
 | **logo-wall** (component)<br>`src/components/logo-wall`<br>`logoWall()` | `.wall` | — | work/wall | yes |
 | **method** (component)<br>`src/components/method`<br>`method()` | `.method` `.method-step` | — | about/leadership<br>services/method | yes |
 | **page-hero** (component)<br>`src/components/page-hero`<br>`pageHero()` | `.page-hero` | eyebrow, button | about/hero<br>contact/hero<br>insights/hero<br>services/hero<br>work/hero | yes |
-| **panel** (component)<br>`src/components/panel`<br>`panel()` | `.panel` | — | — | yes |
+| **panel** (component)<br>`src/components/panel`<br>`panel()` | `.panel` `.panel--tick` | — | — | yes |
 | **practice-card** (component)<br>`src/components/practice-card`<br>`practiceCard()` `practiceGrid()` | `.practice-grid` `.practice-card` `.practice-card-head` | tag-chip | home/practice | yes |
 | **section** (component)<br>`src/components/section`<br>`section()` | — | — | about/leadership<br>about/story<br>about/values<br>contact/reach<br>home/founder<br>home/practice<br>home/results<br>home/services<br>home/start<br>insights/resources<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/cases<br>work/impact<br>work/testimonials<br>work/wall<br>via cta-band | yes |
 | **section-head** (component)<br>`src/components/section-head`<br>`sectionHead()` | `.sec-head` | eyebrow | about/leadership<br>about/values<br>home/practice<br>home/results<br>home/services<br>home/start<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/testimonials<br>work/wall | yes |
@@ -237,7 +244,7 @@ flowchart LR
 | `layout.css` | `.shell` `.section` `.section--tight` `.joined` |
 | `motion.css` | `.reveal` `.reveal.in` `*` `*::before` `*::after` `html` |
 | `tokens.css` | `:root` |
-| `typography.css` | `h1` `h2` `h3` `h4` `.display-xl` `.display-l` `.display-m` `.eyebrow` `.eyebrow::before` `.lede` `.hl` `.tag` `.link` |
+| `typography.css` | `h1` `h2` `h3` `h4` `.display-xl` `.display-l` `.display-m` `.eyebrow` `.eyebrow::before` `.lede` `.hl` `.tag` `.link` `.link:hover` |
 
 ### Tokens
 
@@ -245,29 +252,29 @@ flowchart LR
 |---|---|---|
 | `--bg` | `#0b0d10` | site-header |
 | `--bg-2` | `#10131a` | contact-form, hero-visual, impact-strip, logo-wall, site-header |
-| `--panel` | `#131722` | faq, hero-visual, panel, service-row, values |
+| `--panel` | `#131722` | button, faq, feature-split, hero-visual, panel, service-row, values |
 | `--panel-2` | `#171b26` | panel, service-row, testimonial |
-| `--fg` | `#f2f1ec` | button, case-card, contact-form, faq, logo-wall, service-card, service-row, testimonial, site-header |
-| `--muted` | `#97a0ad` | brand, capability-card, case-card, contact-form, cta-band, faq, feature-split, hero-visual, impact-strip, logo-wall, method, practice-card, section-head, service-card, service-row, steps, trust-band, values, site-footer, site-header |
-| `--muted-2` | `#7e8694` | case-card, contact-form, hero-visual, steps, testimonial, trust-band, site-footer |
-| `--line` | `#232833` | button, contact-form, faq, hero-visual, impact-strip, logo-wall, panel, service-card, service-row, testimonial, values, site-footer, site-header |
-| `--line-soft` | `#1b1f29` | hero, hero-visual, page-hero, trust-band, site-footer, site-header |
-| `--line-strong` | `#333c4c` | panel, service-row |
-| `--accent` | `#c8f03c` | brand, button, capability-card, case-card, contact-form, faq, feature-split, hero-visual, impact-strip, logo-wall, method, panel, practice-card, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |
-| `--accent-rgb` | `200, 240, 60` | hero-visual |
+| `--fg` | `#f2f1ec` | button, case-card, contact-form, faq, feature-split, logo-wall, practice-card, service-card, service-row, testimonial, site-header |
+| `--muted` | `#97a0ad` | brand, button, capability-card, case-card, contact-form, cta-band, faq, feature-split, hero-visual, impact-strip, logo-wall, method, practice-card, section-head, service-card, service-row, steps, tag-chip, trust-band, values, site-footer, site-header |
+| `--muted-2` | `#7e8694` | case-card, contact-form, hero-visual, method, practice-card, service-row, steps, testimonial, trust-band, values, site-footer |
+| `--line` | `#232833` | button, contact-form, faq, feature-split, hero-visual, impact-strip, logo-wall, panel, service-card, service-row, testimonial, values, site-footer, site-header |
+| `--line-soft` | `#1b1f29` | hero-visual, page-hero, trust-band, site-footer, site-header |
+| `--line-strong` | `#333c4c` | logo-wall, panel, service-row, tag-chip, values |
+| `--accent` | `#c8f03c` | brand, button, case-card, contact-form, hero-visual, impact-strip, panel, testimonial, site-footer, site-header |
+| `--accent-rgb` | `200, 240, 60` | globals only |
 | `--accent-hover` | `#daf65a` | button |
-| `--accent-border` | `rgba(var(--accent-rgb), .35)` | tag-chip |
+| `--accent-border` | `rgba(var(--accent-rgb), .35)` | globals only |
 | `--accent-dim` | `#9fc21e` | globals only |
-| `--accent-ink` | `#0b0d10` | button, feature-split |
+| `--accent-ink` | `#0b0d10` | button |
 | `--font-display` | `'Space Grotesk', system-ui, sans-serif` | brand, case-card, faq, hero-visual, impact-strip, service-row, testimonial |
 | `--font-body` | `'Inter', system-ui, sans-serif` | contact-form |
 | `--font-mono` | `'JetBrains Mono', ui-monospace, monospace` | brand, button, capability-card, case-card, contact-form, cta-band, faq, feature-split, hero-visual, impact-strip, logo-wall, method, practice-card, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |
-| `--label-xs` | `10.5px` | case-card, hero-visual, steps, tag-chip |
-| `--label-sm` | `11px` | case-card, contact-form, feature-split, service-card, testimonial, trust-band, site-footer |
-| `--label-md` | `12px` | contact-form, impact-strip, practice-card, service-row |
-| `--track-tight` | `.08em` | case-card, contact-form, practice-card, service-row, testimonial |
-| `--track-mid` | `.14em` | feature-split, hero-visual, impact-strip, service-card, steps, tag-chip |
-| `--track-wide` | `.2em` | case-card, trust-band, site-footer |
+| `--label-xs` | `12px` | case-card, hero-visual, steps, tag-chip |
+| `--label-sm` | `12px` | case-card, contact-form, feature-split, service-card, testimonial, trust-band, site-footer |
+| `--label-md` | `13px` | contact-form, impact-strip, practice-card, service-row |
+| `--track-tight` | `0` | case-card, contact-form, practice-card, service-row, testimonial |
+| `--track-mid` | `.01em` | feature-split, hero-visual, impact-strip, service-card, steps, tag-chip |
+| `--track-wide` | `.02em` | case-card, trust-band, site-footer |
 | `--radius` | `4px` | button, contact-form, faq, feature-split, hero-visual, impact-strip, logo-wall, panel, service-row, values, site-header |
 | `--radius-sm` | `3px` | case-card, hero-visual |
 | `--radius-pill` | `20px` | service-card, tag-chip |

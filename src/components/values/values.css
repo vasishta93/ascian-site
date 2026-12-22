@@ -6,8 +6,8 @@
   padding: 26px 22px;
   transition: border-color .3s var(--ease), transform .3s var(--ease);
 }
-.value:hover { border-color: var(--accent); transform: translateY(-3px); }
-.value .n { font-family: var(--font-mono); color: var(--accent); font-size: 12px; }
+.value:hover { border-color: var(--line-strong); }
+.value .n { font-family: var(--font-mono); color: var(--muted-2); font-size: 12px; }
 .value h3 { font-size: 17px; margin: 18px 0 10px; }
 .value p { color: var(--muted); font-size: 13.5px; }
 @media (max-width: 960px) {

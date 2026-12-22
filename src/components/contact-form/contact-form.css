@@ -4,7 +4,6 @@
   font-family: var(--font-mono);
   font-size: var(--label-md);
   letter-spacing: var(--track-tight);
-  text-transform: uppercase;
   color: var(--muted);
 }
 .contact-form input,

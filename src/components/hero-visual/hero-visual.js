@@ -2,7 +2,7 @@ import { html, attrs } from '../../lib/html.js';
 import { tag } from '../eyebrow/eyebrow.js';
 
 /**
- * Hero visual ("Live engagement" card): pulsing dot, numbered pipeline, 2×2 proof grid.
+ * Hero visual ("Live engagement" card): static status dot, numbered pipeline, 2×2 proof grid.
  * step.status: 'done' | 'now' | undefined (upcoming).
  */
 export const heroVisual = ({ label, ariaLabel, steps, proof }) => html`<aside class="hero-visual" aria-label="${ariaLabel}">

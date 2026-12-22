@@ -12,4 +12,4 @@
   color: var(--muted);
   transition: border-color .25s var(--ease), color .25s var(--ease);
 }
-.wall .chip:hover { border-color: var(--accent); color: var(--fg); }
+.wall .chip:hover { border-color: var(--line-strong); color: var(--fg); }

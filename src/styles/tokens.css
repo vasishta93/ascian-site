@@ -23,16 +23,16 @@
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Labels: every mono uppercase label takes one size and one tracking from this set.
+  /* Labels (sentence case since the 2026-12 polish pass): every mono label takes one size and one tracking from this set.
      Sizes: xs = dense data (metric labels, states, flags, chips); sm = tags, kickers, column heads,
      pills, captions; md = eyebrows, action links, form and impact labels.
      Tracking: tight = action links, names, form labels; mid = data labels and pills; wide = tags and heads. */
-  --label-xs: 10.5px;
-  --label-sm: 11px;
-  --label-md: 12px;
-  --track-tight: .08em;
-  --track-mid: .14em;
-  --track-wide: .2em;
+  --label-xs: 12px;
+  --label-sm: 12px;
+  --label-md: 13px;
+  --track-tight: 0;
+  --track-mid: .01em;
+  --track-wide: .02em;
 
   /* Shape */
   --radius: 4px;

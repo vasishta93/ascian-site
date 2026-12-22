@@ -3,17 +3,16 @@ h1, h2, h3, h4 {
   line-height: 1.04;
   letter-spacing: -.02em;
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
-.display-xl { font-size: clamp(40px, 7.4vw, 96px); font-weight: 700; letter-spacing: -.035em; }
-.display-l { font-size: clamp(30px, 5vw, 62px); font-weight: 700; letter-spacing: -.03em; }
-.display-m { font-size: clamp(24px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.025em; }
+.display-xl { font-size: clamp(40px, 7.4vw, 96px); font-weight: 600; letter-spacing: -.035em; }
+.display-l { font-size: clamp(30px, 5vw, 62px); font-weight: 600; letter-spacing: -.03em; }
+.display-m { font-size: clamp(24px, 3.6vw, 44px); font-weight: 600; letter-spacing: -.025em; }
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--label-md);
   letter-spacing: var(--track-wide);
-  text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -22,7 +21,7 @@ h1, h2, h3, h4 {
   content: "";
   width: 22px;
   height: 1px;
-  background: var(--accent);
+  background: var(--line-strong);
 }
 .lede { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; }
 .hl { color: var(--accent); }
@@ -30,8 +29,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-mono);
   font-size: var(--label-sm);
   letter-spacing: var(--track-wide);
-  text-transform: uppercase;
   color: var(--muted-2);
 }
 /* Inline link in muted copy (section-head side notes, contact details). */
-.link { color: var(--accent); }
+.link { color: var(--fg); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: var(--fg); }

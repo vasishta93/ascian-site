@@ -23,13 +23,13 @@ export const Type = { render: () => `
 
 export const Motifs = { render: () => `
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
-    <div class="panel"><span class="tag">Corner-tick panel</span><p style="color:var(--muted);margin-top:12px">Lime tick top-left, hover lift −4px.</p></div>
-    <div class="panel"><span class="tag">Numbered item</span><div style="font-family:var(--font-display);font-size:30px;font-weight:700;color:var(--accent);margin-top:8px">01</div></div>
-    <div class="panel"><span class="tag">Big metric numeral</span><div style="font-family:var(--font-display);font-size:48px;font-weight:700;color:var(--accent);letter-spacing:-.03em;line-height:1;margin-top:8px">25+</div></div>
+    <div class="panel panel--tick"><span class="tag">Corner tick</span><p style="color:var(--muted);margin-top:12px">The signature. Lime tick top-left, only on case cards and the hero panel.</p></div>
+    <div class="panel"><span class="tag">Numbered item</span><div style="font-family:var(--font-display);font-size:13px;font-family:var(--font-mono);color:var(--muted-2);margin-top:8px">01</div></div>
+    <div class="panel"><span class="tag">Big metric numeral</span><div style="font-family:var(--font-display);font-size:48px;font-weight:600;color:var(--accent);letter-spacing:-.03em;line-height:1;margin-top:8px">25+</div></div>
     <div style="border:1px dashed var(--line);border-radius:var(--radius);padding:28px;color:var(--muted-2);font-family:var(--font-mono);font-size:13px;text-align:center">Dashed placeholder · missing content</div>
   </div>` };
 
-// Label scale: every mono uppercase label picks one size and one tracking token (see tokens.css).
+// Label scale: every mono label (sentence case) picks one size and one tracking token (see tokens.css).
 const labels = [
   ['--label-xs', '--track-tight', 'Metric label', 'case-card .m-label'],
   ['--label-xs', '--track-mid', 'State · flag · chip', 'hv-state, hv-proof, step flag, tag chip'],
@@ -41,7 +41,7 @@ const labels = [
   ['--label-md', '--track-wide', 'Eyebrow', 'eyebrow'],
 ];
 export const Labels = { render: () => `<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 32px;align-items:baseline">${labels.map(([s, t, text, used]) =>
-  `<span style="font-family:var(--font-mono);font-size:var(${s});letter-spacing:var(${t});text-transform:uppercase;color:var(--muted-2)">${text}</span>
+  `<span style="font-family:var(--font-mono);font-size:var(${s});letter-spacing:var(${t});color:var(--muted-2)">${text}</span>
    <span style="color:var(--muted);font-size:13px"><code style="font-family:var(--font-mono);font-size:12px;color:var(--fg)">${s} · ${t}</code> — ${used}</span>`).join('')}</div>` };
 
 // Joined cells: 1px hairlines from gap over a --line background (.joined in styles/layout.css).

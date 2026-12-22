@@ -4,7 +4,7 @@
   grid-template-columns: auto 1fr;
   gap: 36px;
   align-items: center;
-  padding: 30px 0;
+  padding-block: 32px;
 }
 .trust-marks {
   display: flex;
@@ -16,7 +16,6 @@
   font-family: var(--font-mono);
   font-size: var(--label-sm);
   letter-spacing: var(--track-wide);
-  text-transform: uppercase;
   color: var(--muted-2);
 }
 .trust-marks .t-item {
@@ -25,7 +24,7 @@
   letter-spacing: .05em;
   color: var(--muted);
 }
-.trust-marks .t-item::before { content: "▸ "; color: var(--accent); }
+.trust-marks .t-item::before { content: "▸ "; color: var(--muted-2); }
 .trust-logos {
   display: flex;
   align-items: center;

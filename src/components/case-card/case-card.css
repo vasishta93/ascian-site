@@ -16,7 +16,6 @@
   font-family: var(--font-mono);
   font-size: var(--label-sm);
   letter-spacing: var(--track-wide);
-  text-transform: uppercase;
   color: var(--muted-2);
 }
 .case-card h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 26px 0 10px; }
@@ -27,20 +26,30 @@
 .case-metrics > div { padding: 32px 36px; }
 .case-metrics .m-num {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 24px;
   letter-spacing: -.02em;
   color: var(--fg);
 }
-.case-metrics .m-num small { color: var(--accent); font-size: 14px; }
+.case-metrics .m-num small { color: var(--muted); font-size: 14px; }
+/* The key figure: first metric of each result carries the accent. */
+.case-metrics > div:first-child .m-num { color: var(--accent); }
+.case-card .desc em { font-style: normal; color: var(--fg); }
+/* Three results: two up, the third spans the row with its metrics in one line, so no cell sits empty. */
+.case-grid--3 > :last-child { grid-column: 1 / -1; }
+.case-grid--3 > :last-child .case-metrics { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 640px) { .case-grid--3 > :last-child .case-metrics { grid-template-columns: repeat(2, 1fr); } }
 .case-metrics .m-label {
   font-family: var(--font-mono);
   font-size: var(--label-xs);
   letter-spacing: var(--track-tight);
-  text-transform: uppercase;
   color: var(--muted-2);
   margin-top: 38px;
 }
 @media (max-width: 960px) {
   .case-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .case-metrics > div { padding: 20px; }
+  .case-metrics .m-label { margin-top: 20px; }
 }

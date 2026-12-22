@@ -4,12 +4,11 @@
   display: flex;
   flex-direction: column;
 }
-.step .n { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.step .n { font-family: var(--font-mono); color: var(--muted-2); font-size: 13px; }
 .step .flag {
   font-family: var(--font-mono);
   font-size: var(--label-xs);
   letter-spacing: var(--track-mid);
-  text-transform: uppercase;
   color: var(--muted-2);
   margin: 20px 0 12px;
 }
@@ -29,7 +28,7 @@
   top: 13px;
   width: 6px;
   height: 6px;
-  background: var(--accent);
+  background: var(--muted-2);
   border-radius: 1px;
 }
 @media (max-width: 960px) {

@@ -17,10 +17,10 @@ An agency site for Ascian Solutions (founded 2013, Delhi NCR; relaunched as a se
 Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler. The founder appears only in About/Leadership, the Home founder block and the footer line "Led by Vasishta Chary".
 
 ## Visual identity (current)
-- Dark industrial / editorial. Ink `#0b0d10`, panels `#131722`, one accent: electric lime `#c8f03c`. Muted text `#97a0ad`.
+- Dark industrial / editorial. Ink `#0b0d10`, panels `#131722`, one accent: electric lime `#c8f03c`, rationed to the primary action and the key figures. Labels are sentence case; headlines carry no full stop. Muted text `#97a0ad`.
 - Type: Space Grotesk (display), Inter (body), JetBrains Mono (eyebrows, tags, metric labels, buttons). Self-hosted.
-- Motifs: corner-tick panels, mono eyebrows with a leading rule, numbered items (01, 02), category tag chips, big metric numerals, dashed placeholder boxes.
-- Motion: subtle reveal on scroll, hover lift on panels, pulsing dot in the hero card. Respect reduced motion.
+- Motifs: corner tick on the colour moments only (hero panel, case cards), mono eyebrows with a leading rule, numbered items (01, 02), category tag chips, big metric numerals, dashed placeholder boxes.
+- Motion: subtle reveal on scroll, surface-step hovers, no looping motion. Respect reduced motion.
 
 An exploration may propose a different identity when the user asks for one (e.g. "neo-brutalism"). The content rules and voice above still apply unchanged.
 

@@ -15,7 +15,6 @@
   font-family: var(--font-mono);
   font-size: var(--label-sm);
   letter-spacing: var(--track-wide);
-  text-transform: uppercase;
   color: var(--muted-2);
   margin-bottom: 18px;
   font-weight: 500;

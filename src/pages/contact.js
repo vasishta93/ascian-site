@@ -14,7 +14,7 @@ export const meta = {
 
 export const sections = {
   hero: () => pageHero({
-    eyebrow: 'Contact', title: "Let's talk.",
+    eyebrow: 'Contact', title: "Let's talk",
     lede: "Have a marketing challenge or an idea for AI and automation? Book a 20-minute call — if we're not the right fit, we'll point you to what is.",
     buttons: [
       { label: 'Book a 20-minute fit call', href: site.calendly, rel: 'noopener', arrow: true },
@@ -22,7 +22,7 @@ export const sections = {
     ],
   }),
   reach: () => section({ body: featureSplit({
-    left: featureCopy({ eyebrow: 'Reach us', title: 'A human reads<br>every message.', body: html`
+    left: featureCopy({ eyebrow: 'Reach us', title: 'A human reads<br>every message', body: html`
       <p><a class="link" href="mailto:${site.email}">${site.email}</a></p>
       <p>LinkedIn — <a class="link" href="${site.linkedinCompany}" rel="noopener">Ascian Solutions</a> · <a class="link" href="${site.linkedinFounder}" rel="noopener">Vasishta Chary</a></p>` }),
     right: contactForm(),

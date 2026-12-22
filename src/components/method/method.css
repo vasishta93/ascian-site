@@ -1,6 +1,6 @@
 .method { grid-template-columns: repeat(4, 1fr); }
 .method-step { padding: 32px 28px; }
-.method-step .n { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.method-step .n { font-family: var(--font-mono); color: var(--muted-2); font-size: 13px; }
 .method-step h3 { font-size: 20px; margin: 26px 0 12px; }
 .method-step p { color: var(--muted); font-size: 14px; }
 @media (max-width: 960px) {

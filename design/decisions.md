@@ -1,0 +1,21 @@
+## 2026-12-22: unslop polish pass
+
+- **Context:** an unslop audit (heydamir/unslop) of the home page found light slop:
+  - lime used on nearly everything;
+  - uppercase tracked labels throughout;
+  - 700-weight headlines ending in full stops;
+  - a pulsing "live" dot and a decorative grid behind the hero;
+  - an orphan third case card;
+  - uneven section gaps;
+  - near-invisible service numerals;
+  - the corner tick on every card.
+- **Decision:** polish mode, keeping the brand palette, fonts, layout and copy.
+  - Lime is rationed to the primary button, the hero (headline highlight and engagement panel), the key figure in each case card, impact numbers, the brand mark and the focus ring.
+  - Labels are sentence case and headings use weight 600 with no closing full stop.
+  - The corner tick appears only on case cards and the hero panel.
+  - The pulse and the grid are removed, panels no longer lift on hover, and the header CTA uses the ghost style.
+  - Three case cards sit two up, with the third spanning the row.
+  - Section padding is reduced to `clamp(56px, 7vw, 104px)`.
+  - Existing bugs fixed along the way: the trust band ignored the page gutter on mobile, and the case metric cells were cramped on mobile.
+- **Rationale:** the screen read as a template because colour and emphasis were spread over the chrome. Concentrating them on the two content moments makes the proof and the hero panel carry the page.
+- **Consequences:** applies site-wide because the components are shared. Baseline `home-polish` holds the before. Run `npm run baseline -- home-polish --refresh` after merge.

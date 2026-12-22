@@ -1,4 +1,4 @@
 import { html } from '../../lib/html.js';
 
-/** Category tag chip: uppercase mono, lime text, lime hairline pill. */
+/** Category tag chip: sentence-case mono, muted text, neutral hairline pill. */
 export const tagChip = (text) => html`<span class="tag-chip">${text}</span>`;

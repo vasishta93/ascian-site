@@ -1,0 +1,1379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascian Solutions — We turn stuck ideas into working systems</title>
+<style>@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../../../fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../../../fonts/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../../../fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('../../../fonts/jetbrains-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../../../fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../../../fonts/jetbrains-mono-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  src: url('../../../fonts/space-grotesk-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  src: url('../../../fonts/space-grotesk-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  src: url('../../../fonts/space-grotesk-700.woff2') format('woff2');
+}
+
+</style>
+<style>/* Generated from src/ by `npm run build`. Edit the partials in src/, not this file. */
+
+/* ===== styles/tokens.css ===== */
+:root {
+  /* Colour */
+  --bg: #0b0d10;
+  --bg-2: #10131a;
+  --panel: #131722;
+  --panel-2: #171b26;
+  --fg: #f2f1ec;
+  --muted: #97a0ad;
+  /* Faint text and labels. Lightened from #6b7380 (3.6–4.1:1) to pass AA 4.5:1 on --bg, --bg-2, --panel and --panel-2. */
+  --muted-2: #7e8694;
+  --line: #232833;
+  --line-soft: #1b1f29;
+  --line-strong: #333c4c;                        /* hover border on panels and service rows */
+  --accent: #c8f03c;
+  --accent-rgb: 200, 240, 60;                    /* the same lime as channels: rgba(var(--accent-rgb), a) */
+  --accent-hover: #daf65a;                       /* primary button hover */
+  --accent-border: rgba(var(--accent-rgb), .35); /* lime hairline (tag chip) */
+  --accent-dim: #9fc21e;
+  --accent-ink: #0b0d10;
+
+  /* Type */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Labels: every mono uppercase label takes one size and one tracking from this set.
+     Sizes: xs = dense data (metric labels, states, flags, chips); sm = tags, kickers, column heads,
+     pills, captions; md = eyebrows, action links, form and impact labels.
+     Tracking: tight = action links, names, form labels; mid = data labels and pills; wide = tags and heads. */
+  --label-xs: 10.5px;
+  --label-sm: 11px;
+  --label-md: 12px;
+  --track-tight: .08em;
+  --track-mid: .14em;
+  --track-wide: .2em;
+
+  /* Shape */
+  --radius: 4px;
+  --radius-sm: 3px;                              /* inset tiles inside a panel (metrics, pipeline rows) */
+  --radius-pill: 20px;
+
+  /* Layout and motion */
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1240px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+}
+
+/* Motif: joined cells. A grid whose cells are split by 1px hairlines is drawn as `gap: 1px`
+   over a --line background with --bg-2 cells: the .joined utility in layout.css.
+   Used by .method, .steps, .case-metrics and .hv-proof. .impact draws the same look with
+   cell borders, because its cells sit directly on a --bg-2 bar. */
+
+/* ===== styles/base.css ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) 0;
+}
+.skip-link:focus { left: 0; }
+p { margin: 0; }
+a { color: inherit; }
+/* One visible focus ring for every interactive element (keyboard focus only). */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip-link:focus-visible { outline-offset: 0; }
+
+/* ===== styles/layout.css ===== */
+.shell { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: clamp(72px, 10vw, 140px) 0; position: relative; }
+.section--tight { padding: clamp(48px, 7vw, 96px) 0; }
+/* Joined cells (motif documented in tokens.css). Components set the columns; cells get the inset fill. */
+.joined {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.joined > * { background: var(--bg-2); }
+
+/* ===== styles/typography.css ===== */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  margin: 0;
+  font-weight: 700;
+}
+.display-xl { font-size: clamp(40px, 7.4vw, 96px); font-weight: 700; letter-spacing: -.035em; }
+.display-l { font-size: clamp(30px, 5vw, 62px); font-weight: 700; letter-spacing: -.03em; }
+.display-m { font-size: clamp(24px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.025em; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--label-md);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+}
+.lede { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; }
+.hl { color: var(--accent); }
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+/* Inline link in muted copy (section-head side notes, contact details). */
+.link { color: var(--accent); }
+
+/* ===== components/button/button.css ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.btn-ghost { border-color: var(--line); color: var(--fg); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+/* Row of buttons (hero, page hero, CTA band). */
+.actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+.actions--center { justify-content: center; margin-top: 32px; }
+.btn .arr { transition: transform .25s var(--ease); }
+.btn:hover .arr { transform: translateX(3px); }
+
+/* ===== shells/site-header/site-header.css ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 24px;
+}
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+  transition: color .2s var(--ease);
+}
+.nav-links a:hover, .nav-links a.active { color: var(--fg); }
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+}
+.nav-cta { display: flex; align-items: center; gap: 16px; }
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .1em;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .nav-links, .nav-cta .btn { display: none; }
+  .nav-toggle { display: inline-block; }
+  .nav-links.open { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; position: absolute; top: 72px; left: 0; right: 0; background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 24px var(--gutter); }
+}
+
+/* ===== components/brand/brand.css ===== */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 3px;
+}
+.brand-mark span { background: var(--accent); border-radius: 1px; }
+.brand-mark span:nth-child(2) { opacity: .55; }
+.brand-mark span:nth-child(3) { opacity: .55; }
+.brand-mark span:nth-child(4) { opacity: .3; }
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.brand-text small {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: .3em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+/* ===== components/hero/hero.css ===== */
+.hero { position: relative; padding: clamp(72px, 11vw, 160px) 0 clamp(56px, 8vw, 110px); overflow: hidden; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 70% 20%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 70% 20%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; }
+.hero-head { max-width: 15ch; margin: 28px 0 24px; }
+.hero-head .hl { font-style: normal; }
+
+/* ===== components/impact-strip/impact-strip.css ===== */
+.impact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.impact-cell { padding: clamp(24px, 3vw, 40px); border-left: 1px solid var(--line); }
+.impact-cell:first-child { border-left: 0; }
+.impact-cell .num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(34px, 4.6vw, 60px);
+  letter-spacing: -.03em;
+  color: var(--accent);
+  line-height: 1;
+}
+.impact-cell .label {
+  font-family: var(--font-mono);
+  font-size: var(--label-md);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 14px;
+}
+@media (max-width: 960px) {
+  .impact { grid-template-columns: repeat(2, 1fr); }
+  .impact-cell:nth-child(3) { border-left: 0; }
+  .impact-cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* ===== components/section-head/section-head.css ===== */
+.sec-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.sec-head h2 { margin-top: 20px; max-width: 18ch; }
+.sec-head .side {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 15px;
+  align-self: end;
+  text-align: right;
+}
+@media (max-width: 960px) {
+  .sec-head { grid-template-columns: 1fr; }
+  .sec-head .side { text-align: left; }
+}
+
+/* ===== components/panel/panel.css ===== */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(26px, 3vw, 40px);
+  transition: border-color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease);
+}
+.panel::before, .panel::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+.panel:hover { border-color: var(--line-strong); background: var(--panel-2); transform: translateY(-4px); }
+
+/* ===== components/practice-card/practice-card.css ===== */
+.practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.practice-card { min-height: 260px; display: flex; flex-direction: column; text-decoration: none; }
+.practice-card-head { display: flex; justify-content: space-between; align-items: center; }
+.practice-card .idx { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.practice-card h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 40px 0 14px; }
+.practice-card p { color: var(--muted); font-size: 15px; }
+.practice-card .more {
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--font-mono);
+  font-size: var(--label-md);
+  letter-spacing: var(--track-tight);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 960px) {
+  .practice-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .practice-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== components/case-card/case-card.css ===== */
+.case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.case-card { display: flex; flex-direction: column; }
+.case-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.case-logo {
+  height: 30px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: .9;
+}
+.case-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.case-card h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 26px 0 10px; }
+.case-card .desc { color: var(--muted); font-size: 15px; margin-bottom: 26px; }
+/* Metric tiles: joined cells (.joined). The padding and label gap reproduce the spacing the
+   cards shipped with, when a descendant selector also padded the inner number/label divs. */
+.case-metrics { grid-template-columns: repeat(2, 1fr); border-radius: var(--radius-sm); margin-top: auto; }
+.case-metrics > div { padding: 32px 36px; }
+.case-metrics .m-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -.02em;
+  color: var(--fg);
+}
+.case-metrics .m-num small { color: var(--accent); font-size: 14px; }
+.case-metrics .m-label {
+  font-family: var(--font-mono);
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-tight);
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-top: 38px;
+}
+@media (max-width: 960px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== components/service-card/service-card.css ===== */
+.service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.service-card { display: flex; flex-direction: column; }
+.service-card .dur {
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 5px 12px;
+  display: inline-block;
+  align-self: flex-start;
+}
+.service-card h3 { font-size: clamp(21px, 2.2vw, 28px); margin: 24px 0 12px; }
+.service-card p { color: var(--muted); font-size: 15px; }
+.service-card .for {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.service-card .for b { color: var(--fg); font-weight: 500; }
+@media (max-width: 960px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .service-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== components/method/method.css ===== */
+.method { grid-template-columns: repeat(4, 1fr); }
+.method-step { padding: 32px 28px; }
+.method-step .n { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.method-step h3 { font-size: 20px; margin: 26px 0 12px; }
+.method-step p { color: var(--muted); font-size: 14px; }
+@media (max-width: 960px) {
+  .method { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .method { grid-template-columns: 1fr; }
+}
+
+/* ===== components/capability-card/capability-card.css ===== */
+.caps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.capability-card { min-height: 180px; }
+.capability-card .icon { font-family: var(--font-mono); color: var(--accent); font-size: 20px; }
+.capability-card h3 { font-size: 19px; margin: 30px 0 10px; }
+.capability-card p { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 960px) {
+  .caps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .caps { grid-template-columns: 1fr; }
+}
+
+/* ===== components/feature-split/feature-split.css ===== */
+.feature-split {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.feature-split-copy .eyebrow { margin-bottom: 20px; }
+.feature-split-copy h2 { margin-bottom: 22px; }
+.feature-split-copy p { color: var(--muted); margin-bottom: 16px; max-width: 52ch; }
+/* Motto line under the story copy (about). */
+.feature-split-copy .feature-split-quote { font-family: var(--font-mono); font-size: 13px; letter-spacing: .06em; }
+.feature-split-fig { position: relative; }
+.feature-split-fig img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  filter: saturate(.85) contrast(1.02);
+}
+.feature-split-cap {
+  position: absolute;
+  left: -12px;
+  bottom: 18px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+}
+@media (max-width: 960px) {
+  .feature-split { grid-template-columns: 1fr; }
+}
+
+/* ===== components/logo-wall/logo-wall.css ===== */
+.wall { display: flex; flex-wrap: wrap; gap: 12px; }
+.wall .chip {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  transition: border-color .25s var(--ease), color .25s var(--ease);
+}
+.wall .chip:hover { border-color: var(--accent); color: var(--fg); }
+
+/* ===== components/cta-band/cta-band.css ===== */
+.cta { text-align: center; }
+.cta h2 { margin: 24px auto 18px; max-width: 20ch; }
+.cta .lede { margin: 0 auto; }
+.cta-email {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== shells/site-footer/site-footer.css ===== */
+.site-footer { border-top: 1px solid var(--line); padding: clamp(48px, 7vw, 80px) 0 40px; }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.footer-brand p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 16px;
+  max-width: 34ch;
+}
+.footer-col h2 {
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+.footer-col a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 0;
+  transition: color .2s;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-base {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted-2);
+}
+.footer-base .led { color: var(--muted); }
+@media (max-width: 960px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== components/page-hero/page-hero.css ===== */
+.page-hero { padding: clamp(60px, 8vw, 110px) 0 clamp(48px, 6vw, 80px); border-bottom: 1px solid var(--line-soft); }
+.page-hero h1 { margin-top: 24px; }
+.page-hero .lede { margin-top: 20px; }
+
+/* ===== components/hero-visual/hero-visual.css ===== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+  position: relative;
+}
+.hero-visual {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  pointer-events: none;
+}
+.hv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.hv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .6);
+  animation: hvPulse 2s infinite;
+}
+@keyframes hvPulse {
+  0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), .55); }
+  70% { box-shadow: 0 0 0 9px rgba(var(--accent-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
+}
+.hv-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.hv-track li {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-2);
+}
+.hv-track li.now { border-color: var(--accent); }
+.hv-n { font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); }
+.hv-track b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+.hv-track small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.hv-state {
+  font-family: var(--font-mono);
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.hv-track li.done .hv-n, .hv-track li.done .hv-state { color: var(--accent); }
+.hv-track li.now .hv-n, .hv-track li.now .hv-state { color: var(--accent); }
+.hv-proof { grid-template-columns: repeat(2, 1fr); border-radius: var(--radius-sm); margin-top: 20px; }
+.hv-proof > div { padding: 14px 16px; }
+.hv-proof b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.hv-proof span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-top: 8px;
+}
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== components/tag-chip/tag-chip.css ===== */
+.tag-chip {
+  font-family: var(--font-mono);
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* ===== components/trust-band/trust-band.css ===== */
+.trust { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.trust-inner {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 36px;
+  align-items: center;
+  padding: 30px 0;
+}
+.trust-marks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 260px;
+}
+.trust-marks .t-label {
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.trust-marks .t-item {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+.trust-marks .t-item::before { content: "▸ "; color: var(--accent); }
+.trust-logos {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px 36px;
+  flex-wrap: wrap;
+}
+.trust-logos img {
+  height: 84px;
+  width: auto;
+  filter: grayscale(1) brightness(1.4);
+  opacity: .85;
+  transition: opacity .2s;
+}
+.trust-logos img:hover { opacity: 1; }
+@media (max-width: 960px) {
+  .trust-inner { grid-template-columns: 1fr; gap: 20px; }
+  .trust-logos { justify-content: flex-start; gap: 12px 20px; }
+  .trust-logos img { height: 60px; }
+}
+
+/* ===== components/service-row/service-row.css ===== */
+.svc-list { display: grid; gap: 16px; }
+.svc-row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  gap: 26px;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 26px 28px;
+  text-decoration: none;
+  transition: border-color .3s var(--ease), background .3s var(--ease);
+}
+.svc-row:hover { border-color: var(--line-strong); background: var(--panel-2); }
+.svc-row .n {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -.02em;
+  color: var(--line);
+}
+.svc-row:hover .n { color: var(--accent); }
+.svc-row h3 { font-size: clamp(19px, 2vw, 25px); margin: 6px 0 8px; }
+.svc-row p { color: var(--muted); font-size: 14.5px; max-width: 56ch; }
+.svc-row .svc-note { color: var(--fg); font-weight: 500; }
+.svc-cta {
+  font-family: var(--font-mono);
+  font-size: var(--label-md);
+  letter-spacing: var(--track-tight);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .svc-row { grid-template-columns: 54px 1fr; gap: 18px; }
+  .svc-cta { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .svc-row { grid-template-columns: 1fr; }
+  .svc-cta { grid-column: auto; }
+}
+
+/* ===== components/steps/steps.css ===== */
+.steps { grid-template-columns: repeat(3, 1fr); }
+.step {
+  padding: 34px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.step .n { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.step .flag {
+  font-family: var(--font-mono);
+  font-size: var(--label-xs);
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin: 20px 0 12px;
+}
+.step h3 { font-size: 22px; margin-bottom: 12px; }
+.step p { color: var(--muted); font-size: 14px; }
+.step ul { list-style: none; padding: 0; margin: 14px 0 0; }
+.step ul li {
+  color: var(--muted);
+  font-size: 13.5px;
+  padding: 6px 0 6px 18px;
+  position: relative;
+}
+.step ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+@media (max-width: 960px) {
+  .steps { grid-template-columns: 1fr; }
+}
+
+/* ===== components/values/values.css ===== */
+.values { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.value {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 26px 22px;
+  transition: border-color .3s var(--ease), transform .3s var(--ease);
+}
+.value:hover { border-color: var(--accent); transform: translateY(-3px); }
+.value .n { font-family: var(--font-mono); color: var(--accent); font-size: 12px; }
+.value h3 { font-size: 17px; margin: 18px 0 10px; }
+.value p { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 960px) {
+  .values { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .values { grid-template-columns: 1fr; }
+}
+
+/* ===== components/testimonial/testimonial.css ===== */
+.tst-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.tst { display: flex; flex-direction: column; gap: 22px; }
+.tst blockquote {
+  margin: 0;
+  color: var(--fg);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+.tst blockquote::before {
+  content: "\201C";
+  color: var(--accent);
+  font-size: 34px;
+  line-height: 0;
+  display: block;
+  margin-bottom: 12px;
+}
+.tst .who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+}
+.tst .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 16px;
+}
+.tst .who .name { font-weight: 600; font-size: 14.5px; }
+.tst .who .role {
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  letter-spacing: var(--track-tight);
+  color: var(--muted-2);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+@media (max-width: 960px) {
+  .tst-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== components/faq/faq.css ===== */
+.faq { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 24px;
+  color: var(--fg);
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+}
+.faq-q .plus {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  font-size: 20px;
+  transition: transform .25s var(--ease);
+  flex-shrink: 0;
+}
+.faq-a {
+  display: none;
+  padding: 0 24px 22px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.faq-a a { color: var(--accent); }
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .plus { transform: rotate(45deg); }
+
+/* ===== components/contact-form/contact-form.css ===== */
+/* Enquiry form inside a panel. Labels stay inline (each input breaks onto its own line at 100% width). */
+.contact-form { padding: 28px; }
+.contact-form label {
+  font-family: var(--font-mono);
+  font-size: var(--label-md);
+  letter-spacing: var(--track-tight);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin: 8px 0 20px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible { outline-offset: 0; border-color: var(--accent); }
+.contact-form .btn { width: 100%; justify-content: center; }
+.contact-form .form-note {
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: var(--label-sm);
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* ===== styles/motion.css ===== */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<style>/* design tooling: show reveal content immediately */ .reveal{opacity:1!important;transform:none!important}</style>
+
+
+</head><body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="shell nav-inner">
+    <a class="brand" href="index.html" aria-label="Ascian Solutions — home">
+  <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+  <span class="brand-text">Ascian<small>SOLUTIONS</small></span>
+</a>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="insights.html">Insights</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="contact.html">Book a call <span class="arr">→</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-inner">
+      <span class="eyebrow">Ascian Solutions · Growth · Community · AI</span>
+      <h1 class="display-xl hero-head">Your idea is stuck. <span class="hl">We build what moves it.</span></h1>
+      <p class="lede">A growth, community and AI practice for founders and teams. We find the friction, design the path and build the system in your accounts, documented and yours to keep.</p>
+      <div class="actions"><a class="btn btn-primary" href="contact.html">Book a 20-minute fit call <span class="arr">→</span></a><a class="btn btn-ghost" href="work.html">See client results</a></div>
+    </div>
+    <aside class="hero-visual" aria-label="How Ascian moves an idea forward">
+  <div class="hv-head">
+    <span class="tag">Live engagement</span>
+    <span class="hv-dot" aria-hidden="true"></span>
+  </div>
+  <ol class="hv-track">
+    <li class="done"><span class="hv-n">01</span><div><b>Idea</b><small>Stuck on audience, offer or channel</small></div><span class="hv-state">Mapped</span></li><li class="done"><span class="hv-n">02</span><div><b>Friction</b><small>What is holding progress back</small></div><span class="hv-state">Found</span></li><li class="now"><span class="hv-n">03</span><div><b>Path</b><small>90-day plan, scope in writing</small></div><span class="hv-state">In progress</span></li><li><span class="hv-n">04</span><div><b>System</b><small>Built in your accounts, handed over</small></div><span class="hv-state">Next</span></li>
+  </ol>
+  <div class="hv-proof joined">
+    <div><b>25+</b><span>Communities built</span></div><div><b>10+</b><span>Teams worked with</span></div><div><b>6</b><span>Client results</span></div><div><b>2013</b><span>Solving problems since</span></div>
+  </div>
+</aside>
+  </div>
+</section>
+<section class="trust" aria-label="Recognition and clients">
+  <div class="shell trust-inner">
+    <div class="trust-marks">
+      <span class="t-label">Recognised &amp; trusted</span>
+      <span class="t-item">Think AI. Think Ascian.</span><span class="t-item">Solving problems since 2013</span>
+    </div>
+    <div class="trust-logos">
+      <img src="../../../assets/logo-rushbykira.png" alt="Rush by Kira"><img src="../../../assets/logo-scalix.png" alt="Scalix by LetsVenture"><img src="../../../assets/logo-bugasura.png" alt="Bugasura"><img src="../../../assets/logo-nurrish.png" alt="Nurrish"><img src="../../../assets/logo-radian.png" alt="Radian Move">
+    </div>
+  </div>
+</section>
+<section class="section" id="practice">
+  <div class="shell">
+    <div class="sec-head reveal">
+  <div><span class="eyebrow">What we do</span><h2 class="display-l">Three practice areas, one outcome.</h2></div>
+  <p class="side">Every engagement is organised around finding friction and building the way forward — no matter the surface.</p>
+</div>
+    <div class="practice-grid"><a class="panel practice-card reveal" href="services.html#growth">
+  <div class="practice-card-head"><span class="idx">01</span><span class="tag-chip">Growth</span></div>
+  <h3>Marketing &amp; Growth</h3>
+  <p>Go-to-market strategy, positioning, demand and outbound pipeline that turns a clear idea into a real market.</p>
+  <span class="more">Learn more →</span>
+</a><a class="panel practice-card reveal" href="services.html#community">
+  <div class="practice-card-head"><span class="idx">02</span><span class="tag-chip">Community</span></div>
+  <h3>Community &amp; Events</h3>
+  <p>Community design, activation and event-led GTM that builds audiences and turns participation into revenue.</p>
+  <span class="more">Learn more →</span>
+</a><a class="panel practice-card reveal" href="services.html#ai">
+  <div class="practice-card-head"><span class="idx">03</span><span class="tag-chip">Automation</span></div>
+  <h3>AI &amp; Automation</h3>
+  <p>Practical AI systems and workflows, built in your accounts — from campaigns to operations — that you own.</p>
+  <span class="more">Learn more →</span>
+</a></div>
+  </div>
+</section>
+<section class="section" id="work">
+  <div class="shell">
+    <div class="sec-head reveal">
+  <div><span class="eyebrow">Selected results</span><h2 class="display-l">Proof, not promises.</h2></div>
+  <p class="side">A sample of outcomes across growth, community and events. <a class="link" href="work.html">See the full set →</a></p>
+</div>
+    <div class="case-grid"><article class="panel case-card reveal">
+  <div class="case-top">
+    <span class="case-kicker">Growth &amp; GTM · Events</span>
+    <span class="tag">Let's Hang</span>
+  </div>
+  <h3>Let's Hang</h3>
+  <p class="desc">Built an outbound go-to-market motion for B2B user acquisition and improved event conversion on the website.</p>
+  <div class="case-metrics joined">
+    <div><div class="m-num">40% <small>/ 9.6%</small></div><div class="m-label">open / click rate</div></div><div><div class="m-num">20+</div><div class="m-label">meetings per week</div></div><div><div class="m-num">3 → 10</div><div class="m-label">events created / day</div></div><div><div class="m-num">$8 → $24</div><div class="m-label">commission / event</div></div>
+  </div>
+</article><article class="panel case-card reveal">
+  <div class="case-top">
+    <span class="case-kicker">Community · Fitness</span>
+    <img class="case-logo" src="../../../assets/logo-nurrish.png" alt="Nurrish">
+  </div>
+  <h3>Nurrish</h3>
+  <p class="desc">A 30-day launch campaign that activated the community and platform.</p>
+  <div class="case-metrics joined">
+    <div><div class="m-num">571</div><div class="m-label">users onboarded</div></div><div><div class="m-num">50%+</div><div class="m-label">paid users @ ₹500</div></div><div><div class="m-num">~₹2L</div><div class="m-label">membership revenue</div></div><div><div class="m-num">70%</div><div class="m-label">daily active users</div></div>
+  </div>
+</article><article class="panel case-card reveal">
+  <div class="case-top">
+    <span class="case-kicker">Community · Health Tech</span>
+    <img class="case-logo" src="../../../assets/logo-radian.png" alt="Radian Move">
+  </div>
+  <h3>Radian Move</h3>
+  <p class="desc">Built the go-to-market strategy and a six-week B2B activation campaign that onboarded employees from partner organisations.</p>
+  <div class="case-metrics joined">
+    <div><div class="m-num">8</div><div class="m-label">organisations onboarded</div></div><div><div class="m-num">500+</div><div class="m-label">users onboarded</div></div><div><div class="m-num">46%</div><div class="m-label">daily active users</div></div><div><div class="m-num">36%</div><div class="m-label">revenue increase</div></div>
+  </div>
+</article></div>
+  </div>
+</section>
+<section class="section" id="services">
+  <div class="shell">
+    <div class="sec-head reveal">
+  <div><span class="eyebrow">How to engage</span><h2 class="display-l">Three ways to move forward.</h2></div>
+  <p class="side">Start small with a diagnostic, or commission a build. Pricing is enquiry-only. <a class="link" href="services.html">Full details →</a></p>
+</div>
+    <div class="svc-list"><a class="svc-row reveal" href="services.html#diagnostic">
+  <span class="n" aria-hidden="true">01</span>
+  <div>
+    <span class="tag-chip">Foundation</span>
+    <h3>Marketing Diagnostic</h3>
+    <p>Review your marketing, audience and channels, identify practical AI opportunities and get a 90-day plan.</p>
+  </div>
+  <span class="svc-cta">1 week →</span>
+</a><a class="svc-row reveal" href="services.html#sprint">
+  <span class="n" aria-hidden="true">02</span>
+  <div>
+    <span class="tag-chip">Growth</span>
+    <h3>Pipeline Launch Sprint</h3>
+    <p>Your first outbound pipeline, live in three weeks — built and handed over, documented and owned by you.</p>
+  </div>
+  <span class="svc-cta">3 weeks →</span>
+</a><a class="svc-row reveal" href="services.html#build">
+  <span class="n" aria-hidden="true">03</span>
+  <div>
+    <span class="tag-chip">Operations</span>
+    <h3>AI &amp; Automation Build</h3>
+    <p>Practical AI and automation for marketing and operations, built in your accounts as a working system you own.</p>
+  </div>
+  <span class="svc-cta">3 weeks + 30 days →</span>
+</a></div>
+  </div>
+</section>
+<section class="section" id="start">
+  <div class="shell">
+    <div class="sec-head reveal">
+  <div><span class="eyebrow">How we start</span><h2 class="display-l">One conversation. Three steps.</h2></div>
+  <p class="side">The same simple path for every engagement — no build before a plan, no plan before a conversation.</p>
+</div>
+    <div class="steps joined reveal">
+  <div class="step">
+    <span class="n">01</span>
+    <span class="flag">Free · 20 min</span>
+    <h3>Discovery call</h3>
+    <p>A short conversation to find the right path for your idea before you commit anything.</p>
+    <ul><li>Honest fit check</li><li>What's stuck, and why</li><li>A straight answer on next steps</li></ul>
+  </div><div class="step">
+    <span class="n">02</span>
+    <span class="flag">1 week</span>
+    <h3>Diagnostic &amp; scope</h3>
+    <p>A written plan before any build — what we'll do, when, and what you'll own.</p>
+    <ul><li>Audience, channels &amp; tools mapped</li><li>90-day plan &amp; priorities</li><li>Scope and timeline in writing</li></ul>
+  </div><div class="step">
+    <span class="n">03</span>
+    <span class="flag">3 weeks +</span>
+    <h3>Build &amp; handover</h3>
+    <p>We build the agreed campaign or system in your accounts, documented and handed over.</p>
+    <ul><li>Sprint or AI/automation build</li><li>Live in your accounts</li><li>Documented, and you own it</li></ul>
+  </div>
+</div>
+  </div>
+</section>
+<section class="section" id="founder">
+  <div class="shell">
+    <div class="feature-split">
+  <div class="feature-split-copy reveal">
+  <span class="eyebrow">Led by</span>
+  <h2 class="display-m">Vasishta Chary,<br>founder &amp; collaborator.</h2>
+  
+      <p>Since 2013, Vasishta has built startups, communities and operating systems — working as a founder, a collaborator alongside teams, and an enabler for the next generation of ideas.</p>
+      <p>His experience is the engine behind Ascian Solutions: every engagement draws on the same systems he runs himself.</p>
+      <a class="btn btn-ghost" href="about.html">About the practice <span class="arr">→</span></a>
+</div>
+  <figure class="feature-split-fig reveal">
+  <img src="../../../assets/portrait.jpg" alt="Portrait of Vasishta Chary, founder of Ascian Solutions">
+  <figcaption class="feature-split-cap">Founder · Vasishta Chary</figcaption>
+</figure>
+</div>
+  </div>
+</section>
+<section class="section cta">
+  <div class="shell">
+    <span class="eyebrow">Have something in mind?</span>
+    <h2 class="display-l">Let's make it work.</h2>
+    <p class="lede">Have a marketing challenge or an idea for AI and automation? Book a 20-minute call — if we're not the right fit, we'll point you to what is.</p>
+    <div class="actions actions--center"><a class="btn btn-primary" href="contact.html">Book a 20-minute fit call <span class="arr">→</span></a><a class="btn btn-ghost" href="mailto:vasishtachary@ascian.in">Email us</a></div>
+    <a class="cta-email" href="mailto:vasishtachary@ascian.in">vasishtachary@ascian.in</a>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Ascian Solutions — home">
+  <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+  <span class="brand-text">Ascian<small>SOLUTIONS</small></span>
+</a>
+        <p>We turn stuck ideas into working systems — growth, community and practical AI for founders and teams.</p>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <a href="services.html">Services</a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </div><div class="footer-col">
+        <h2>Resources</h2>
+        <a href="insights.html">Insights</a><a href="insights.html">AI MVP playbook</a><a href="insights.html">AI automation</a>
+      </div><div class="footer-col">
+        <h2>Connect</h2>
+        <a href="mailto:vasishtachary@ascian.in">vasishtachary@ascian.in</a><a href="https://www.linkedin.com/company/ascian-solutions" rel="noopener">LinkedIn</a><a href="https://www.linkedin.com/in/vasishtachary/" rel="noopener">Vasishta on LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Ascian Solutions · Solving problems since 2013</span>
+      <span class="led">Led by Vasishta Chary</span>
+    </div>
+  </div>
+</footer>
+<script>// Generated from src/scripts/site.js by `npm run build`. Do not edit directly.
+(function () {
+  'use strict';
+// Site behaviour: mobile nav, FAQ accordion, scroll reveal.
+// Written once; the build wraps it into /script.js and Storybook calls it per story.
+function initSite(root, { revealAll = false } = {}) {
+  // Mobile nav
+  var toggle = root.querySelector('.nav-toggle');
+  var links = root.querySelector('.nav-links');
+  if (toggle && links) {
+    toggle.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? 'Close' : 'Menu';
+    });
+  }
+
+  // FAQ accordion
+  root.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      root.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+      root.querySelectorAll('.faq-q').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Scroll reveal
+  var reveals = root.querySelectorAll('.reveal');
+  if (!revealAll && 'IntersectionObserver' in window && reveals.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+}
+
+  initSite(document);
+})();
+</script>
+
+</body></html>
