@@ -3,7 +3,7 @@ import { html } from '../../lib/html.js';
 /** Before → after pairs as a vertical bar chart (static SVG; bars grow in when the panel shows). */
 const shiftChart = (shifts) => {
   const W = 420, H = 200, pad = 24, gw = (W - pad * 2) / shifts.length, bw = Math.min(56, gw / 3), base = H - 30;
-  return html`<p class="rconsole-chart-h">Before (dark) → after (lime)</p>
+  return html`<p class="rconsole-chart-h">Before (dark) → after (green)</p>
   <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${shifts.map((s) => `${s.label}: ${s.from} before, ${s.to}${s.plus ? '+' : ''} after`).join('; ')}">
     <line x1="${pad}" x2="${W - pad}" y1="${base}" y2="${base}" class="ax"/>
     ${shifts.map((s, i) => {

@@ -12,7 +12,5 @@ export const Work = { render: () => pageFrame({ active: pages.work.meta.active, 
 export const WorkMobile = { name: 'Work (mobile)', render: Work.render, globals: { viewport: { value: 'mobile' } } };
 export const About = { render: () => pageFrame({ active: pages.about.meta.active, main: pages.about.main() }) };
 export const AboutMobile = { name: 'About (mobile)', render: About.render, globals: { viewport: { value: 'mobile' } } };
-export const Insights = { render: () => pageFrame({ active: pages.insights.meta.active, main: pages.insights.main() }) };
-export const InsightsMobile = { name: 'Insights (mobile)', render: Insights.render, globals: { viewport: { value: 'mobile' } } };
 export const Contact = { render: () => pageFrame({ active: pages.contact.meta.active, main: pages.contact.main() }) };
 export const ContactMobile = { name: 'Contact (mobile)', render: Contact.render, globals: { viewport: { value: 'mobile' } } };

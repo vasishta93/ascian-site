@@ -11,11 +11,12 @@
   --line: #232833;
   --line-soft: #1b1f29;
   --line-strong: #333c4c;                        /* hover border on panels and service rows */
-  --accent: #c8f03c;
-  --accent-rgb: 200, 240, 60;                    /* the same lime as channels: rgba(var(--accent-rgb), a) */
-  --accent-hover: #daf65a;                       /* primary button hover */
-  --accent-border: rgba(var(--accent-rgb), .35); /* lime hairline (tag chip) */
-  --accent-dim: #9fc21e;
+  --accent: #88c425;                             /* Ascian green, from the company's original brand */
+  --accent-rgb: 136, 196, 37;                    /* the same green as channels: rgba(var(--accent-rgb), a) */
+  --accent-hover: #9dd648;                       /* primary button hover */
+  --accent-border: rgba(var(--accent-rgb), .35); /* green hairline (tag chip) */
+  --accent-dim: #61773c;                         /* brand olive */
+  --brand-deep: #3b823e;                         /* emblem arrow green (light backgrounds) */
   --accent-ink: #090b0e;
 
   /* Type */

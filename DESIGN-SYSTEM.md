@@ -29,7 +29,7 @@ Rules of composition:
 | Depth | `--depth` | Inset top highlight plus soft drop shadow. On every panel-like surface (panel, board, console, offer spec, process flow, closing cards). |
 | Text / secondary / labels | `--fg` / `--muted` / `--muted-2` | `--muted-2` is the dimmest text allowed (AA on every surface). |
 | Hairlines | `--line-soft` < `--line` < `--line-strong` | Section borders, card borders, hover borders. |
-| The accent | `--accent`, `--accent-hover`, `rgba(var(--accent-rgb), a)` | **Lime is rationed.** It goes on the primary button, the hero headline highlight (`.hl`), the hero engagement board, the key figure in each case card (first metric), the results-console headline figure, the selected offer gauge, impact numbers, eyebrows, the brand mark and the focus ring. Chips, step numbers, links and bullets stay neutral. `--accent-ink` for text on lime. |
+| The accent | `--accent`, `--accent-hover`, `rgba(var(--accent-rgb), a)` | **Green is rationed.** It goes on the primary button, the hero headline highlight (`.hl`), the hero engagement board, the key figure in each case card (first metric), the results-console headline figure, the selected offer gauge, impact numbers, eyebrows, the brand mark and the focus ring. Chips, step numbers, links and bullets stay neutral. `--accent-ink` for text on green. |
 | Type families | `--font-display` (Space Grotesk), `--font-body` (Inter), `--font-mono` (JetBrains Mono) | Self-hosted in `fonts/` via `fonts.css`. |
 | Headline sizes | `.display-xl` (h1 only), `.display-l` (section h2), `.display-m` (split-block h2) | In `typography.css`. Weight 500, tight tracking. |
 | Mono labels | `--label-xs/sm/md` + `--track-tight/mid/wide` | **Sentence case**, never uppercase. Each label picks one size and one tracking from this set. Mono is for meta and figures. |
@@ -42,7 +42,7 @@ Rules of composition:
 | Motif | Implementation |
 |---|---|
 | Corner tick (the signature) | `.panel--tick::before` (primitive **panel**) on case cards, plus `.hero-visual::before`. Only on the two colour moments: do not add it to other cards |
-| Mono eyebrow (lime, no rule) | `.eyebrow` (`eyebrow()`), always above a display heading |
+| Mono eyebrow (green, no rule) | `.eyebrow` (`eyebrow()`), always above a display heading |
 | Numbered items 01, 02 | `.idx` (practice card), `.n` in service-row / steps / method / values |
 | Category tag chip | `.tag-chip` (`tagChip()`): sentence-case mono, neutral hairline pill |
 | Big metric numerals | `.m-num` (case card), `.hv-proof b` (hero visual), `.impact-cell .num` (impact strip) |
@@ -72,7 +72,7 @@ Rules of composition:
 | A client result card | `caseCard()` / `caseGrid()` with data from `content/cases.js` | new metric markup |
 | Offers, interactive (Home) | `offerPicker({ offers })`: week-scale gauges + spec sheet (`weeks`, `who` in `content/offers.js`) | |
 | An offer row | `serviceRow()` (numbered rows) with `content/offers.js` | `serviceCard()` |
-| A resource / status card | `serviceCard()` (pill label + key/value footer) | |
+| A resource / status card | `serviceCard()` (pill label + key/value footer; unused since Insights was removed) | |
 | Practice area teaser | `practiceCard()` / `practiceGrid()` | |
 | The engagement process as an infographic | `processFlow({ steps: process })` with `content/process.js` | |
 | Steps with durations and bullets | `steps()` (3 items; no page uses it now) | `method()` |
@@ -98,7 +98,6 @@ Rules of composition:
 | services | hero → offers (`#growth`, rows `#diagnostic` `#sprint` `#build`) → method → community → ai → faq → cta |
 | work | hero → impact → cases → wall → testimonials → cta |
 | about | hero → story (company timeline + logos) → leadership → values → cta |
-| insights | hero → resources → cta |
 | contact | hero (Calendly + email) → reach (copy + form) |
 
 Every section is a story under **Sections/** and every page under **Pages/** (desktop and mobile). Baselines frozen by the design skills appear under **Baselines/**.
@@ -118,7 +117,6 @@ flowchart LR
     page_about[about]
     page_contact[contact]
     page_home[home]
-    page_insights[insights]
     page_services[services]
     page_work[work]
   end
@@ -191,10 +189,6 @@ flowchart LR
   page_home --> section
   page_home --> section_head
   page_home --> trust_band
-  page_insights --> cta_band
-  page_insights --> page_hero
-  page_insights --> section
-  page_insights --> service_card
   page_services --> capability_card
   page_services --> case_card
   page_services --> cta_band
@@ -230,7 +224,7 @@ flowchart LR
 | **case-card** (component)<br>`src/components/case-card`<br>`caseCard()` `caseGrid()` | `.case-grid` `.case-card` `.case-top` `.case-logo` `.case-kicker` `.case-metrics` `.case-grid--3` | eyebrow | services/community<br>work/cases | yes |
 | **company-timeline** (component)<br>`src/components/company-timeline`<br>`companyTimeline()` `ctaStrip()` | `.ctl` `.ctl-head` `.ctl-track` `.ctl-when` `.ctl-foot` `.ctl-logos` `.cta-strip` | eyebrow, button | about/story<br>home/close | yes |
 | **contact-form** (component)<br>`src/components/contact-form`<br>`contactForm()` | `.contact-form` | — | contact/reach | yes |
-| **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>insights/cta<br>services/cta<br>work/cta | yes |
+| **cta-band** (component)<br>`src/components/cta-band`<br>`ctaBand()` | `.cta` `.cta-email` | eyebrow, button, section | about/cta<br>services/cta<br>work/cta | yes |
 | **engagement-board** (component)<br>`src/components/engagement-board`<br>`engagementBoard()` | `.eboard-stage` `.eboard` `.eboard-rail` `.eboard-col` `.eboard-head` `.eboard-live` `.eboard-cols` `.eboard-col-h` `.eboard-card` `.eboard-out` | — | home/hero | yes |
 | **eyebrow** (component)<br>`src/components/eyebrow`<br>`eyebrow()` `tag()` | — | — | via case-card<br>via company-timeline<br>via cta-band<br>via feature-split<br>via hero<br>via hero-visual<br>via page-hero<br>via section-head | yes |
 | **faq** (component)<br>`src/components/faq`<br>`faq()` | `.faq` `.faq-item` `.faq-q` `.faq-a` | — | services/faq | yes |
@@ -241,14 +235,14 @@ flowchart LR
 | **logo-wall** (component)<br>`src/components/logo-wall`<br>`logoWall()` | `.wall` | — | work/wall | yes |
 | **method** (component)<br>`src/components/method`<br>`method()` | `.method` `.method-step` | — | about/leadership<br>services/method | yes |
 | **offer-picker** (component)<br>`src/components/offer-picker`<br>`offerPicker()` | `.offers` `.offers-scale` `.offers-list` `.offers-t` `.offers-d` `.offers-g` `.offers-spec` `.offers-spec-k` | button | home/offers | yes |
-| **page-hero** (component)<br>`src/components/page-hero`<br>`pageHero()` | `.page-hero` | eyebrow, button | about/hero<br>contact/hero<br>insights/hero<br>services/hero<br>work/hero | yes |
+| **page-hero** (component)<br>`src/components/page-hero`<br>`pageHero()` | `.page-hero` | eyebrow, button | about/hero<br>contact/hero<br>services/hero<br>work/hero | yes |
 | **panel** (component)<br>`src/components/panel`<br>`panel()` | `.panel` `.panel--tick` | — | — | yes |
 | **practice-card** (component)<br>`src/components/practice-card`<br>`practiceCard()` `practiceGrid()` | `.practice-grid` `.practice-card` `.practice-card-head` | tag-chip | — | yes |
 | **process-flow** (component)<br>`src/components/process-flow`<br>`processFlow()` | `.pflow` `.pflow-lanes` `.pflow-node` `.pflow-icon` `.pflow-when` `.pflow-runner` `.pflow-foot` `.pflow-aside` | — | home/process | yes |
 | **results-console** (component)<br>`src/components/results-console`<br>`resultsConsole()` | `.rconsole` `.rconsole-list` `.rconsole-panel` `.rconsole-head` `.rconsole-story` `.rconsole-headline` `.rconsole-kpis` `.rconsole-chart` `.rconsole-chart-h` `.rconsole-bars` `.rconsole-note` | — | home/results | yes |
-| **section** (component)<br>`src/components/section`<br>`section()` | — | — | about/leadership<br>about/story<br>about/values<br>contact/reach<br>home/close<br>home/offers<br>home/process<br>home/results<br>insights/resources<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/cases<br>work/impact<br>work/testimonials<br>work/wall<br>via cta-band | yes |
+| **section** (component)<br>`src/components/section`<br>`section()` | — | — | about/leadership<br>about/story<br>about/values<br>contact/reach<br>home/close<br>home/offers<br>home/process<br>home/results<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/cases<br>work/impact<br>work/testimonials<br>work/wall<br>via cta-band | yes |
 | **section-head** (component)<br>`src/components/section-head`<br>`sectionHead()` | `.sec-head` | eyebrow | about/leadership<br>about/values<br>home/offers<br>home/process<br>home/results<br>services/ai<br>services/community<br>services/faq<br>services/method<br>services/offers<br>work/testimonials<br>work/wall | yes |
-| **service-card** (component)<br>`src/components/service-card`<br>`serviceCard()` `serviceGrid()` | `.service-grid` `.service-card` | — | insights/resources | yes |
+| **service-card** (component)<br>`src/components/service-card`<br>`serviceCard()` `serviceGrid()` | `.service-grid` `.service-card` | — | — | yes |
 | **service-row** (component)<br>`src/components/service-row`<br>`serviceRow()` `serviceList()` | `.svc-list` `.svc-row` `.svc-cta` | tag-chip | services/offers | yes |
 | **steps** (component)<br>`src/components/steps`<br>`steps()` | `.steps` `.step` | — | — | yes |
 | **tag-chip** (component)<br>`src/components/tag-chip`<br>`tagChip()` | `.tag-chip` | — | via practice-card<br>via service-row | yes |
@@ -283,15 +277,16 @@ flowchart LR
 | `--line` | `#232833` | company-timeline, contact-form, engagement-board, faq, feature-split, hero, hero-visual, impact-strip, logo-wall, offer-picker, panel, process-flow, results-console, service-card, service-row, testimonial, values, site-footer, site-header |
 | `--line-soft` | `#1b1f29` | hero-visual, page-hero, trust-band, site-footer, site-header |
 | `--line-strong` | `#333c4c` | button, company-timeline, engagement-board, logo-wall, offer-picker, panel, process-flow, results-console, service-row, tag-chip, values |
-| `--accent` | `#c8f03c` | brand, button, case-card, company-timeline, contact-form, engagement-board, hero, hero-visual, impact-strip, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
-| `--accent-rgb` | `200, 240, 60` | button, company-timeline, hero, offer-picker, process-flow |
-| `--accent-hover` | `#daf65a` | button |
+| `--accent` | `#88c425` | button, case-card, company-timeline, contact-form, engagement-board, hero, hero-visual, impact-strip, offer-picker, panel, process-flow, results-console, testimonial, site-footer, site-header |
+| `--accent-rgb` | `136, 196, 37` | button, company-timeline, hero, offer-picker, process-flow |
+| `--accent-hover` | `#9dd648` | button |
 | `--accent-border` | `rgba(var(--accent-rgb), .35)` | company-timeline, engagement-board, offer-picker, process-flow |
-| `--accent-dim` | `#9fc21e` | globals only |
+| `--accent-dim` | `#61773c` | globals only |
+| `--brand-deep` | `#3b823e` | globals only |
 | `--accent-ink` | `#090b0e` | button |
 | `--font-display` | `'Space Grotesk', system-ui, sans-serif` | brand, case-card, faq, hero, hero-visual, impact-strip, offer-picker, results-console, service-row, testimonial |
 | `--font-body` | `'Inter', system-ui, sans-serif` | button, contact-form |
-| `--font-mono` | `'JetBrains Mono', ui-monospace, monospace` | brand, capability-card, case-card, company-timeline, contact-form, cta-band, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, method, offer-picker, practice-card, process-flow, results-console, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |
+| `--font-mono` | `'JetBrains Mono', ui-monospace, monospace` | capability-card, case-card, company-timeline, contact-form, cta-band, engagement-board, faq, feature-split, hero-visual, impact-strip, logo-wall, method, offer-picker, practice-card, process-flow, results-console, service-card, service-row, steps, tag-chip, testimonial, trust-band, values, site-footer, site-header |
 | `--label-xs` | `12px` | case-card, engagement-board, hero-visual, steps, tag-chip |
 | `--label-sm` | `12px` | case-card, company-timeline, contact-form, engagement-board, feature-split, offer-picker, process-flow, results-console, service-card, testimonial, trust-band, site-footer |
 | `--label-md` | `13px` | contact-form, impact-strip, practice-card, service-row |

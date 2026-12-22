@@ -17,7 +17,8 @@ An agency site for Ascian Solutions (founded 2013, Delhi NCR; relaunched as a se
 Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler. The founder appears only in About/Leadership and the footer line "Led by Vasishta Chary" (the Home founder block was removed at the owner's request, 2026-12-22).
 
 ## Visual identity (current)
-- Dark "control room": ink `#090b0e`, panels `#151922` with gradient and depth, one accent: electric lime `#c8f03c`, rationed to the primary action, eyebrows and the key figures. Dot-field and grain texture. Labels are sentence case; headlines (weight 500) carry no full stop. Muted text `#98a0ab`.
+- Dark "control room": ink `#090b0e`, panels `#151922` with gradient and depth, one accent: Ascian green `#88c425` (from the original brand; emblem greens `#3b823e` and `#226f28`, ring charcoal `#3e3f43`), rationed to the primary action, eyebrows and the key figures. Dot-field and grain texture. Labels are sentence case; headlines (weight 500) carry no full stop. Muted text `#98a0ab`.
+- Logo: the Ascian emblem (ring and returning arrow) + "ASCIAN SOLUTIONS" wordmark. `assets/ascian-mark.svg` on dark, `assets/ascian-mark-color.svg` on light. Never redraw or recolour it beyond these two.
 - Type: Space Grotesk (display), Inter (body, buttons), JetBrains Mono (eyebrows, tags, metric labels). Self-hosted.
 - Motifs: working dashboards over static cards (engagement board, results console, offer picker, process flow), big metric numerals, mono eyebrows, corner tick on case cards, category tag chips. Nothing in matching sets of three; no taglines. An organisation, not a founder: no founder photo.
 - Motion: reveal on scroll plus motion that explains (the board's card moving, counters, the process line filling, charts growing). Respect reduced motion.
@@ -25,4 +26,4 @@ Confident, plain, specific. "We" / "Ascian Solutions". No generic agency filler.
 An exploration may propose a different identity when the user asks for one (e.g. "neo-brutalism"). The content rules and voice above still apply unchanged.
 
 ## Pending owner inputs (do not invent)
-New Calendly link; real testimonials; final logo file; custom domain approval.
+New Calendly link; real testimonials; an original vector logo file (the current mark is traced from the old site's 114px icon); custom domain approval.

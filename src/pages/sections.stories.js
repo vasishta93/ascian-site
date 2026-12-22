@@ -27,8 +27,5 @@ export const AboutStory = { name: 'About / story', render: () => pages.about.sec
 export const AboutLeadership = { name: 'About / leadership', render: () => pages.about.sections.leadership() };
 export const AboutValues = { name: 'About / values', render: () => pages.about.sections.values() };
 export const AboutCta = { name: 'About / cta', render: () => pages.about.sections.cta() };
-export const InsightsHero = { name: 'Insights / hero', render: () => pages.insights.sections.hero() };
-export const InsightsResources = { name: 'Insights / resources', render: () => pages.insights.sections.resources() };
-export const InsightsCta = { name: 'Insights / cta', render: () => pages.insights.sections.cta() };
 export const ContactHero = { name: 'Contact / hero', render: () => pages.contact.sections.hero() };
 export const ContactReach = { name: 'Contact / reach', render: () => pages.contact.sections.reach() };

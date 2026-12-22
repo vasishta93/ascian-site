@@ -15,7 +15,7 @@ export const featureCopy = ({ eyebrow: eb, title, body }) => html`<div class="fe
   ${body}
 </div>`;
 
-/** Figure column: 4:5 cropped image with a lime caption tab. */
+/** Figure column: 4:5 cropped image with a green caption tab. */
 export const featureFigure = ({ src, alt, caption }) => html`<figure class="feature-split-fig reveal">
   <img src="${src}" alt="${alt}">
   <figcaption class="feature-split-cap">${caption}</figcaption>

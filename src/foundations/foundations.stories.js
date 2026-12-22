@@ -3,7 +3,7 @@ export default { title: 'Foundations', parameters: { layout: 'padded' } };
 const colors = [
   ['--bg', 'Ink background'], ['--bg-2', 'Inset / cell background'], ['--panel', 'Panel'], ['--panel-2', 'Panel hover'],
   ['--fg', 'Text'], ['--muted', 'Muted text'], ['--muted-2', 'Faint text / labels'],
-  ['--line', 'Hairline'], ['--line-soft', 'Soft hairline'], ['--line-strong', 'Hover hairline'], ['--accent', 'Accent: electric lime (the only accent)'],
+  ['--line', 'Hairline'], ['--line-soft', 'Soft hairline'], ['--line-strong', 'Hover hairline'], ['--accent', 'Accent: Ascian green (the only accent)'],
   ['--accent-hover', 'Accent hover'], ['--accent-border', 'Accent hairline (35%)'], ['--accent-dim', 'Accent dim'], ['--accent-ink', 'Text on accent'],
 ];
 const sw = ([v, label]) => `<div style="display:flex;gap:14px;align-items:center;margin:0 0 10px">
@@ -23,7 +23,7 @@ export const Type = { render: () => `
 
 export const Motifs = { render: () => `
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
-    <div class="panel panel--tick"><span class="tag">Corner tick</span><p style="color:var(--muted);margin-top:12px">The signature. Lime tick top-left, only on case cards and the hero panel.</p></div>
+    <div class="panel panel--tick"><span class="tag">Corner tick</span><p style="color:var(--muted);margin-top:12px">The signature. Green tick top-left, only on case cards and the hero panel.</p></div>
     <div class="panel"><span class="tag">Numbered item</span><div style="font-family:var(--font-display);font-size:13px;font-family:var(--font-mono);color:var(--muted-2);margin-top:8px">01</div></div>
     <div class="panel"><span class="tag">Big metric numeral</span><div style="font-family:var(--font-display);font-size:48px;font-weight:600;color:var(--accent);letter-spacing:-.03em;line-height:1;margin-top:8px">25+</div></div>
     <div style="border:1px dashed var(--line);border-radius:var(--radius);padding:28px;color:var(--muted-2);font-family:var(--font-mono);font-size:13px;text-align:center">Dashed placeholder · missing content</div>

@@ -14,7 +14,6 @@ export const nav = [
   { key: 'services', label: 'Services', href: 'services.html' },
   { key: 'work', label: 'Work', href: 'work.html' },
   { key: 'about', label: 'About', href: 'about.html' },
-  { key: 'insights', label: 'Insights', href: 'insights.html' },
   { key: 'contact', label: 'Contact', href: 'contact.html' },
 ];
 
@@ -22,9 +21,6 @@ export const footerColumns = [
   { title: 'Company', links: [
     { label: 'Services', href: 'services.html' }, { label: 'Work', href: 'work.html' },
     { label: 'About', href: 'about.html' }, { label: 'Contact', href: 'contact.html' } ] },
-  { title: 'Resources', links: [
-    { label: 'Insights', href: 'insights.html' }, { label: 'AI MVP playbook', href: 'insights.html' },
-    { label: 'AI automation', href: 'insights.html' } ] },
   { title: 'Connect', links: [
     { label: site.email, href: `mailto:${site.email}` },
     { label: 'LinkedIn', href: site.linkedinCompany, rel: 'noopener' },

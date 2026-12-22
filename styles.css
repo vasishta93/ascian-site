@@ -14,11 +14,12 @@
   --line: #232833;
   --line-soft: #1b1f29;
   --line-strong: #333c4c;                        /* hover border on panels and service rows */
-  --accent: #c8f03c;
-  --accent-rgb: 200, 240, 60;                    /* the same lime as channels: rgba(var(--accent-rgb), a) */
-  --accent-hover: #daf65a;                       /* primary button hover */
-  --accent-border: rgba(var(--accent-rgb), .35); /* lime hairline (tag chip) */
-  --accent-dim: #9fc21e;
+  --accent: #88c425;                             /* Ascian green, from the company's original brand */
+  --accent-rgb: 136, 196, 37;                    /* the same green as channels: rgba(var(--accent-rgb), a) */
+  --accent-hover: #9dd648;                       /* primary button hover */
+  --accent-border: rgba(var(--accent-rgb), .35); /* green hairline (tag chip) */
+  --accent-dim: #61773c;                         /* brand olive */
+  --brand-deep: #3b823e;                         /* emblem arrow green (light backgrounds) */
   --accent-ink: #090b0e;
 
   /* Type */
@@ -244,38 +245,23 @@ h1, h2, h3, h4 {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
   flex-shrink: 0;
 }
-.brand-mark {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 3px;
-}
-.brand-mark span { background: var(--accent); border-radius: 1px; }
-.brand-mark span:nth-child(2) { opacity: .55; }
-.brand-mark span:nth-child(3) { opacity: .55; }
-.brand-mark span:nth-child(4) { opacity: .3; }
+.brand-mark { width: 34px; height: 34px; display: block; }
+/* Wordmark: capitals, as in the original lockup (the one place uppercase is allowed). */
 .brand-text {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -.01em;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   line-height: 1;
+  white-space: nowrap;
 }
-.brand-text small {
-  display: block;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 9px;
-  letter-spacing: .3em;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.brand-text span { color: var(--muted); font-weight: 500; }
+@media (max-width: 380px) { .brand-text span { display: none; } }
 
 /* ===== components/hero/hero.css ===== */
 .hero { position: relative; padding: clamp(72px, 11vw, 160px) 0 clamp(56px, 8vw, 110px); overflow: hidden; }
@@ -300,11 +286,11 @@ h1, h2, h3, h4 {
 @keyframes hero-floor { to { background-position: 0 56px; } }
 .hero-floor::after { content: ""; position: absolute; left: 10%; right: 10%; top: 2%; height: 2px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), .55), transparent); filter: blur(1px); box-shadow: 0 0 40px 8px rgba(var(--accent-rgb), .12); }
 @media (max-width: 960px) { .hero-floor { left: -10%; height: 30%; } }
-/* Headline entrance: words rise in, then a sheen crosses the highlight once (site.js removes .is-sheen after, leaving plain lime text). */
+/* Headline entrance: words rise in, then a sheen crosses the highlight once (site.js removes .is-sheen after, leaving plain green text). */
 .hero-head .w { display: inline-block; opacity: 0; transform: translateY(.4em); filter: blur(6px); animation: hero-w .8s var(--ease) forwards; animation-delay: calc(var(--i) * .09s + .1s); }
 @keyframes hero-w { to { opacity: 1; transform: none; filter: none; } }
 .hero-head.is-sheen .hl .w {
-  background: linear-gradient(100deg, var(--accent) 40%, #f0ffc0 50%, var(--accent) 60%); background-size: 250% 100%;
+  background: linear-gradient(100deg, var(--accent) 40%, #d6f0a8 50%, var(--accent) 60%); background-size: 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: hero-w .8s var(--ease) forwards, hero-sheen 3.2s var(--ease) 1;
   animation-delay: calc(var(--i) * .09s + .1s), 1.4s; animation-fill-mode: forwards, both;
@@ -602,7 +588,7 @@ h1, h2, h3, h4 {
 .site-footer { border-top: 1px solid var(--line); padding: clamp(48px, 7vw, 80px) 0 40px; }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 32px;
   margin-bottom: 48px;
 }

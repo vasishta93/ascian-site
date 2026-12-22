@@ -1,7 +1,7 @@
 import { html, attrs, cx } from '../../lib/html.js';
 
 /**
- * Button: mono action (sentence case). Variants: primary (lime fill) | ghost (outline).
+ * Button: mono action (sentence case). Variants: primary (green fill) | ghost (outline).
  * Renders <a> when href is given, otherwise <button>.
  */
 export function button({ label, href, variant = 'primary', arrow = false, rel, type, style } = {}) {

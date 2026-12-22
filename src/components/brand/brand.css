@@ -1,35 +1,20 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   text-decoration: none;
   flex-shrink: 0;
 }
-.brand-mark {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 3px;
-}
-.brand-mark span { background: var(--accent); border-radius: 1px; }
-.brand-mark span:nth-child(2) { opacity: .55; }
-.brand-mark span:nth-child(3) { opacity: .55; }
-.brand-mark span:nth-child(4) { opacity: .3; }
+.brand-mark { width: 34px; height: 34px; display: block; }
+/* Wordmark: capitals, as in the original lockup (the one place uppercase is allowed). */
 .brand-text {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 17px;
-  letter-spacing: -.01em;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
   line-height: 1;
+  white-space: nowrap;
 }
-.brand-text small {
-  display: block;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  font-size: 9px;
-  letter-spacing: .3em;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.brand-text span { color: var(--muted); font-weight: 500; }
+@media (max-width: 380px) { .brand-text span { display: none; } }
