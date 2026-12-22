@@ -1,0 +1,22 @@
+.hero { position: relative; padding: clamp(72px, 11vw, 160px) 0 clamp(56px, 8vw, 110px); overflow: hidden; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 70% 20%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 70% at 70% 20%, #000 30%, transparent 75%);
+  pointer-events: none;
+}
+.hero-inner { position: relative; }
+.hero-head { max-width: 15ch; margin: 28px 0 24px; }
+.hero-head .hl { font-style: normal; }
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 34px;
+  flex-wrap: wrap;
+}

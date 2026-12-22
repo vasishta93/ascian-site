@@ -1,0 +1,22 @@
+:root {
+  --bg: #0b0d10;
+  --bg-2: #10131a;
+  --panel: #131722;
+  --panel-2: #171b26;
+  --fg: #f2f1ec;
+  --muted: #97a0ad;
+  --muted-2: #6b7380;
+  --line: #232833;
+  --line-soft: #1b1f29;
+  --accent: #c8f03c;
+  --accent-dim: #9fc21e;
+  --accent-ink: #0b0d10;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 4px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1240px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+}

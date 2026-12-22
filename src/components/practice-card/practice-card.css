@@ -1,0 +1,21 @@
+.practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.practice-grid .panel { min-height: 260px; display: flex; flex-direction: column; }
+.practice-grid .idx { font-family: var(--font-mono); color: var(--accent); font-size: 13px; }
+.practice-grid h3 { font-size: clamp(22px, 2.4vw, 30px); margin: 40px 0 14px; }
+.practice-grid p { color: var(--muted); font-size: 15px; }
+.practice-grid .more {
+  margin-top: auto;
+  padding-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+@media (max-width: 960px) {
+  .practice-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .practice-grid { grid-template-columns: 1fr; }
+}

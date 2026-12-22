@@ -1,0 +1,17 @@
+.cta { text-align: center; }
+.cta h2 { margin: 24px auto 18px; max-width: 20ch; }
+.cta .lede { margin: 0 auto; }
+.cta-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+.cta-email {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+}

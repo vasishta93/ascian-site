@@ -1,0 +1,4 @@
+node_modules/
+storybook-static/
+design/explorations/**/_tmp/
+*.log

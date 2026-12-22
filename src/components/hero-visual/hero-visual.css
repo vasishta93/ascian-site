@@ -1,0 +1,118 @@
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+  position: relative;
+}
+.hero-visual {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  pointer-events: none;
+}
+.hv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.hv-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(200, 240, 60, .6);
+  animation: hvPulse 2s infinite;
+}
+@keyframes hvPulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 240, 60, .55); }
+  70% { box-shadow: 0 0 0 9px rgba(200, 240, 60, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 240, 60, 0); }
+}
+.hv-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.hv-track li {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  background: var(--bg-2);
+}
+.hv-track li.now { border-color: var(--accent); }
+.hv-n { font-family: var(--font-mono); font-size: 12px; color: var(--muted-2); }
+.hv-track b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+.hv-track small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 2px;
+}
+.hv-state {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.hv-track li.done .hv-n, .hv-track li.done .hv-state { color: var(--accent); }
+.hv-track li.now .hv-n, .hv-track li.now .hv-state { color: var(--accent); }
+.hv-proof {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.hv-proof div { background: var(--bg-2); padding: 14px 16px; }
+.hv-proof b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.hv-proof span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-top: 8px;
+}
+@media (max-width: 960px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}

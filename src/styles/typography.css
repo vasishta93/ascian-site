@@ -1,0 +1,36 @@
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+  margin: 0;
+  font-weight: 700;
+}
+.display-xl { font-size: clamp(40px, 7.4vw, 96px); font-weight: 700; letter-spacing: -.035em; }
+.display-l { font-size: clamp(30px, 5vw, 62px); font-weight: 700; letter-spacing: -.03em; }
+.display-m { font-size: clamp(24px, 3.6vw, 44px); font-weight: 700; letter-spacing: -.025em; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--accent);
+}
+.lede { color: var(--muted); font-size: clamp(16px, 2vw, 20px); max-width: 58ch; }
+.hl { color: var(--accent); }
+.hl-ink { color: var(--accent-ink); }
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}

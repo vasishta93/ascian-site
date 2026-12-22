@@ -1,0 +1,19 @@
+.sec-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+.sec-head h2 { margin-top: 20px; max-width: 18ch; }
+.sec-head .side {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 15px;
+  align-self: end;
+  text-align: right;
+}
+@media (max-width: 960px) {
+  .sec-head { grid-template-columns: 1fr; }
+  .sec-head .side { text-align: left; }
+}

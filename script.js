@@ -1,10 +1,12 @@
-// Ascian Solutions — nav toggle + scroll reveal
+// Generated from src/scripts/site.js by `npm run build`. Do not edit directly.
 (function () {
   'use strict';
-
+// Site behaviour: mobile nav, FAQ accordion, scroll reveal.
+// Written once; the build wraps it into /script.js and Storybook calls it per story.
+function initSite(root, { revealAll = false } = {}) {
   // Mobile nav
-  var toggle = document.querySelector('.nav-toggle');
-  var links = document.querySelector('.nav-links');
+  var toggle = root.querySelector('.nav-toggle');
+  var links = root.querySelector('.nav-links');
   if (toggle && links) {
     toggle.addEventListener('click', function () {
       var open = links.classList.toggle('open');
@@ -14,19 +16,19 @@
   }
 
   // FAQ accordion
-  document.querySelectorAll('.faq-q').forEach(function (btn) {
+  root.querySelectorAll('.faq-q').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var item = btn.closest('.faq-item');
       var isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); });
+      root.querySelectorAll('.faq-item.open').forEach(function (i) { i.classList.remove('open'); });
       if (!isOpen) item.classList.add('open');
       btn.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
     });
   });
 
   // Scroll reveal
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length) {
+  var reveals = root.querySelectorAll('.reveal');
+  if (!revealAll && 'IntersectionObserver' in window && reveals.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) {
@@ -39,4 +41,7 @@
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
+}
+
+  initSite(document);
 })();

@@ -1,0 +1,21 @@
+{
+  "name": "ascian-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Ascian Solutions site: design system, stories and generated static pages",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "shots": "node scripts/shots.mjs",
+    "standalone": "node scripts/standalone.mjs"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/html-vite": "^11.0.7",
+    "storybook": "^11.0.7"
+  }
+}

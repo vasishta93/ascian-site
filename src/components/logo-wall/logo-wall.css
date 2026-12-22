@@ -1,0 +1,15 @@
+.wall { display: flex; flex-wrap: wrap; gap: 12px; }
+.wall .chip {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-2);
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  transition: border-color .25s var(--ease), color .25s var(--ease);
+}
+.wall .chip:hover { border-color: var(--accent); color: var(--fg); }
